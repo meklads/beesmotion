@@ -421,14 +421,23 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 .shorts-grid figcaption{margin-top:.55rem;font-size:.95rem;color:#3d3d44;text-align:center}
 @media(max-width:900px){.shorts-grid{grid-template-columns:repeat(2,1fr)}}
 
-/* big-projects section (owner order 2026-12-17): med/propmotion-style stages, PCE light system, no prices */
-.bigp{background:#f6f6f7}
+/* big-projects section (owner order 2026-12-17): med/propmotion-style stages, no prices.
+   v4.5: VIP dark treatment (owner direct order 2026-12-17) + reassurance line. */
+.bigp{background:linear-gradient(160deg,#141518 0%,#26262a 55%,#17181b 100%);color:#f4f4f5;border-top:1px solid rgba(200,175,122,.55);border-bottom:1px solid rgba(200,175,122,.35)}
+.bigp .k{color:#dcc48f}
+.bigp .k::before{background:#c8af7a}
+.bigp h2{color:#fff}
+.bigp .lead{color:rgba(255,255,255,.74)}
+.bigp-reassure{margin-top:1.4rem;max-width:44rem;padding:1rem 1.25rem;border:1px solid rgba(200,175,122,.45);border-radius:14px;background:rgba(255,255,255,.06);color:#f1ead8;font-size:1rem;line-height:1.85}
 .bigp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
-.bigp-card{background:#fff;border:1px solid #e2e2e6;border-radius:20px;padding:1.6rem}
-.bigp-no{font-weight:700;color:var(--g7);letter-spacing:.06em;margin-bottom:.5rem}
+.bigp-card{background:#fff;color:#141518;border:1px solid rgba(200,175,122,.5);border-radius:20px;padding:1.6rem;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bigp-no{font-weight:700;color:#7c6132;letter-spacing:.06em;margin-bottom:.5rem}
 .bigp-note{margin-top:1rem;font-size:.92rem;color:var(--g7)}
 .bigp-standards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
-.bigp-standards span{border:1px solid #d9d9de;border-radius:999px;padding:.45rem .9rem;background:#fff;font-size:.92rem}
+.bigp-standards span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.45rem .9rem;background:rgba(255,255,255,.05);color:#e9e9eb;font-size:.92rem}
+.bigp-standards span.hot{border-color:rgba(200,175,122,.75);background:rgba(200,175,122,.14);color:#ecdcae;font-weight:700}
+.bigp .btn-ink{background:#c8af7a;color:#17181b;border-color:#c8af7a}
+.bigp .btn-ink:hover{background:#dcc48f;border-color:#dcc48f}
 @media (max-width:900px){.bigp-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="/assets/js/site-config.js"></script>
@@ -495,6 +504,7 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 <p class="k">For large projects &amp; launches</p>
 <h2>A complete launch package — from first message to first qualified lead</h2>
 <p class="lead">A done-for-you launch partner under your brand: brochure, landing page, content and media in one connected package, in Arabic and English, ready in weeks.</p>
+<p class="bigp-reassure"><strong>Your project is large?</strong> You can start with one of the packages above and expand when needed, or request a custom launch package priced after a meeting based on scope — with no obligation.</p>
 <div class="bigp-grid">
 <article class="bigp-card"><p class="bigp-no">01 · Foundation</p><h3>Core materials &amp; landing page</h3><ul class="ticks">
 <li>Premium bilingual sales brochure, 12–16 pages — print-ready and interactive digital editions</li>
@@ -516,7 +526,7 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 <li>Scaled media and lead management</li>
 </ul></article>
 </div>
-<div class="bigp-standards"><span>Arabic &amp; English, original Saudi-market copy</span><span>No prices inside materials</span><span>Legal approval before publishing</span><span>Launch-ready within 2–3 weeks of approved data</span></div>
+<div class="bigp-standards"><span class="hot">Priced after a meeting, based on scope</span><span>Arabic &amp; English, original Saudi-market copy</span><span>No prices inside materials</span><span>Legal approval before publishing</span><span>Launch-ready within 2–3 weeks of approved data</span></div>
 <p><a class="btn btn-ink" href="#request">Book a launch meeting for your project</a></p>
 </div></section>
 <section><div class="wrap">
