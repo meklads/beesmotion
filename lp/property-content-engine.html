@@ -420,6 +420,16 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 .shorts-grid iframe{width:100%;aspect-ratio:9/16;height:auto;border:0;border-radius:16px;background:#000}
 .shorts-grid figcaption{margin-top:.55rem;font-size:.95rem;color:#3d3d44;text-align:center}
 @media(max-width:900px){.shorts-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* big-projects section (owner order 2026-12-17): med/propmotion-style stages, PCE light system, no prices */
+.bigp{background:#f6f6f7}
+.bigp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
+.bigp-card{background:#fff;border:1px solid #e2e2e6;border-radius:20px;padding:1.6rem}
+.bigp-no{font-weight:700;color:var(--g7);letter-spacing:.06em;margin-bottom:.5rem}
+.bigp-note{margin-top:1rem;font-size:.92rem;color:var(--g7)}
+.bigp-standards{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
+.bigp-standards span{border:1px solid #d9d9de;border-radius:999px;padding:.45rem .9rem;background:#fff;font-size:.92rem}
+@media (max-width:900px){.bigp-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
@@ -480,6 +490,34 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
  <p class="k">الباقات</p><h2>ثلاث باقات: سعر واضح وموعد تسليم محدد</h2><p class="lead">سعر واضح وموعد محدد لكل باقة: اختر حسب حجم مشروعك، وابدأ خلال أيام من إرسال المواد.</p>
  <div class="packs"><article class="pack rv"><h3>عقار واحد</h3><p class="for">للمكاتب والوسطاء الذين يسوّقون وحدة أو عقاراً محدداً</p><p class="price">يبدأ من <b>2,400 ر.س</b><span> · 3 ريلز · تسليم خلال 5 أيام عمل · جولتا تعديل</span></p><p class="finote">السعر النهائي حسب النطاق بعد الاجتماع</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 ريلز من زوايا البيع المناسبة للعقار</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نسخ قصيرة للإعلانات</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نص إعلان ومنشور لكل ريل</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>مقاسات لكل منصة</span></li></ul><a class="btn btn-gold" href="#request" data-pack="عقار واحد" data-cta="pack">اطلب هذه الباقة</a></article><article class="pack rv hot"><span class="badge">الأكثر طلباً</span><h3>محتوى المشروع</h3><p class="for">للمطورين الذين يطلقون مشروعاً أو مرحلة جديدة</p><p class="price">يبدأ من <b>7,900 ر.س</b><span> · 8 ريلز + صفحة هبوط جاهزة · تسليم خلال 10 أيام عمل · جولتا تعديل</span></p><p class="finote">السعر النهائي حسب النطاق بعد الاجتماع</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>الزوايا الثماني كاملة</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ريلز لأنواع الوحدات المختلفة</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>صفحة هبوط للمشروع</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نصوص الحملة الإعلانية</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>مكتبة محتوى للمشروع</span></li></ul><a class="btn btn-gold" href="#request" data-pack="محتوى المشروع" data-cta="pack">اطلب هذه الباقة</a></article><article class="pack rv"><h3>المحتوى مع التفعيل</h3><p class="for">لمن يريد المحتوى وإطلاق الحملة معاً</p><p class="price">يبدأ من <b>11,900 ر.س</b><span> · تسليم خلال 10 أيام عمل + متابعة شهرية · جولتان لكل دفعة · غير شامل ميزانية الإعلانات المدفوعة</span></p><p class="finote">السعر النهائي حسب النطاق بعد الاجتماع</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>كل ما في محتوى المشروع</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>إعداد الحملات الإعلانية وإطلاقها</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ربط الاستفسارات بنموذج وتتبع</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تقرير دوري بالأداء</span></li></ul><a class="btn btn-gold" href="#request" data-pack="المحتوى مع التفعيل" data-cta="pack">اطلب هذه الباقة</a></article></div>
  <p class="knote"><b>واضح قبل أن تبدأ:</b> السعر النهائي يُحدَّد حسب نطاق مشروعك بعد اجتماع قصير. المدد أعلاه من استلام المواد كاملة، ولكل باقة جولتا تعديل. نرد على طلبك خلال 24 ساعة.</p>
+</div></section>
+<section class="bigp" id="big-projects"><div class="wrap">
+<p class="k">للمشاريع الكبيرة والإطلاقات</p>
+<h2>باكيج إطلاق متكامل — من الرسالة الأولى إلى أول عميل محتمل</h2>
+<p class="lead">شريك إطلاق شامل تحت هويتكم: نبني المواد والصفحة والمحتوى والوسائط في حزمة واحدة مترابطة، بالعربية والإنجليزية، لتسريع بيع الوحدات خلال أسابيع.</p>
+<div class="bigp-grid">
+<article class="bigp-card"><p class="bigp-no">01 · التأسيس</p><h3>المواد الأساسية وصفحة الهبوط</h3><ul class="ticks">
+<li>كراسة مبيعات فاخرة 12–16 صفحة بالعربية والإنجليزية — جاهزة للطباعة والتفاعل الرقمي</li>
+<li>صحيفة حقائق مختصرة ثنائية اللغة للمتابعة السريعة</li>
+<li>عرض تقديمي قصير لاجتماعات المبيعات والعروض الاستثمارية</li>
+<li>صفحة هبوط ثنائية اللغة بنموذج تسجيل مستثمرين وتوجيه تلقائي لفرق المبيعات وتتبع تحويلات</li>
+<li>دليل أسئلة شائعة ورحلة مشتري: أهلية وملكية وخطوات تسجيل واستشارة</li>
+</ul></article>
+<article class="bigp-card"><p class="bigp-no">02 · التفعيل</p><h3>محتوى الإطلاق والوسائط</h3><ul class="ticks">
+<li>بيان صحفي وبريد إعلاني ومحتوى موقع</li>
+<li>نصوص إعلانات مدفوعة وبنرات وسكربتات فيديو قصير، مكيّفة لكل منصة وشريحة</li>
+<li>خطة وسائط: قنوات واستهداف وتقدير وصول وتكلفة عميل محتمل</li>
+<li>تجهيز الحملات وأنظمة التتبع وإدارة أولية لمحتوى التواصل</li>
+</ul><p class="bigp-note">ميزانية الإعلانات المدفوعة تُموَّل من العميل مباشرة.</p></article>
+<article class="bigp-card"><p class="bigp-no">03 · التوسع</p><h3>خدمات تالية عند الحاجة</h3><ul class="ticks">
+<li>إظهار ثلاثي الأبعاد للوحدات</li>
+<li>محدد وحدات تفاعلي ومنصة مخزون رقمية</li>
+<li>عرض رئيسي كامل ومذكرة معلومات للمشتري</li>
+<li>وسائط وإدارة عملاء موسّعة</li>
+</ul></article>
+</div>
+<div class="bigp-standards"><span>عربي وإنجليزي بكتابة أصلية للسوق السعودي</span><span>بلا أسعار داخل المواد</span><span>اعتماد قانوني قبل النشر</span><span>جاهز للإطلاق خلال 2–3 أسابيع من اعتماد البيانات</span></div>
+<p><a class="btn btn-ink" href="#request">اطلب اجتماع إطلاق لمشروعك</a></p>
 </div></section>
 <section><div class="wrap">
  <p class="k">لماذا بيزموشن</p><h2>نفهم السوق السعودي… ونبني لبيع الوحدات</h2>
