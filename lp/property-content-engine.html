@@ -114,9 +114,9 @@ html[dir=rtl] .ans{background:linear-gradient(270deg,rgba(38,38,42,.12),rgba(38,
 .film button:hover .pl{transform:scale(1.08)}
 .pl .ic{width:1.8rem;height:1.8rem}
 .film figcaption{margin-top:.8rem;font-size:.95rem;color:var(--g7)}
-.gal{columns:3 18rem;column-gap:1.25rem;margin-top:2.5rem}
-.gal button{display:block;width:100%;margin-bottom:1.25rem;border:0;padding:0;background:none;border-radius:var(--r);overflow:hidden;cursor:zoom-in;break-inside:avoid}
-.gal img{width:100%;height:auto;transition:transform .5s}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}@media(max-width:992px){.gal{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.gal{grid-template-columns:1fr}}
+.gal button{display:block;width:100%;aspect-ratio:16/9;margin-bottom:0;border:0;padding:0;background:none;border-radius:var(--r);overflow:hidden;cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal button:hover img{transform:scale(1.03)}
 dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;margin:auto}
 dialog::backdrop{background:rgba(10,10,11,.88)}
@@ -295,7 +295,7 @@ html[dir=rtl] .io-arrow .ic{transform:scaleX(-1)}
 .pack.hot .price b{color:#fff}
 .finote{font-size:.82rem;color:var(--g7);margin-bottom:1.2rem}
 .pack.hot .finote{color:rgba(255,255,255,.5)}
-.gal figure{margin-bottom:1.25rem;break-inside:avoid}
+.gal figure{margin:0}
 .gal figcaption{margin-top:.55rem;font-size:.92rem;color:var(--g7)}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
 .case{background:#fff;border:1px solid #e2e2e6;border-radius:20px;overflow:hidden}
