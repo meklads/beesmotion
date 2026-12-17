@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Property Content Engine: Turn Project Files Into Reels That Sell | Bees Motion</title>
+<meta name="description" content="We turn your existing property photos, 3D renders, and floor plans into high-converting vertical reels and ad copy for the Saudi real estate market — with zero new shoots.">
+<link rel="canonical" href="https://beesmotion.com/lp/property-content-engine-en.html">
+<link rel="alternate" hreflang="ar" href="https://beesmotion.com/lp/property-content-engine.html">
+<link rel="alternate" hreflang="en" href="https://beesmotion.com/lp/property-content-engine-en.html">
+<link rel="alternate" hreflang="x-default" href="https://beesmotion.com/lp/property-content-engine-en.html">
+<link rel="icon" href="/assets/img/bees-motion-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f6f7f9;
+  --bg-tint:#eef4f6;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --accent:#0f3d4c;
+  --accent-h:#0a2b36;
+  --accent-line:#cbd5e1;
+  --border:#e2e8f0;
+  --radius:18px;
+  --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.04);
+  --shadow-md:0 4px 16px rgba(15,23,42,.06),0 18px 40px rgba(15,23,42,.07);
+  --gut:clamp(1.25rem,4vw,2.5rem);
+  --max:78rem;
+  --fd:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --fa:"Tajawal","IBM Plex Sans Arabic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fd);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=ar] body{font-family:var(--fa);line-height:1.82}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.skip{position:absolute;inset-inline-start:-999px;top:.5rem;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:200}
+.skip:focus{inset-inline-start:.5rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(4rem,7.5vw,6.25rem)}
+.sec-w{background:var(--bg)}
+.sec-s{background:var(--bg-soft)}
+
+/* typography */
+.k{display:inline-flex;align-items:center;gap:.65rem;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+html[lang=ar] .k{letter-spacing:0;font-size:.92rem}
+.k::before{content:"";width:1.5rem;height:2px;background:var(--accent);border-radius:2px;flex:none}
+h1,h2,h3{font-family:var(--fd);color:var(--ink)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:var(--fa)}
+h2{font-size:clamp(1.85rem,3.6vw,2.85rem);font-weight:700;line-height:1.18;letter-spacing:-.025em;max-width:24ch;margin-bottom:.85rem}
+html[lang=ar] h2{letter-spacing:0;line-height:1.34;font-weight:800}
+h3{font-size:1.15rem;font-weight:700;line-height:1.38}
+.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:var(--ink-2);max-width:42rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.1rem;padding:0 1.65rem;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-pri{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 18px rgba(15,61,76,.18)}
+.btn-pri:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn-out{background:#fff;color:var(--ink);border-color:var(--accent-line)}
+.btn-out:hover{border-color:var(--ink);background:var(--bg-soft)}
+.btn-inv{background:#fff;color:var(--ink);border-color:#fff}
+.btn-inv:hover{background:#f1f5f9}
+.btn-inv-out{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-inv-out:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn .ic{width:1.15rem;height:1.15rem}
+.ic{width:1.35rem;height:1.35rem;flex:none}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:74px}
+.hdr .logo img{height:36px;width:auto}
+.hdr-r{display:flex;align-items:center;gap:.75rem}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:700;font-family:var(--fd);background:var(--bg-soft)}
+.lang a,.lang span{padding:.38rem .75rem;text-decoration:none;color:var(--ink-2)}
+.lang span{background:var(--ink);color:#fff}
+.hdr .btn{min-height:2.55rem;padding:0 1.25rem;font-size:.88rem}
+
+/* hero — clean light architectural split */
+.hero{background:radial-gradient(circle at 18% 20%,#eef4f6 0%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);padding-block:clamp(3.2rem,6vw,5.2rem) clamp(3.5rem,6vw,5.2rem);border-bottom:1px solid var(--border)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.75rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin-bottom:1.2rem;color:var(--ink)}
+html[lang=ar] .hero h1{letter-spacing:0;line-height:1.25;font-size:clamp(2.1rem,4.2vw,3.45rem)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(1.02rem,1.35vw,1.16rem);color:var(--ink-2);max-width:38rem;margin-bottom:1.9rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.trust-chips{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;margin-top:1.5rem;padding-top:1.35rem;border-top:1px solid var(--border);list-style:none}
+.trust-chips li{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.trust-chips .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.hero-stage{display:flex;flex-direction:column;align-items:center}
+.hero-frame{width:min(330px,100%);background:#fff;border:1px solid var(--border);border-radius:26px;padding:10px;box-shadow:var(--shadow-md)}
+.hero-frame video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#0f172a}
+.hero-cap{margin-top:.85rem;font-size:.84rem;color:var(--muted);text-align:center;font-weight:500}
+
+/* logos strip */
+.proof-bar{padding-block:2.2rem;background:var(--bg-soft);border-bottom:1px solid var(--border)}
+.proof-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.75rem;flex-wrap:wrap}
+.proof-l{font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:.85rem}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.logos img{height:50px;max-width:138px;width:auto;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem .85rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.logos img:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat{display:flex;align-items:center;gap:.9rem;padding-inline-start:1.8rem;border-inline-start:1px solid var(--accent-line)}
+.stat b{font-family:var(--fd);font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+.stat span{font-size:.92rem;font-weight:600;color:var(--ink-2);max-width:12rem;line-height:1.45}
+
+/* problem cards */
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.4rem}
+.prob{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.85rem;box-shadow:var(--shadow-sm)}
+.prob .n{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:10px;background:var(--bg-tint);color:var(--accent);font-family:var(--fd);font-size:.85rem;font-weight:800;margin-bottom:1.25rem}
+.prob h3{margin-bottom:.5rem;color:var(--ink)}
+.prob p{color:var(--ink-2);font-size:.96rem}
+.ans{margin-top:1.75rem;padding:1.4rem 1.75rem;border-radius:var(--radius);border:1px solid #cbd5e1;background:var(--bg-tint);font-size:clamp(1rem,1.3vw,1.14rem);color:var(--ink);font-weight:500}
+.ans b{color:var(--accent);font-weight:800}
+
+/* input -> output */
+.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.25rem;align-items:stretch;margin-top:2.4rem}
+.io-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-sm)}
+.io-box.out{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow-md)}
+.io-box h3{font-size:.92rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:1.25rem}
+html[lang=ar] .io-box h3{letter-spacing:0;font-size:1.05rem}
+.io-box.out h3{color:#7dd3fc}
+.io-box ul{list-style:none;display:grid;gap:.8rem}
+.io-box li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-2)}
+.io-box.out li{color:rgba(255,255,255,.92)}
+.io-box li .ic{width:1.15rem;height:1.15rem;color:#7dd3fc;margin-top:.28rem}
+.io-src li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:.62rem}
+.io-box .tip{margin-top:1.35rem;padding-top:1.1rem;border-top:1px solid var(--border);font-size:.92rem;color:var(--muted)}
+.io-arrow{display:grid;place-items:center}
+.io-arrow span{width:3.25rem;height:3.25rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+html[dir=rtl] .io-arrow .ic{transform:scaleX(-1)}
+
+/* 8 reels gallery */
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;margin-top:2.2rem}
+.reels figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:8px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.reels figure:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:11px;background:#0f172a}
+.reels figcaption{margin-top:.6rem;padding-inline:.25rem;font-size:.9rem;font-weight:700;color:var(--ink);text-align:center}
+
+/* 8 angles */
+.angles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem;counter-reset:ang}
+.ang{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.55rem 1.45rem;counter-increment:ang;box-shadow:var(--shadow-sm)}
+.ang::before{content:counter(ang,decimal-leading-zero);display:block;font-family:var(--fd);font-size:1.55rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.85rem}
+.ang h3{margin-bottom:.4rem;font-size:1.05rem}
+.ang p{color:var(--ink-2);font-size:.92rem}
+.honest{margin-top:2rem;display:flex;gap:1.25rem;align-items:flex-start;background:#fff;border:1px solid var(--accent-line);border-inline-start:4px solid var(--accent);border-radius:var(--radius);padding:1.6rem 1.85rem;box-shadow:var(--shadow-sm)}
+.honest .ic{width:2.1rem;height:2.1rem;color:var(--accent);margin-top:.1rem}
+.honest h3{margin-bottom:.3rem;color:var(--ink)}
+.honest p{color:var(--ink-2);max-width:54rem;font-size:.96rem}
+
+/* packages — high contrast light + deep slate featured card */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;align-items:stretch}
+.pack{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.8rem;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-sm)}
+.pack.hot{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-md)}
+.badge{position:absolute;top:-.85rem;inset-inline-start:1.8rem;background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;padding:.32rem .95rem;border-radius:999px;box-shadow:0 4px 12px rgba(15,61,76,.28)}
+.pack h3{font-size:1.45rem;font-weight:800;margin-bottom:.35rem;color:var(--ink)}
+.pack.hot h3{color:#fff}
+.pack .for{color:var(--muted);margin-bottom:1.25rem;min-height:2.8em;font-size:.94rem}
+.pack.hot .for{color:rgba(255,255,255,.72)}
+.price-box{padding:1rem 0 1.1rem;margin-bottom:1.25rem;border-block:1px solid var(--border)}
+.pack.hot .price-box{border-color:rgba(255,255,255,.14)}
+.price{font-size:.95rem;color:var(--ink-2)}
+.price b{font-family:var(--fd);font-size:1.85rem;font-weight:800;color:var(--ink);margin-inline:.2rem}
+.pack.hot .price{color:rgba(255,255,255,.78)}
+.pack.hot .price b{color:#fff}
+.meta-line{margin-top:.35rem;font-size:.86rem;font-weight:600;color:var(--accent)}
+.pack.hot .meta-line{color:#7dd3fc}
+.finote{margin-top:.35rem;font-size:.8rem;color:var(--muted)}
+.pack.hot .finote{color:rgba(255,255,255,.6)}
+.pack ul{list-style:none;display:grid;gap:.7rem;margin-bottom:1.8rem;flex:1}
+.pack li{display:flex;gap:.65rem;align-items:flex-start;color:var(--ink-2);font-size:.95rem}
+.pack.hot li{color:rgba(255,255,255,.92)}
+.pack li .ic{width:1.1rem;height:1.1rem;color:var(--accent);margin-top:.28rem}
+.pack.hot li .ic{color:#7dd3fc}
+.pack .btn{width:100%}
+.knote{margin-top:1.75rem;color:var(--ink-2);font-size:.93rem;max-width:54rem;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:1rem 1.3rem}
+
+/* real works gallery */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.note{font-size:.88rem;color:var(--muted);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:2rem}
+.gal figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.gal button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.03)}
+.gal figcaption{padding:.85rem 1rem;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:2.2rem}
+.case{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.case .cimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cbody{padding:1.75rem;display:flex;flex-direction:column;flex:1}
+.cbody h3{font-size:1.3rem;margin-bottom:.45rem}
+.cbody > p{color:var(--ink-2);font-size:.95rem}
+.gives{font-weight:800;font-size:.9rem;color:var(--accent);margin:1.1rem 0 .5rem}
+.ticks{list-style:none;display:grid;gap:.45rem;margin-bottom:1.35rem;flex:1}
+.ticks li{position:relative;padding-inline-start:1.3rem;color:var(--ink-2);font-size:.93rem}
+.ticks li::before{content:"\2713";position:absolute;inset-inline-start:0;font-weight:800;color:var(--accent)}
+.more{align-self:flex-start;font-weight:700;font-size:.94rem;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:.12rem}
+.more:hover{color:var(--accent-h);border-color:var(--accent-h)}
+
+/* steps & why */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.2rem;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.45rem;counter-increment:s;box-shadow:var(--shadow-sm)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:8px;background:var(--bg-tint);color:var(--accent);font-family:var(--fd);font-weight:800;font-size:.82rem;margin-bottom:1rem}
+.steps h3{font-size:1.12rem;margin-bottom:.4rem}
+.steps p{color:var(--ink-2);font-size:.92rem}
+
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem}
+.why{background:#fff;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow-sm)}
+.why h3{font-size:1.18rem;margin-bottom:.5rem}
+.why p{color:var(--ink-2);font-size:.95rem}
+.fors{margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.fors b{font-weight:700;margin-inline-end:.4rem;color:var(--ink-2);font-size:.93rem}
+.fors span{padding:.45rem 1rem;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--ink-2)}
+
+/* form */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(1.75rem,4vw,3.5rem);align-items:start;margin-top:2rem}
+form{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(1.5rem,3vw,2.35rem);box-shadow:var(--shadow-md)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:1rem;color:var(--ink)}
+label i{font-style:normal;color:#dc2626}
+input,select,textarea{display:block;width:100%;margin-top:.38rem;font:inherit;font-weight:400;font-size:.98rem;color:var(--ink);background:var(--bg-soft);border:1px solid var(--accent-line);border-radius:12px;padding:.75rem .95rem;min-height:3rem;transition:border-color .18s,background .18s}
+textarea{min-height:5.2rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.chk{display:flex;gap:.65rem;align-items:flex-start;font-weight:500;color:var(--ink-2);font-size:.9rem}
+.chk input{width:1.1rem;height:1.1rem;min-height:0;margin-top:.3rem;accent-color:var(--accent);flex:none}
+form .btn{width:100%;margin-top:.35rem}
+.alt{text-align:center;margin-top:.95rem;font-size:.92rem;color:var(--muted)}
+.alt a{color:var(--accent);font-weight:700}
+.msg{min-height:1.3em;margin-top:.75rem;font-size:.9rem}.msg.err{color:#b91c1c}
+.after{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.85rem}
+.after h3{margin-bottom:1.2rem;color:var(--ink);font-size:1.18rem}
+.after ol{list-style:none;display:grid;gap:1.1rem;counter-reset:a}
+.after li{display:flex;gap:.85rem;color:var(--ink-2);counter-increment:a;font-size:.95rem;align-items:flex-start}
+.after li::before{content:counter(a);flex:none;width:1.95rem;height:1.95rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-size:.82rem;font-weight:800}
+
+/* faq */
+.faqg{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.45fr);gap:clamp(1.75rem,4vw,4rem);align-items:start}
+details{border-bottom:1px solid var(--border);background:transparent}
+summary{list-style:none;cursor:pointer;padding:1.25rem 0;font-weight:700;font-size:1.03rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--fd);font-weight:400;font-size:1.5rem;color:var(--accent);line-height:1;transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:1.25rem;color:var(--ink-2);max-width:46rem;font-size:.95rem}
+
+/* bottom extra services & ProjectLaunch strip & footer */
+.xsvcs{background:#fff;border-top:1px solid var(--border);padding-block:1.6rem}
+.xsvcs-in{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;align-items:center;justify-content:space-between}
+.xsvcs-t{font-weight:800;font-size:.95rem;color:var(--ink)}
+.xsvcs-links{display:flex;flex-wrap:wrap;gap:.6rem 1.35rem}
+.xsvcs a{color:var(--accent);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:.1rem}
+.xsvcs a:hover{border-color:var(--accent)}
+
+.plstrip{background:var(--ink);color:#fff}
+.plstrip-in{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;align-items:center;justify-content:space-between;padding-block:1.65rem}
+.plstrip p{font-size:1rem;color:#fff}
+.plstrip span{color:rgba(255,255,255,.72)}
+
+footer{background:#0b1120;color:rgba(255,255,255,.68);font-size:.88rem;padding-block:1.85rem 5.5rem;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+
+/* floating whatsapp & mobile bar */
+.wafloat{position:fixed;inset-inline-end:1.25rem;bottom:5.25rem;z-index:40;width:3.4rem;height:3.4rem;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(22,163,74,.32)}
+.wafloat .ic{width:1.75rem;height:1.75rem}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:39;display:grid;grid-template-columns:1.35fr 1fr;gap:.6rem;padding:.65rem var(--gut) calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);transform:translateY(110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar .btn{min-height:2.85rem;padding:0 1rem;font-size:.92rem}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(15,23,42,.86)}
+dialog img{max-width:min(94vw,1400px);max-height:86vh;width:auto;height:auto;border-radius:12px}
+dialog .x{display:block;margin:0 0 .6rem auto;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer}
+html[dir=rtl] dialog .x{margin:0 auto .6rem 0}
+
+@media(max-width:62rem){
+  .hero .wrap,.fgrid,.faqg,.io,.cases{grid-template-columns:1fr}
+  .probs,.packs,.whys,.gal{grid-template-columns:1fr}
+  .steps,.angles{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .io-arrow .ic{transform:rotate(90deg)!important}
+  .pack .for{min-height:0}
+  .stat{padding-inline-start:0;border:0}
+}
+@media(max-width:40rem){
+  .hdr .btn{display:none}
+  .two,.steps,.angles{grid-template-columns:1fr}
+  .ctas .btn{width:100%}
+  .logos img{height:40px;max-width:112px}
+}
+@media(min-width:62.01rem){.bar{display:none}.wafloat{bottom:1.5rem}footer{padding-bottom:1.85rem}}
+</style>
+<script src="/assets/js/site-config.js"></script>
+<script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr"><div class="wrap">
+ <a class="logo" href="/"><img src="/assets/img/brands/bees-motion-logo.webp" alt="Bees Motion" width="110" height="36"></a>
+ <div class="hdr-r">
+  <nav class="lang" aria-label="Language"><a href="property-content-engine.html" data-keepqs hreflang="ar" lang="ar">AR</a><span aria-current="true">EN</span></nav>
+  <a class="btn btn-pri" href="#request" data-cta="header">Request Package</a>
+ </div>
+</div></header>
+
+<main id="main">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="k">Property Content Engine · Bees Motion</p>
+   <h1>Turn existing project files into <em>reels that sell units</em></h1>
+   <p class="sub">Already have renders, photos, or floor plans? We transform them in fixed business days into vertical ad reels across 8 proven buying angles plus ready-to-run campaign copy — no new shoots and no launch delays.</p>
+   <div class="ctas">
+    <a class="btn btn-pri" href="#request" data-cta="hero">Request Your Package</a>
+    <a class="btn btn-out" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg>Chat on WhatsApp</a>
+   </div>
+   <ul class="trust-chips">
+    <li><span class="dot"></span>No new shoot required</li>
+    <li><span class="dot"></span>Delivered in 5–10 business days</li>
+    <li><span class="dot"></span>Reply within 24 hours</li>
+   </ul>
+  </div>
+  <div class="hero-stage">
+   <div class="hero-frame">
+    <video src="/assets/video/lp-naseem/hero.mp4" poster="/assets/video/lp-naseem/hero-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Live sample: Naseem Alharam Hero Reel"></video>
+   </div>
+   <p class="hero-cap">Live sample from our studio: Hero Reel — Naseem Alharam (Al Rajhi)</p>
+  </div>
+ </div>
+</section>
+
+<div class="proof-bar"><div class="wrap">
+ <div>
+  <p class="proof-l">Saudi developers and institutions our group has worked with</p>
+  <div class="logos"><img src="/assets/img/clients/al-owla.png" alt="الأولى للتطوير" loading="lazy" decoding="async"><img src="/assets/img/clients/aqarat.png" alt="عقارات العيسائي" loading="lazy" decoding="async"><img src="/assets/img/clients/imc-150x150.png" alt="المركز الطبي الدولي" loading="lazy" decoding="async"><img src="/assets/img/clients/makyon.png" alt="مكيون" loading="lazy" decoding="async"><img src="/assets/img/clients/mwl-logo-vertical.png" alt="رابطة العالم الإسلامي" loading="lazy" decoding="async"><img src="/assets/img/clients/rafal.png" alt="رافال" loading="lazy" decoding="async"><img src="/assets/img/clients/toyota.png" alt="تويوتا" loading="lazy" decoding="async"></div>
+ </div>
+ <div class="stat"><b>+15</b><span>years of real estate production in KSA &amp; GCC</span></div>
+</div></div>
+
+<section class="sec-w"><div class="wrap">
+ <p class="k">The Real Bottleneck</p>
+ <h2>You paid for renders and photos — but they sit idle in a PDF</h2>
+ <div class="probs">
+  <div class="prob"><span class="n">01</span><h3>Strong assets, zero pipeline</h3><p>Developers invest heavily in 3D renders and photography, post them twice, and leave the sales center waiting for leads.</p></div>
+  <div class="prob"><span class="n">02</span><h3>One video never convinces every buyer</h3><p>End-users care about lifestyle, investors care about yield, families care about location. One generic edit loses two-thirds of the market.</p></div>
+  <div class="prob"><span class="n">03</span><h3>Every new offer starts from scratch</h3><p>Waiting weeks for a fresh production run means missing peak demand and paying more per qualified lead.</p></div>
+ </div>
+ <p class="ans"><b>The practical fix:</b> We turn the project folder you already have into a complete ad-ready reel library across 8 distinct buying angles.</p>
+</div></section>
+
+<section class="sec-s"><div class="wrap">
+ <p class="k">How It Works</p>
+ <h2>Send what you have today. Launch working ads next week.</h2>
+ <div class="io">
+  <div class="io-box io-src">
+   <h3>What you send</h3>
+   <ul>
+    <li>Existing property or site photos</li>
+    <li>3D exterior and interior renders</li>
+    <li>Unit floor plans and specs</li>
+    <li>Pricing, payment plan, or current offer</li>
+    <li>Any previous video and brand guidelines</li>
+   </ul>
+   <p class="tip">No 3D renders yet? Our sister company produces architectural visualization from your plans under a separate quote.</p>
+  </div>
+  <div class="io-arrow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  <div class="io-box out">
+   <h3>What you receive ready to run</h3>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>9:16 vertical reels engineered to stop scrolling and drive inquiries</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Short performance cuts for Snapchat, Instagram, and TikTok ads</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ready-to-publish ad copy and captions for every reel</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Clean cover frames and exports sized for every platform</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated lead-capture landing page (Project Content package)</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec-w" id="proof"><div class="wrap">
+ <p class="k">Live Proof</p>
+ <h2>8 real reels produced for Naseem Alharam — Al Rajhi</h2>
+ <p class="lead">Built directly from existing project materials with zero extra shoot days. Illustrative scenes are clearly labeled inside the video.</p>
+ <div class="reels"><figure><video src="/assets/video/lp-naseem/hero.mp4" poster="/assets/video/lp-naseem/hero-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Hero — Naseem Alharam"></video><figcaption>Hero</figcaption></figure><figure><video src="/assets/video/lp-naseem/hotels.mp4" poster="/assets/video/lp-naseem/hotels-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Hotels — Naseem Alharam"></video><figcaption>Hotels</figcaption></figure><figure><video src="/assets/video/lp-naseem/residential.mp4" poster="/assets/video/lp-naseem/residential-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Residential — Naseem Alharam"></video><figcaption>Residential</figcaption></figure><figure><video src="/assets/video/lp-naseem/furnished.mp4" poster="/assets/video/lp-naseem/furnished-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Furnished Units — Naseem Alharam"></video><figcaption>Furnished Units</figcaption></figure><figure><video src="/assets/video/lp-naseem/mosque.mp4" poster="/assets/video/lp-naseem/mosque-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Mosque — Naseem Alharam"></video><figcaption>Mosque</figcaption></figure><figure><video src="/assets/video/lp-naseem/museum.mp4" poster="/assets/video/lp-naseem/museum-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Museum — Naseem Alharam"></video><figcaption>Museum</figcaption></figure><figure><video src="/assets/video/lp-naseem/landscape.mp4" poster="/assets/video/lp-naseem/landscape-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Landscape — Naseem Alharam"></video><figcaption>Landscape</figcaption></figure><figure><video src="/assets/video/lp-naseem/guest.mp4" poster="/assets/video/lp-naseem/guest-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="Guest Experience — Naseem Alharam"></video><figcaption>Guest Experience</figcaption></figure></div>
+</div></section>
+
+<section class="sec-s"><div class="wrap">
+ <p class="k">The 8 Buying Angles</p>
+ <h2>Eight angles designed for every buyer profile</h2>
+ <div class="angles">
+  <div class="ang"><h3>Property Walkthrough</h3><p>Lets buyers experience layout, arrival, and space before visiting.</p></div>
+  <div class="ang"><h3>Lifestyle</h3><p>Shows everyday family life, calm surroundings, and community amenities.</p></div>
+  <div class="ang"><h3>Design &amp; Finishes</h3><p>Highlights the details that justify your price over competing projects.</p></div>
+  <div class="ang"><h3>Location Power</h3><p>Spotlights key roads, landmarks, and daily conveniences nearby.</p></div>
+  <div class="ang"><h3>Investment Case</h3><p>Speaks to investors using your actual area demand and yield facts.</p></div>
+  <div class="ang"><h3>Offer &amp; Payment Plan</h3><p>Makes early-bird terms or installments crystal clear to act on.</p></div>
+  <div class="ang"><h3>Problem &amp; Solution</h3><p>Opens with a real buyer frustration and positions your unit as the fix.</p></div>
+  <div class="ang"><h3>Direct Call to Action</h3><p>A crisp, high-intent reel focused on booking a viewing now.</p></div>
+ </div>
+ <div class="honest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><h3>Our rule: show the property truthfully</h3><p>We never invent rooms, views, or amenities missing from your brief. Every claim comes from your approved facts, and conceptual scenes are clearly labeled.</p></div></div>
+</div></section>
+
+<section class="sec-w" id="packages"><div class="wrap">
+ <p class="k">Packages &amp; Pricing</p>
+ <h2>Clear Saudi market pricing and fixed delivery windows</h2>
+ <p class="lead">Pick the package that matches your inventory. Exact deliverables, timeline, and final quote are confirmed in writing before we start.</p>
+ <div class="packs">
+  <article class="pack">
+   <h3>Single Property</h3>
+   <p class="for">For brokerages and offices marketing a single unit, villa, or building</p>
+   <div class="price-box">
+    <p class="price">Starts from <b>SAR 2,400</b></p>
+    <p class="meta-line">3 ad reels · 5 business days · 2 revision rounds</p>
+    <p class="finote">Final price confirmed in writing based on scope</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 vertical reels covering the strongest buying angles</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Short performance cuts ready for paid ads</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ad copy and post captions for each reel</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Platform-ready exports and cover frames</span></li>
+   </ul>
+   <a class="btn btn-out" href="#request" data-pack="Single Property" data-cta="pack">Request Single Property</a>
+  </article>
+
+  <article class="pack hot">
+   <span class="badge">Most Requested</span>
+   <h3>Project Content</h3>
+   <p class="for">For developers launching a project or a new sales phase</p>
+   <div class="price-box">
+    <p class="price">Starts from <b>SAR 7,900</b></p>
+    <p class="meta-line">8 reels across all 8 angles · 10 business days · 2 revision rounds</p>
+    <p class="finote">Final price depends on unit types and scope</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>8 full reels covering all 8 buying angles</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dedicated reels for key unit types in the project</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lead-capture landing page for the project</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Complete campaign ad copy set</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Organized content library ready for your sales team</span></li>
+   </ul>
+   <a class="btn btn-inv" href="#request" data-pack="Project Content" data-cta="pack">Request Project Content</a>
+  </article>
+
+  <article class="pack">
+   <h3>Content + Activation</h3>
+   <p class="for">For developers who want both production and live campaign management</p>
+   <div class="price-box">
+    <p class="price">Starts from <b>SAR 11,900</b></p>
+    <p class="meta-line">10-day delivery + monthly campaign management · 2 rounds/batch</p>
+    <p class="finote">Excludes paid media ad spend on ad platforms</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Everything in the Project Content package</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Campaign setup and launch on the right ad platforms</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lead form, WhatsApp, and conversion tracking setup</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Periodic performance report and ad optimization</span></li>
+   </ul>
+   <a class="btn btn-out" href="#request" data-pack="Content + Activation" data-cta="pack">Request Content + Activation</a>
+  </article>
+ </div>
+ <p class="knote"><b>Clear before kickoff:</b> After a short call and reviewing your files, we send a written proposal locking deliverables, schedule, and final price. No hidden fees.</p>
+</div></section>
+
+<section class="sec-s" id="work"><div class="wrap">
+ <div class="whead">
+  <div><p class="k">Real Work</p><h2>Work produced for Saudi developers and institutions</h2></div>
+  <p class="note">Click any image to enlarge</p>
+ </div>
+ <div class="gal"><figure><button type="button" data-full="/assets/lp-v3/naseem-aerial-2400.webp"><img src="/assets/lp-v3/naseem-aerial-1200.webp" srcset="/assets/lp-v3/naseem-aerial-1200.webp 1200w, /assets/lp-v3/naseem-aerial-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Naseem Al Haram, Al Rajhi · Makkah" loading="lazy" decoding="async"></button><figcaption>Naseem Al Haram, Al Rajhi · Makkah</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-12-2400.webp"><img src="/assets/lp-v3/wahat-cam-12-1200.webp" srcset="/assets/lp-v3/wahat-cam-12-1200.webp 1200w, /assets/lp-v3/wahat-cam-12-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Wahat Al Salam, Al-Issai Real Estate · Neighbourhood" loading="lazy" decoding="async"></button><figcaption>Wahat Al Salam, Al-Issai Real Estate · Neighbourhood</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/albayan-01-2400.webp"><img src="/assets/lp-v3/albayan-01-1200.webp" srcset="/assets/lp-v3/albayan-01-1200.webp 1200w, /assets/lp-v3/albayan-01-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Al-Bayan University · Campus" loading="lazy" decoding="async"></button><figcaption>Al-Bayan University · Campus</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-30-1-2400.webp"><img src="/assets/lp-v3/wahat-cam-30-1-1200.webp" srcset="/assets/lp-v3/wahat-cam-30-1-1200.webp 1200w, /assets/lp-v3/wahat-cam-30-1-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Wahat Al Salam, Al-Issai Real Estate · Water Canal" loading="lazy" decoding="async"></button><figcaption>Wahat Al Salam, Al-Issai Real Estate · Water Canal</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/alowla-nakheel-03-2400.webp"><img src="/assets/lp-v3/alowla-nakheel-03-1200.webp" srcset="/assets/lp-v3/alowla-nakheel-03-1200.webp 1200w, /assets/lp-v3/alowla-nakheel-03-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Al Oula Development · Al Nakheel Residential" loading="lazy" decoding="async"></button><figcaption>Al Oula Development · Al Nakheel Residential</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-21-shops-2400.webp"><img src="/assets/lp-v3/wahat-cam-21-shops-1200.webp" srcset="/assets/lp-v3/wahat-cam-21-shops-1200.webp 1200w, /assets/lp-v3/wahat-cam-21-shops-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="Wahat Al Salam, Al-Issai Real Estate · Retail Frontage" loading="lazy" decoding="async"></button><figcaption>Wahat Al Salam, Al-Issai Real Estate · Retail Frontage</figcaption></figure></div>
+</div></section>
+
+<section class="sec-w"><div class="wrap">
+ <p class="k">Case Studies</p>
+ <h2>Two projects from concept to launch day</h2>
+ <div class="cases">
+  <article class="case">
+   <span class="cimg"><img src="/assets/lp/exhibitions/booth-projects-viewer.webp" alt="Makkah Charter, Muslim World League" loading="lazy" decoding="async"></span>
+   <div class="cbody">
+    <h3>Makkah Charter, Muslim World League</h3>
+    <p>Ramadan Forum at Hilton Jeddah: end-to-end interactive exhibition experience from design to live operation.</p>
+    <p class="gives">What our group delivered</p>
+    <ul class="ticks">
+     <li>Full interactive booth design, build, and live operation</li>
+     <li>Smart architectural maquette connected to touchscreen software</li>
+     <li>Interactive global news &amp; projects application</li>
+     <li>Interactive commemorative visitor photo station</li>
+    </ul>
+    <a class="more" href="https://3dgraphicshouse.com/insights/projects/makkah-charter-mwl-en.html" target="_blank" rel="noopener">Read the case study</a>
+   </div>
+  </article>
+  <article class="case">
+   <span class="cimg"><img src="/assets/lp-v3/naseem-int-living-1200.webp" alt="Naseem Al Haram, Al Rajhi" loading="lazy" decoding="async"></span>
+   <div class="cbody">
+    <h3>Naseem Al Haram, Al Rajhi</h3>
+    <p>Residential development in Makkah: one cohesive visual story from aerial masterplan to interior living spaces.</p>
+    <p class="gives">What our group delivered</p>
+    <ul class="ticks">
+     <li>Cinematic 3D CGI launch film</li>
+     <li>Physical architectural scale model for the sales center</li>
+     <li>Consistent exterior and interior architectural renders</li>
+     <li>Full vertical reels package ready for digital campaigns</li>
+    </ul>
+    <a class="more" href="https://3dgraphicshouse.com/insights/projects/naseem-al-haram-makkah-en.html" target="_blank" rel="noopener">Read the case study</a>
+   </div>
+  </article>
+ </div>
+</div></section>
+
+<section class="sec-s"><div class="wrap">
+ <p class="k">Process</p>
+ <h2>From project folder to launch in 4 steps</h2>
+ <ol class="steps">
+  <li><h3>Send your files</h3><p>Photos, renders, plans, and project specs in whatever format you have.</p></li>
+  <li><h3>Approve angles</h3><p>We map the buying angles and ad copy for your approval before editing.</p></li>
+  <li><h3>Produce &amp; review</h3><p>Fast production with human creative and factual QA on every frame.</p></li>
+  <li><h3>Deliver &amp; launch</h3><p>Receive ready-to-run files for your team — or launch campaigns with us.</p></li>
+ </ol>
+ <div class="whys">
+  <div class="why"><h3>Built for property sales</h3><p>Every second is structured to generate qualified buyer inquiries, not empty views.</p></div>
+  <div class="why"><h3>Fast, human-directed</h3><p>Modern production speed paired with senior creative review on every deliverable.</p></div>
+  <div class="why"><h3>Full-group capability</h3><p>Need 3D renders, launch films, or maquettes? Our sister company handles them seamlessly.</p></div>
+ </div>
+ <div class="fors"><b>Built for:</b><span>Real estate developers</span><span>Property marketing teams</span><span>Brokerages &amp; offices</span><span>Launch agencies</span></div>
+</div></section>
+
+<section class="sec-w" id="request"><div class="wrap">
+ <p class="k">Start Now</p>
+ <h2>Send us your project details</h2>
+ <p class="lead">Tell us about the property and what materials you already have — we will reply within 24 hours.</p>
+ <div class="fgrid">
+  <form id="lead" novalidate>
+   <div class="two">
+    <label>Name <i>*</i><input name="name" autocomplete="name" required></label>
+    <label>Company / Office<input name="company" autocomplete="organization"></label>
+   </div>
+   <div class="two">
+    <label>Mobile or WhatsApp <i>*</i><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr"></label>
+    <label>Package <i>*</i><select name="pack" required><option value="">Choose a package</option><option>Single Property</option><option>Project Content</option><option>Content + Activation</option><option>Not sure yet — help me choose</option></select></label>
+   </div>
+   <label>About the project (optional)<textarea name="notes" maxlength="600" placeholder="Example: Villa compound in Riyadh, we have 3D renders and plans, launching in 2 weeks"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+   <label class="chk"><input type="checkbox" name="consent" required><span>I agree to Bees Motion contacting me regarding this request.</span></label>
+   <button class="btn btn-pri" type="submit">Submit Request</button>
+   <p id="msg" class="msg" role="status" aria-live="polite"></p>
+   <p class="alt"><a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">Or chat directly on WhatsApp</a></p>
+  </form>
+  <aside class="after">
+   <h3>What happens next?</h3>
+   <ol>
+    <li>We reach out within 24 hours to align on your target buyer.</li>
+    <li>We review your existing files and recommend the best selling angles.</li>
+    <li>You receive a written proposal with deliverables, timeline, and final price.</li>
+   </ol>
+  </aside>
+ </div>
+</div></section>
+
+<section class="sec-s"><div class="wrap faqg">
+ <div><p class="k">FAQ</p><h2>Clear answers before you decide</h2></div>
+ <div>
+  <details><summary>What materials do I need to send?</summary><p>Whatever you already have: site photos, 3D renders, floor plans, project brochure, existing clips, and brand logo.</p></details>
+  <details><summary>How many reels are included and how fast?</summary><p>Single Property: 3 reels in 5 business days. Project Content: 8 reels in 10 business days. Content + Activation: content in 10 business days plus monthly campaign management. All packages include 2 revision rounds.</p></details>
+  <details><summary>Does Content + Activation include paid ad spend?</summary><p>No. The package covers production, campaign setup, management, and reporting. Ad spend paid to Snapchat, Meta, or TikTok is billed directly to your ad account.</p></details>
+  <details><summary>What if we do not have 3D renders yet?</summary><p>We can start from existing photos, or our group can produce 3D architectural renders from your floor plans under a separate quote.</p></details>
+  <details><summary>Do you invent features or views that do not exist?</summary><p>Never. Everything is based strictly on your approved project facts, and conceptual scenes are clearly labeled.</p></details>
+  <details><summary>Do you guarantee a fixed number of sales?</summary><p>We guarantee production quality, accuracy, and on-time delivery. Inquiries and sales depend on pricing, location, market demand, and ad budget.</p></details>
+ </div>
+</div></section>
+</main>
+
+<div class="xsvcs"><div class="wrap xsvcs-in">
+ <span class="xsvcs-t">Additional production services from our group (Graphics House):</span>
+ <div class="xsvcs-links">
+  <a href="https://3dgraphicshouse.com/services/photography-media.html" target="_blank" rel="noopener">Commercial &amp; Property Photography</a>
+  <a href="https://3dgraphicshouse.com/services/production.html" target="_blank" rel="noopener">Promotional Films</a>
+  <a href="https://3dgraphicshouse.com/solutions/institutional-events.html" target="_blank" rel="noopener">Event Coverage</a>
+  <a href="https://3dgraphicshouse.com/services/production.html" target="_blank" rel="noopener">Presentations</a>
+ </div>
+</div></div>
+
+<div class="plstrip"><div class="wrap plstrip-in">
+ <p><b>Launching a major real estate development?</b> <span>One integrated partner from pre-launch to final unit sold.</span></p>
+ <a class="btn btn-inv-out" href="https://3dgraphicshouse.com/solutions/project-launch.html" target="_blank" rel="noopener">Explore ProjectLaunch</a>
+</div></div>
+
+<footer><div class="wrap">
+ <p>Bees Motion — Real estate marketing &amp; content production, part of Tasami Group.</p>
+ <p>WhatsApp: <bdi dir="ltr">+966 50 278 6513</bdi></p>
+</div></footer>
+
+<a class="wafloat" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg></a>
+<div class="bar"><a class="btn btn-pri" href="#request" data-cta="bar">Request Package</a><a class="btn btn-out" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg>WhatsApp</a></div>
+<dialog id="zoom"><button class="x" type="button">Close</button><img alt=""></dialog>
+
+<script>
+(function(){
+var P={"wa":"966502786513","slug":"property-content-engine","lang":"en","waText":"Hello Bees Motion, I would like to ask about the Property Content Engine.","errCheck":"Please complete the required fields and tick consent.","errSend":"Could not submit right now. Opening WhatsApp instead.","sending":"Sending…"};
+function track(ev,props){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},props||{}));if(typeof window.gtag==="function")window.gtag("event",ev,props||{});}catch(e){}}
+var q=new URLSearchParams(location.search),utm={};
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
+try{if(Object.keys(utm).length)sessionStorage.setItem("bm-lp-utm",JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem("bm-lp-utm")||"{}")}catch(e){}
+var srcStr=q.get("src")||utm.src||"";
+var qs=Object.keys(utm).length?"?"+new URLSearchParams(utm).toString():"";
+document.querySelectorAll("[data-keepqs]").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+qs});
+var wa="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText);
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa;a.addEventListener("click",function(){track("click_whatsapp",{source:"lp_"+P.slug,lang:P.lang})})});
+document.querySelectorAll("[data-cta]").forEach(function(a){a.addEventListener("click",function(){track("cta_book_click",{source:"lp_"+P.slug,lang:P.lang,position:a.dataset.cta})})});
+var f=document.getElementById("lead");
+document.querySelectorAll("[data-pack]").forEach(function(b){b.addEventListener("click",function(){f.pack.value=b.dataset.pack;track("select_package",{source:"lp_"+P.slug,package:b.dataset.pack,lang:P.lang})})});
+var dlg=document.getElementById("zoom"),zimg=dlg.querySelector("img");
+document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){zimg.src=b.dataset.full;zimg.alt=b.querySelector("img").alt||"";if(dlg.showModal)dlg.showModal();else window.open(b.dataset.full,"_blank")})});
+dlg.querySelector(".x").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+var bar=document.querySelector(".bar"),hero=document.querySelector(".hero"),req=document.getElementById("request");
+function onScroll(){var y=window.scrollY,h=hero.offsetHeight,r=req.getBoundingClientRect();bar.classList.toggle("on",y>h*.6&&!(r.top<window.innerHeight&&r.bottom>0))}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var msg=document.getElementById("msg"),btn=f.querySelector("button[type=submit]");
+function say(t,c){msg.textContent=t;msg.className="msg"+(c?" "+c:"")}
+function viaWa(d){var t=P.waText+"\n"+[d.name,d.company,d.phone,d.pack,d.notes].filter(Boolean).join(" | ");track("generate_lead",{method:"whatsapp_fallback",source:"lp_"+P.slug,lang:P.lang});window.open("https://wa.me/"+P.wa+"?text="+encodeURIComponent(t),"_blank","noopener")}
+f.addEventListener("submit",function(e){
+ e.preventDefault();
+ var d={name:f.name.value.trim(),company:f.company.value.trim(),phone:f.phone.value.trim(),pack:f.pack.value,notes:f.notes.value.trim()};
+ if(!d.name||d.phone.replace(/\D/g,"").length<7||!d.pack||!f.consent.checked){say(P.errCheck,"err");return}
+ var payload={name:d.name,company:d.company,email:"",phone:d.phone,
+  notes:["Page: "+P.slug+" ("+P.lang+")","Package: "+d.pack,d.notes?"Notes: "+d.notes:"",srcStr?"Src: "+srcStr:"",Object.keys(utm).length?"UTM: "+JSON.stringify(utm):""].filter(Boolean).join("\n"),
+  pack:d.pack,src:srcStr,website:f.website.value,consent:true,lang:P.lang,source:"home-lp-"+P.slug};
+ btn.disabled=true;say(P.sending,"");
+ var ctrl="AbortController" in window?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort()},9000):null;
+ fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {r:r,j:j}})})
+ .then(function(o){clearTimeout(timer);
+  if(o.r.ok&&o.j&&o.j.ok){track("generate_lead",{method:"api",source:"lp_"+P.slug,package:d.pack,lang:P.lang});location.href="/thank-you.html"}
+  else if(o.r.status===400){btn.disabled=false;say(P.errCheck,"err")}
+  else{btn.disabled=false;say(P.errSend,"err");viaWa(d)}})
+ .catch(function(){clearTimeout(timer);btn.disabled=false;say(P.errSend,"err");viaWa(d)});
+});
+var vs=document.querySelectorAll("[data-lazyvid]");
+if("IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.25});
+ vs.forEach(function(v){io.observe(v)});
+}else{vs.forEach(function(v){v.play().catch(function(){})})}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>محرك محتوى العقار: حوّل مواد مشروعك إلى ريلز تبيع | بيزموشن</title>
+<meta name="description" content="نحوّل صور ورندرات ومخططات مشروعك العقاري إلى ريلز بثماني زوايا بيع ونصوص إعلانية جاهزة للإطلاق في السوق السعودي — دون تصوير جديد.">
+<link rel="canonical" href="https://beesmotion.com/lp/property-content-engine.html">
+<link rel="alternate" hreflang="ar" href="https://beesmotion.com/lp/property-content-engine.html">
+<link rel="alternate" hreflang="en" href="https://beesmotion.com/lp/property-content-engine-en.html">
+<link rel="alternate" hreflang="x-default" href="https://beesmotion.com/lp/property-content-engine-en.html">
+<link rel="icon" href="/assets/img/bees-motion-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f6f7f9;
+  --bg-tint:#eef4f6;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --accent:#0f3d4c;
+  --accent-h:#0a2b36;
+  --accent-line:#cbd5e1;
+  --border:#e2e8f0;
+  --radius:18px;
+  --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.04);
+  --shadow-md:0 4px 16px rgba(15,23,42,.06),0 18px 40px rgba(15,23,42,.07);
+  --gut:clamp(1.25rem,4vw,2.5rem);
+  --max:78rem;
+  --fd:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --fa:"Tajawal","IBM Plex Sans Arabic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fd);color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=ar] body{font-family:var(--fa);line-height:1.82}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.skip{position:absolute;inset-inline-start:-999px;top:.5rem;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:200}
+.skip:focus{inset-inline-start:.5rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(4rem,7.5vw,6.25rem)}
+.sec-w{background:var(--bg)}
+.sec-s{background:var(--bg-soft)}
+
+/* typography */
+.k{display:inline-flex;align-items:center;gap:.65rem;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+html[lang=ar] .k{letter-spacing:0;font-size:.92rem}
+.k::before{content:"";width:1.5rem;height:2px;background:var(--accent);border-radius:2px;flex:none}
+h1,h2,h3{font-family:var(--fd);color:var(--ink)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:var(--fa)}
+h2{font-size:clamp(1.85rem,3.6vw,2.85rem);font-weight:700;line-height:1.18;letter-spacing:-.025em;max-width:24ch;margin-bottom:.85rem}
+html[lang=ar] h2{letter-spacing:0;line-height:1.34;font-weight:800}
+h3{font-size:1.15rem;font-weight:700;line-height:1.38}
+.lead{font-size:clamp(1rem,1.35vw,1.12rem);color:var(--ink-2);max-width:42rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:3.1rem;padding:0 1.65rem;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-pri{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 6px 18px rgba(15,61,76,.18)}
+.btn-pri:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn-out{background:#fff;color:var(--ink);border-color:var(--accent-line)}
+.btn-out:hover{border-color:var(--ink);background:var(--bg-soft)}
+.btn-inv{background:#fff;color:var(--ink);border-color:#fff}
+.btn-inv:hover{background:#f1f5f9}
+.btn-inv-out{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-inv-out:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn .ic{width:1.15rem;height:1.15rem}
+.ic{width:1.35rem;height:1.35rem;flex:none}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:74px}
+.hdr .logo img{height:36px;width:auto}
+.hdr-r{display:flex;align-items:center;gap:.75rem}
+.lang{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:700;font-family:var(--fd);background:var(--bg-soft)}
+.lang a,.lang span{padding:.38rem .75rem;text-decoration:none;color:var(--ink-2)}
+.lang span{background:var(--ink);color:#fff}
+.hdr .btn{min-height:2.55rem;padding:0 1.25rem;font-size:.88rem}
+
+/* hero — clean light architectural split */
+.hero{background:radial-gradient(circle at 18% 20%,#eef4f6 0%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);padding-block:clamp(3.2rem,6vw,5.2rem) clamp(3.5rem,6vw,5.2rem);border-bottom:1px solid var(--border)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.75rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;margin-bottom:1.2rem;color:var(--ink)}
+html[lang=ar] .hero h1{letter-spacing:0;line-height:1.25;font-size:clamp(2.1rem,4.2vw,3.45rem)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{font-size:clamp(1.02rem,1.35vw,1.16rem);color:var(--ink-2);max-width:38rem;margin-bottom:1.9rem}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+.trust-chips{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;margin-top:1.5rem;padding-top:1.35rem;border-top:1px solid var(--border);list-style:none}
+.trust-chips li{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+.trust-chips .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.hero-stage{display:flex;flex-direction:column;align-items:center}
+.hero-frame{width:min(330px,100%);background:#fff;border:1px solid var(--border);border-radius:26px;padding:10px;box-shadow:var(--shadow-md)}
+.hero-frame video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#0f172a}
+.hero-cap{margin-top:.85rem;font-size:.84rem;color:var(--muted);text-align:center;font-weight:500}
+
+/* logos strip */
+.proof-bar{padding-block:2.2rem;background:var(--bg-soft);border-bottom:1px solid var(--border)}
+.proof-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.75rem;flex-wrap:wrap}
+.proof-l{font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:.85rem}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.logos img{height:50px;max-width:138px;width:auto;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem .85rem;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.logos img:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat{display:flex;align-items:center;gap:.9rem;padding-inline-start:1.8rem;border-inline-start:1px solid var(--accent-line)}
+.stat b{font-family:var(--fd);font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+.stat span{font-size:.92rem;font-weight:600;color:var(--ink-2);max-width:12rem;line-height:1.45}
+
+/* problem cards */
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.4rem}
+.prob{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.85rem;box-shadow:var(--shadow-sm)}
+.prob .n{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:10px;background:var(--bg-tint);color:var(--accent);font-family:var(--fd);font-size:.85rem;font-weight:800;margin-bottom:1.25rem}
+.prob h3{margin-bottom:.5rem;color:var(--ink)}
+.prob p{color:var(--ink-2);font-size:.96rem}
+.ans{margin-top:1.75rem;padding:1.4rem 1.75rem;border-radius:var(--radius);border:1px solid #cbd5e1;background:var(--bg-tint);font-size:clamp(1rem,1.3vw,1.14rem);color:var(--ink);font-weight:500}
+.ans b{color:var(--accent);font-weight:800}
+
+/* input -> output */
+.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.25rem;align-items:stretch;margin-top:2.4rem}
+.io-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-sm)}
+.io-box.out{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:var(--shadow-md)}
+.io-box h3{font-size:.92rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:1.25rem}
+html[lang=ar] .io-box h3{letter-spacing:0;font-size:1.05rem}
+.io-box.out h3{color:#7dd3fc}
+.io-box ul{list-style:none;display:grid;gap:.8rem}
+.io-box li{display:flex;gap:.7rem;align-items:flex-start;color:var(--ink-2)}
+.io-box.out li{color:rgba(255,255,255,.92)}
+.io-box li .ic{width:1.15rem;height:1.15rem;color:#7dd3fc;margin-top:.28rem}
+.io-src li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:.62rem}
+.io-box .tip{margin-top:1.35rem;padding-top:1.1rem;border-top:1px solid var(--border);font-size:.92rem;color:var(--muted)}
+.io-arrow{display:grid;place-items:center}
+.io-arrow span{width:3.25rem;height:3.25rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+html[dir=rtl] .io-arrow .ic{transform:scaleX(-1)}
+
+/* 8 reels gallery */
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem;margin-top:2.2rem}
+.reels figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:8px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.reels figure:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:11px;background:#0f172a}
+.reels figcaption{margin-top:.6rem;padding-inline:.25rem;font-size:.9rem;font-weight:700;color:var(--ink);text-align:center}
+
+/* 8 angles */
+.angles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem;counter-reset:ang}
+.ang{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.55rem 1.45rem;counter-increment:ang;box-shadow:var(--shadow-sm)}
+.ang::before{content:counter(ang,decimal-leading-zero);display:block;font-family:var(--fd);font-size:1.55rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:.85rem}
+.ang h3{margin-bottom:.4rem;font-size:1.05rem}
+.ang p{color:var(--ink-2);font-size:.92rem}
+.honest{margin-top:2rem;display:flex;gap:1.25rem;align-items:flex-start;background:#fff;border:1px solid var(--accent-line);border-inline-start:4px solid var(--accent);border-radius:var(--radius);padding:1.6rem 1.85rem;box-shadow:var(--shadow-sm)}
+.honest .ic{width:2.1rem;height:2.1rem;color:var(--accent);margin-top:.1rem}
+.honest h3{margin-bottom:.3rem;color:var(--ink)}
+.honest p{color:var(--ink-2);max-width:54rem;font-size:.96rem}
+
+/* packages — high contrast light + deep slate featured card */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;align-items:stretch}
+.pack{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem 1.8rem;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-sm)}
+.pack.hot{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-md)}
+.badge{position:absolute;top:-.85rem;inset-inline-start:1.8rem;background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;padding:.32rem .95rem;border-radius:999px;box-shadow:0 4px 12px rgba(15,61,76,.28)}
+.pack h3{font-size:1.45rem;font-weight:800;margin-bottom:.35rem;color:var(--ink)}
+.pack.hot h3{color:#fff}
+.pack .for{color:var(--muted);margin-bottom:1.25rem;min-height:2.8em;font-size:.94rem}
+.pack.hot .for{color:rgba(255,255,255,.72)}
+.price-box{padding:1rem 0 1.1rem;margin-bottom:1.25rem;border-block:1px solid var(--border)}
+.pack.hot .price-box{border-color:rgba(255,255,255,.14)}
+.price{font-size:.95rem;color:var(--ink-2)}
+.price b{font-family:var(--fd);font-size:1.85rem;font-weight:800;color:var(--ink);margin-inline:.2rem}
+.pack.hot .price{color:rgba(255,255,255,.78)}
+.pack.hot .price b{color:#fff}
+.meta-line{margin-top:.35rem;font-size:.86rem;font-weight:600;color:var(--accent)}
+.pack.hot .meta-line{color:#7dd3fc}
+.finote{margin-top:.35rem;font-size:.8rem;color:var(--muted)}
+.pack.hot .finote{color:rgba(255,255,255,.6)}
+.pack ul{list-style:none;display:grid;gap:.7rem;margin-bottom:1.8rem;flex:1}
+.pack li{display:flex;gap:.65rem;align-items:flex-start;color:var(--ink-2);font-size:.95rem}
+.pack.hot li{color:rgba(255,255,255,.92)}
+.pack li .ic{width:1.1rem;height:1.1rem;color:var(--accent);margin-top:.28rem}
+.pack.hot li .ic{color:#7dd3fc}
+.pack .btn{width:100%}
+.knote{margin-top:1.75rem;color:var(--ink-2);font-size:.93rem;max-width:54rem;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:1rem 1.3rem}
+
+/* real works gallery */
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.note{font-size:.88rem;color:var(--muted);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:2rem}
+.gal figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.gal button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.03)}
+.gal figcaption{padding:.85rem 1rem;font-size:.9rem;font-weight:600;color:var(--ink-2)}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:2.2rem}
+.case{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.case .cimg img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cbody{padding:1.75rem;display:flex;flex-direction:column;flex:1}
+.cbody h3{font-size:1.3rem;margin-bottom:.45rem}
+.cbody > p{color:var(--ink-2);font-size:.95rem}
+.gives{font-weight:800;font-size:.9rem;color:var(--accent);margin:1.1rem 0 .5rem}
+.ticks{list-style:none;display:grid;gap:.45rem;margin-bottom:1.35rem;flex:1}
+.ticks li{position:relative;padding-inline-start:1.3rem;color:var(--ink-2);font-size:.93rem}
+.ticks li::before{content:"\2713";position:absolute;inset-inline-start:0;font-weight:800;color:var(--accent)}
+.more{align-self:flex-start;font-weight:700;font-size:.94rem;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:.12rem}
+.more:hover{color:var(--accent-h);border-color:var(--accent-h)}
+
+/* steps & why */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.2rem;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.45rem;counter-increment:s;box-shadow:var(--shadow-sm)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:8px;background:var(--bg-tint);color:var(--accent);font-family:var(--fd);font-weight:800;font-size:.82rem;margin-bottom:1rem}
+.steps h3{font-size:1.12rem;margin-bottom:.4rem}
+.steps p{color:var(--ink-2);font-size:.92rem}
+
+.whys{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.2rem}
+.why{background:#fff;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow-sm)}
+.why h3{font-size:1.18rem;margin-bottom:.5rem}
+.why p{color:var(--ink-2);font-size:.95rem}
+.fors{margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.fors b{font-weight:700;margin-inline-end:.4rem;color:var(--ink-2);font-size:.93rem}
+.fors span{padding:.45rem 1rem;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:.9rem;font-weight:600;color:var(--ink-2)}
+
+/* form */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(1.75rem,4vw,3.5rem);align-items:start;margin-top:2rem}
+form{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(1.5rem,3vw,2.35rem);box-shadow:var(--shadow-md)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:1rem;color:var(--ink)}
+label i{font-style:normal;color:#dc2626}
+input,select,textarea{display:block;width:100%;margin-top:.38rem;font:inherit;font-weight:400;font-size:.98rem;color:var(--ink);background:var(--bg-soft);border:1px solid var(--accent-line);border-radius:12px;padding:.75rem .95rem;min-height:3rem;transition:border-color .18s,background .18s}
+textarea{min-height:5.2rem;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.chk{display:flex;gap:.65rem;align-items:flex-start;font-weight:500;color:var(--ink-2);font-size:.9rem}
+.chk input{width:1.1rem;height:1.1rem;min-height:0;margin-top:.3rem;accent-color:var(--accent);flex:none}
+form .btn{width:100%;margin-top:.35rem}
+.alt{text-align:center;margin-top:.95rem;font-size:.92rem;color:var(--muted)}
+.alt a{color:var(--accent);font-weight:700}
+.msg{min-height:1.3em;margin-top:.75rem;font-size:.9rem}.msg.err{color:#b91c1c}
+.after{background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.85rem}
+.after h3{margin-bottom:1.2rem;color:var(--ink);font-size:1.18rem}
+.after ol{list-style:none;display:grid;gap:1.1rem;counter-reset:a}
+.after li{display:flex;gap:.85rem;color:var(--ink-2);counter-increment:a;font-size:.95rem;align-items:flex-start}
+.after li::before{content:counter(a);flex:none;width:1.95rem;height:1.95rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-size:.82rem;font-weight:800}
+
+/* faq */
+.faqg{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.45fr);gap:clamp(1.75rem,4vw,4rem);align-items:start}
+details{border-bottom:1px solid var(--border);background:transparent}
+summary{list-style:none;cursor:pointer;padding:1.25rem 0;font-weight:700;font-size:1.03rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--fd);font-weight:400;font-size:1.5rem;color:var(--accent);line-height:1;transition:transform .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:1.25rem;color:var(--ink-2);max-width:46rem;font-size:.95rem}
+
+/* bottom extra services & ProjectLaunch strip & footer */
+.xsvcs{background:#fff;border-top:1px solid var(--border);padding-block:1.6rem}
+.xsvcs-in{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;align-items:center;justify-content:space-between}
+.xsvcs-t{font-weight:800;font-size:.95rem;color:var(--ink)}
+.xsvcs-links{display:flex;flex-wrap:wrap;gap:.6rem 1.35rem}
+.xsvcs a{color:var(--accent);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:.1rem}
+.xsvcs a:hover{border-color:var(--accent)}
+
+.plstrip{background:var(--ink);color:#fff}
+.plstrip-in{display:flex;flex-wrap:wrap;gap:1rem 1.8rem;align-items:center;justify-content:space-between;padding-block:1.65rem}
+.plstrip p{font-size:1rem;color:#fff}
+.plstrip span{color:rgba(255,255,255,.72)}
+
+footer{background:#0b1120;color:rgba(255,255,255,.68);font-size:.88rem;padding-block:1.85rem 5.5rem;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+
+/* floating whatsapp & mobile bar */
+.wafloat{position:fixed;inset-inline-end:1.25rem;bottom:5.25rem;z-index:40;width:3.4rem;height:3.4rem;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(22,163,74,.32)}
+.wafloat .ic{width:1.75rem;height:1.75rem}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:39;display:grid;grid-template-columns:1.35fr 1fr;gap:.6rem;padding:.65rem var(--gut) calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);transform:translateY(110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar .btn{min-height:2.85rem;padding:0 1rem;font-size:.92rem}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(15,23,42,.86)}
+dialog img{max-width:min(94vw,1400px);max-height:86vh;width:auto;height:auto;border-radius:12px}
+dialog .x{display:block;margin:0 0 .6rem auto;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer}
+html[dir=rtl] dialog .x{margin:0 auto .6rem 0}
+
+@media(max-width:62rem){
+  .hero .wrap,.fgrid,.faqg,.io,.cases{grid-template-columns:1fr}
+  .probs,.packs,.whys,.gal{grid-template-columns:1fr}
+  .steps,.angles{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .io-arrow .ic{transform:rotate(90deg)!important}
+  .pack .for{min-height:0}
+  .stat{padding-inline-start:0;border:0}
+}
+@media(max-width:40rem){
+  .hdr .btn{display:none}
+  .two,.steps,.angles{grid-template-columns:1fr}
+  .ctas .btn{width:100%}
+  .logos img{height:40px;max-width:112px}
+}
+@media(min-width:62.01rem){.bar{display:none}.wafloat{bottom:1.5rem}footer{padding-bottom:1.85rem}}
+</style>
+<script src="/assets/js/site-config.js"></script>
+<script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="hdr"><div class="wrap">
+ <a class="logo" href="/"><img src="/assets/img/brands/bees-motion-logo.webp" alt="بيزموشن" width="110" height="36"></a>
+ <div class="hdr-r">
+  <nav class="lang" aria-label="Language"><span aria-current="true">AR</span><a href="property-content-engine-en.html" data-keepqs hreflang="en" lang="en">EN</a></nav>
+  <a class="btn btn-pri" href="#request" data-cta="header">اطلب باقتك</a>
+ </div>
+</div></header>
+
+<main id="main">
+<!-- 1. HERO (WHITE) -->
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="k">محرك محتوى العقار · بيزموشن</p>
+   <h1>حوّل ملفات مشروعك إلى <em>ريلز تبيع وحداتك</em></h1>
+   <p class="sub">عندك رندرات وصور ومخططات جاهزة؟ نحوّلها خلال أيام عمل محددة إلى ريلز إعلانية بثماني زوايا بيع ونصوص جاهزة لحملات سناب وإنستغرام وتيك توك — بدون تصوير جديد وبدون تأخير الإطلاق.</p>
+   <div class="ctas">
+    <a class="btn btn-pri" href="#request" data-cta="hero">اطلب باقتك الآن</a>
+    <a class="btn btn-out" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg>تحدث معنا على واتساب</a>
+   </div>
+   <ul class="trust-chips">
+    <li><span class="dot"></span>بدون تصوير جديد</li>
+    <li><span class="dot"></span>تسليم خلال 5 إلى 10 أيام عمل</li>
+    <li><span class="dot"></span>رد خلال 24 ساعة</li>
+   </ul>
+  </div>
+  <div class="hero-stage">
+   <div class="hero-frame">
+    <video src="/assets/video/lp-naseem/hero.mp4" poster="/assets/video/lp-naseem/hero-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="نموذج حي: ريل نسيم الحرم — الراجحي"></video>
+   </div>
+   <p class="hero-cap">نموذج فعلي من إنتاجنا: ريل الهيرو — نسيم الحرم (الراجحي)</p>
+  </div>
+ </div>
+</section>
+
+<!-- 2. LOGOS (SOFT) -->
+<div class="proof-bar"><div class="wrap">
+ <div>
+  <p class="proof-l">مطورون وجهات سعودية عملت معنا مجموعتنا</p>
+  <div class="logos"><img src="/assets/img/clients/al-owla.png" alt="الأولى للتطوير" loading="lazy" decoding="async"><img src="/assets/img/clients/aqarat.png" alt="عقارات العيسائي" loading="lazy" decoding="async"><img src="/assets/img/clients/imc-150x150.png" alt="المركز الطبي الدولي" loading="lazy" decoding="async"><img src="/assets/img/clients/makyon.png" alt="مكيون" loading="lazy" decoding="async"><img src="/assets/img/clients/mwl-logo-vertical.png" alt="رابطة العالم الإسلامي" loading="lazy" decoding="async"><img src="/assets/img/clients/rafal.png" alt="رافال" loading="lazy" decoding="async"><img src="/assets/img/clients/toyota.png" alt="تويوتا" loading="lazy" decoding="async"></div>
+ </div>
+ <div class="stat"><b dir="ltr">+15</b><span>سنة خبرة إنتاج عقاري في السعودية والخليج</span></div>
+</div></div>
+
+<!-- 3. PROBLEM (WHITE) -->
+<section class="sec-w"><div class="wrap">
+ <p class="k">المشكلة الحقيقية</p>
+ <h2>دفعت على الرندرات والتصوير… لكنها مركونة في ملف PDF</h2>
+ <div class="probs">
+  <div class="prob"><span class="n">01</span><h3>مواد قوية بلا مبيعات</h3><p>المطور يصرف ميزانية كبيرة على الرندرات والمخططات، ثم تُنشر في بوستين وتتوقف بينما صالة البيع تحتاج عملاء يوميًا.</p></div>
+  <div class="prob"><span class="n">02</span><h3>إعلان واحد لا يقنع الجميع</h3><p>المشتري الساكن يهمه الحي والهدوء، والمستثمر يهمه العائد، والعائلة تهمها المساحة والخدمات. فيديو واحد يُضيع ثلثي السوق.</p></div>
+  <div class="prob"><span class="n">03</span><h3>انتظار طويل مع كل حملة</h3><p>كلما أردت إطلاق عرض جديد أو مرحلة جديدة تضطر لإعادة التصوير والمونتاج، فيفوتك موسم الطلب ويزيد سعر العميل المحتمل.</p></div>
+ </div>
+ <p class="ans"><b>الحل العملي:</b> نأخذ ملف مشروعك الموجود اليوم ونبني منه مكتبة ريلز إعلانية بثماني زوايا بيع جاهزة للنشر والإعلان فورًا.</p>
+</div></section>
+
+<!-- 4. INPUT -> OUTPUT (SOFT) -->
+<section class="sec-s"><div class="wrap">
+ <p class="k">كيف نحول موادك</p>
+ <h2>ترسل ما عندك اليوم، وتستلم مكتبة إعلانات شغالة</h2>
+ <div class="io">
+  <div class="io-box io-src">
+   <h3>ما ترسله لنا</h3>
+   <ul>
+    <li>صور العقار الحالية أو لقطات الموقع</li>
+    <li>رندرات ثلاثية الأبعاد (خارجية أو داخلية)</li>
+    <li>مخططات الوحدات والمساحات</li>
+    <li>الأسعار أو خطة الدفع والعروض المتاحة</li>
+    <li>أي فيديو سابق وهوية المشروع إن وجدت</li>
+   </ul>
+   <p class="tip">لا تملك رندرات بعد؟ شركتنا الشقيقة في المجموعة تنتج الإظهار المعماري من المخططات بعرض مستقل.</p>
+  </div>
+  <div class="io-arrow" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  <div class="io-box out">
+   <h3>ما تستلمه جاهزًا للنشر</h3>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ريلز عمودية 9:16 مصممة لإيقاف التمرير وجلب الاستفسارات</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نسخ قصيرة مخصصة للحملات الممولة (سناب، إنستغرام، تيك توك)</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نص إعلاني ومنشور جاهز لكل ريل بلهجة بيع واضحة</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>أغلفة ومقاسات جاهزة لكل منصة بدون تعديل إضافي</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>صفحة هبوط مخصصة لجمع طلبات المشروع (في باقة المشروع)</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<!-- 5. LIVE REELS PROOF (WHITE) -->
+<section class="sec-w" id="proof"><div class="wrap">
+ <p class="k">شاهد النتيجة بنفسك</p>
+ <h2>8 ريلات حقيقية لمشروع نسيم الحرم — الراجحي</h2>
+ <p class="lead">كلها أُنتجت من مواد المشروع القائمة دون يوم تصوير إضافي، وكل مشهد تصوري موسوم بوضوح داخل الفيديو.</p>
+ <div class="reels"><figure><video src="/assets/video/lp-naseem/hero.mp4" poster="/assets/video/lp-naseem/hero-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="الهيرو — نسيم الحرم"></video><figcaption>الهيرو</figcaption></figure><figure><video src="/assets/video/lp-naseem/hotels.mp4" poster="/assets/video/lp-naseem/hotels-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="الفنادق — نسيم الحرم"></video><figcaption>الفنادق</figcaption></figure><figure><video src="/assets/video/lp-naseem/residential.mp4" poster="/assets/video/lp-naseem/residential-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="العمائر السكنية — نسيم الحرم"></video><figcaption>العمائر السكنية</figcaption></figure><figure><video src="/assets/video/lp-naseem/furnished.mp4" poster="/assets/video/lp-naseem/furnished-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="الشقق المفروشة — نسيم الحرم"></video><figcaption>الشقق المفروشة</figcaption></figure><figure><video src="/assets/video/lp-naseem/mosque.mp4" poster="/assets/video/lp-naseem/mosque-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="المسجد — نسيم الحرم"></video><figcaption>المسجد</figcaption></figure><figure><video src="/assets/video/lp-naseem/museum.mp4" poster="/assets/video/lp-naseem/museum-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="المتحف — نسيم الحرم"></video><figcaption>المتحف</figcaption></figure><figure><video src="/assets/video/lp-naseem/landscape.mp4" poster="/assets/video/lp-naseem/landscape-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="اللاندسكيب — نسيم الحرم"></video><figcaption>اللاندسكيب</figcaption></figure><figure><video src="/assets/video/lp-naseem/guest.mp4" poster="/assets/video/lp-naseem/guest-poster.jpg" muted loop playsinline preload="none" data-lazyvid aria-label="تجربة النزيل — نسيم الحرم"></video><figcaption>تجربة النزيل</figcaption></figure></div>
+</div></section>
+
+<!-- 6. 8 ANGLES (SOFT) -->
+<section class="sec-s"><div class="wrap">
+ <p class="k">الزوايا الثماني</p>
+ <h2>ثماني زوايا بيع تغطي كل نوع مشترٍ</h2>
+ <div class="angles">
+  <div class="ang"><h3>جولة العقار</h3><p>يعيش المشتري تفاصيل المساحات والمدخل والتوزيع قبل أن يزور الموقع.</p></div>
+  <div class="ang"><h3>نمط الحياة</h3><p>يُظهر جودة الحياة اليومية للعائلة والخدمات المحيطة داخل المشروع.</p></div>
+  <div class="ang"><h3>التشطيب والمميزات</h3><p>يركز على التفاصيل التي تبرر السعر وتفصل مشروعك عن المنافسين.</p></div>
+  <div class="ang"><h3>قوة الموقع</h3><p>يبرز القرب من الطرق الرئيسية والمعالم والخدمات الحيوية.</p></div>
+  <div class="ang"><h3>زاوية الاستثمار</h3><p>يخاطب المستثمر بلغة الطلب والإيجار ونمو المنطقة حسب بياناتك.</p></div>
+  <div class="ang"><h3>العرض وخطة الدفع</h3><p>يشرح الحجز المبكر أو الدفعات بوضوح يسهّل قرار التواصل.</p></div>
+  <div class="ang"><h3>مشكلة وحل</h3><p>يبدأ بعقبة حقيقية يواجهها المشتري ويقدّم وحدتك كحل مباشر.</p></div>
+  <div class="ang"><h3>دعوة مباشرة</h3><p>إعلان سريع برسالة واحدة واضحة: سجّل اهتمامك واحجز زيارتك.</p></div>
+ </div>
+ <div class="honest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><h3>مبدأ ثابت: نعرض العقار كما هو</h3><p>لا نخترع غرفًا أو إطلالات أو وعودًا غير موجودة في ملف المشروع. كل رقم ومعلومة من بياناتك المعتمدة، والمشاهد التصورية يُكتب عليها بوضوح أنها تصورية.</p></div></div>
+</div></section>
+
+<!-- 7. PACKAGES & SAUDI PRICING (WHITE) -->
+<section class="sec-w" id="packages"><div class="wrap">
+ <p class="k">الباقات والأسعار</p>
+ <h2>أسعار واضحة ومواعيد تسليم محددة</h2>
+ <p class="lead">اختر الباقة المناسبة لحجم مشروعك. كل باقة لها عدد مخرجات واضح وموعد تسليم محدد قبل البدء.</p>
+ <div class="packs">
+  <article class="pack">
+   <h3>عقار واحد</h3>
+   <p class="for">للمكاتب والوسطاء لتسويق وحدة أو فيلا أو عمارة محددة</p>
+   <div class="price-box">
+    <p class="price">يبدأ من <b>2,400</b> ر.س</p>
+    <p class="meta-line">3 ريلز إعلانية · تسليم خلال 5 أيام عمل · جولتا تعديل</p>
+    <p class="finote">السعر النهائي يُثبَّت في عرض مكتوب قبل البدء</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 ريلز عمودية بأهم زوايا البيع للعقار</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نسخ قصيرة جاهزة للحملات الممولة</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نص إعلاني ومنشور جاهز لكل ريل</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>مقاسات وأغلفة جاهزة لكل منصة</span></li>
+   </ul>
+   <a class="btn btn-out" href="#request" data-pack="عقار واحد" data-cta="pack">اطلب باقة عقار واحد</a>
+  </article>
+
+  <article class="pack hot">
+   <span class="badge">الأكثر طلباً</span>
+   <h3>محتوى المشروع</h3>
+   <p class="for">للمطورين عند إطلاق مشروع جديد أو مرحلة بيع جديدة</p>
+   <div class="price-box">
+    <p class="price">يبدأ من <b>7,900</b> ر.س</p>
+    <p class="meta-line">8 ريلز بالزوايا الثماني · تسليم خلال 10 أيام عمل · جولتا تعديل</p>
+    <p class="finote">السعر النهائي حسب عدد أنواع الوحدات والنطاق</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>8 ريلز احترافية تغطي الزوايا الثماني كاملة</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تغطية نماذج الوحدات المتوفرة في المشروع</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>صفحة هبوط للمشروع لجمع بيانات المهتمين</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>نصوص الحملة الإعلانية كاملة</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>مكتبة محتوى منظمة وجاهزة لفريق المبيعات</span></li>
+   </ul>
+   <a class="btn btn-inv" href="#request" data-pack="محتوى المشروع" data-cta="pack">اطلب باقة محتوى المشروع</a>
+  </article>
+
+  <article class="pack">
+   <h3>المحتوى مع التفعيل</h3>
+   <p class="for">للمطور الذي يريد المحتوى + تشغيل الحملة الإعلانية معًا</p>
+   <div class="price-box">
+    <p class="price">يبدأ من <b>11,900</b> ر.س</p>
+    <p class="meta-line">تسليم المحتوى خلال 10 أيام + إدارة حملة شهرية · جولتان لكل دفعة</p>
+    <p class="finote">غير شامل ميزانية الصرف الإعلاني المدفوعة للمنصات</p>
+   </div>
+   <ul>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>كل مخرجات باقة «محتوى المشروع» بالكامل</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>إعداد وإطلاق الحملات على المنصات المناسبة</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ربط الاستفسارات بنموذج وواتساب وتتبع دقيق</span></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>تقرير أداء دوري وتحسين مستمر للإعلانات</span></li>
+   </ul>
+   <a class="btn btn-out" href="#request" data-pack="المحتوى مع التفعيل" data-cta="pack">اطلب المحتوى مع التفعيل</a>
+  </article>
+ </div>
+ <p class="knote"><b>قبل أن تبدأ:</b> بعد اجتماع قصير ومراجعة موادك، نرسل عرضًا مكتوبًا يثبّت السعر النهائي، وعدد المخرجات، وموعد التسليم. لا رسوم مخفية.</p>
+</div></section>
+
+<!-- 8. REAL WORKS (SOFT) -->
+<section class="sec-s" id="work"><div class="wrap">
+ <div class="whead">
+  <div><p class="k">أعمال حقيقية</p><h2>أعمال أنتجناها لمطورين ومؤسسات سعودية</h2></div>
+  <p class="note">اضغط على أي صورة للتكبير</p>
+ </div>
+ <div class="gal"><figure><button type="button" data-full="/assets/lp-v3/naseem-aerial-2400.webp"><img src="/assets/lp-v3/naseem-aerial-1200.webp" srcset="/assets/lp-v3/naseem-aerial-1200.webp 1200w, /assets/lp-v3/naseem-aerial-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="نسيم الحرم، الراجحي · مكة المكرمة" loading="lazy" decoding="async"></button><figcaption>نسيم الحرم، الراجحي · مكة المكرمة</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-12-2400.webp"><img src="/assets/lp-v3/wahat-cam-12-1200.webp" srcset="/assets/lp-v3/wahat-cam-12-1200.webp 1200w, /assets/lp-v3/wahat-cam-12-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="واحة السلام، عقارات العيسائي · الحي السكني" loading="lazy" decoding="async"></button><figcaption>واحة السلام، عقارات العيسائي · الحي السكني</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/albayan-01-2400.webp"><img src="/assets/lp-v3/albayan-01-1200.webp" srcset="/assets/lp-v3/albayan-01-1200.webp 1200w, /assets/lp-v3/albayan-01-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="جامعة البيان · الحرم الجامعي" loading="lazy" decoding="async"></button><figcaption>جامعة البيان · الحرم الجامعي</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-30-1-2400.webp"><img src="/assets/lp-v3/wahat-cam-30-1-1200.webp" srcset="/assets/lp-v3/wahat-cam-30-1-1200.webp 1200w, /assets/lp-v3/wahat-cam-30-1-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="واحة السلام، عقارات العيسائي · القناة المائية" loading="lazy" decoding="async"></button><figcaption>واحة السلام، عقارات العيسائي · القناة المائية</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/alowla-nakheel-03-2400.webp"><img src="/assets/lp-v3/alowla-nakheel-03-1200.webp" srcset="/assets/lp-v3/alowla-nakheel-03-1200.webp 1200w, /assets/lp-v3/alowla-nakheel-03-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="الأولى للتطوير · مشروع النخيل السكني" loading="lazy" decoding="async"></button><figcaption>الأولى للتطوير · مشروع النخيل السكني</figcaption></figure><figure><button type="button" data-full="/assets/lp-v3/wahat-cam-21-shops-2400.webp"><img src="/assets/lp-v3/wahat-cam-21-shops-1200.webp" srcset="/assets/lp-v3/wahat-cam-21-shops-1200.webp 1200w, /assets/lp-v3/wahat-cam-21-shops-2400.webp 2400w" sizes="(max-width:640px) 100vw, 400px" alt="واحة السلام، عقارات العيسائي · الواجهة التجارية" loading="lazy" decoding="async"></button><figcaption>واحة السلام، عقارات العيسائي · الواجهة التجارية</figcaption></figure></div>
+</div></section>
+
+<!-- 9. CASE STUDIES (WHITE — FIXED ABSOLUTE GH LINKS!) -->
+<section class="sec-w"><div class="wrap">
+ <p class="k">دراسات حالة</p>
+ <h2>مشروعان من البداية إلى يوم الإطلاق</h2>
+ <div class="cases">
+  <article class="case">
+   <span class="cimg"><img src="/assets/lp/exhibitions/booth-projects-viewer.webp" alt="ميثاق مكة — رابطة العالم الإسلامي" loading="lazy" decoding="async"></span>
+   <div class="cbody">
+    <h3>ميثاق مكة، رابطة العالم الإسلامي</h3>
+    <p>الملتقى الرمضاني لرابطة العالم الإسلامي في هيلتون جدة: تجربة متكاملة من التصميم إلى التشغيل.</p>
+    <p class="gives">ما سلّمته مجموعتنا</p>
+    <ul class="ticks">
+     <li>تصميم وتنفيذ وتشغيل الجناح التفاعلي</li>
+     <li>مجسم معماري ذكي مربوط بشاشة لمس تفاعلية</li>
+     <li>تطبيق تفاعلي لعرض أخبار ومشاريع الرابطة</li>
+     <li>منصة تصوير تذكاري للزوار على شاشة تفاعلية</li>
+    </ul>
+    <a class="more" href="https://3dgraphicshouse.com/insights/projects/makkah-charter-mwl.html" target="_blank" rel="noopener">اقرأ دراسة الحالة</a>
+   </div>
+  </article>
+  <article class="case">
+   <span class="cimg"><img src="/assets/lp-v3/naseem-int-living-1200.webp" alt="نسيم الحرم — الراجحي" loading="lazy" decoding="async"></span>
+   <div class="cbody">
+    <h3>نسيم الحرم، الراجحي</h3>
+    <p>مشروع سكني في مكة المكرمة: هوية بصرية ومواد بيع متسقة من المنظور الجوي حتى تفاصيل الوحدة.</p>
+    <p class="gives">ما سلّمته مجموعتنا</p>
+    <ul class="ticks">
+     <li>فيلم CGI سينمائي للمشروع</li>
+     <li>مجسم معماري لصالة البيع والعرض الحضوري</li>
+     <li>إظهار معماري خارجي وداخلي متكامل</li>
+     <li>باكيج ريلات ومواد تسويقية جاهزة للحملات</li>
+    </ul>
+    <a class="more" href="https://3dgraphicshouse.com/insights/projects/naseem-al-haram-makkah.html" target="_blank" rel="noopener">اقرأ دراسة الحالة</a>
+   </div>
+  </article>
+ </div>
+</div></section>
+
+<!-- 10. STEPS & WHY (SOFT) -->
+<section class="sec-s"><div class="wrap">
+ <p class="k">آلية العمل</p>
+ <h2>من استلام الملف حتى جاهزية الإطلاق في 4 خطوات</h2>
+ <ol class="steps">
+  <li><h3>أرسل ملفك</h3><p>صور، رندرات، مخططات، وتفاصيل المشروع بأي صيغة لديك.</p></li>
+  <li><h3>اعتماد الزوايا</h3><p>نجهّز خطة زوايا البيع والنصوص ونرسلها لاعتمادك قبل الإنتاج.</p></li>
+  <li><h3>الإنتاج والمراجعة</h3><p>ننتج الريلز بسرعة عالية مع مراجعة إبداعية وهندسية لكل لقطة.</p></li>
+  <li><h3>التسليم والإطلاق</h3><p>تستلم كل الملفات جاهزة للنشر والإعلان لفريقك أو نطلقها معك.</p></li>
+ </ol>
+ <div class="whys">
+  <div class="why"><h3>متخصصون في بيع العقار</h3><p>نكتب ونُخرج كل ثانية بهدف جلب استفسار جاد وحجز زيارة، وليس مشاهدات عامة.</p></div>
+  <div class="why"><h3>سرعة ذكية بإشراف بشري</h3><p>نستفيد من أدوات الإنتاج الحديثة للسرعة، ويشرف فريق إبداعي على كل تفصيلة قبل التسليم.</p></div>
+  <div class="why"><h3>مجموعة متكاملة للمطور</h3><p>إن احتجت رندرات أو أفلامًا أو مجسمات، تنفذها شركتنا الشقيقة في نفس المجموعة بانسجام تام.</p></div>
+ </div>
+ <div class="fors"><b>مناسبة لـ:</b><span>المطورين العقاريين</span><span>شركات التسويق العقاري</span><span>المكاتب والوسطاء</span><span>فرق المبيعات والإطلاق</span></div>
+</div></section>
+
+<!-- 11. LEAD FORM (WHITE) -->
+<section class="sec-w" id="request"><div class="wrap">
+ <p class="k">ابدأ الآن</p>
+ <h2>أرسل تفاصيل مشروعك</h2>
+ <p class="lead">أخبرنا عن المشروع وما يتوفر لديك من مواد، وسنتواصل معك خلال 24 ساعة بخطة واضحة.</p>
+ <div class="fgrid">
+  <form id="lead" novalidate>
+   <div class="two">
+    <label>الاسم <i>*</i><input name="name" autocomplete="name" required></label>
+    <label>الشركة / المكتب<input name="company" autocomplete="organization"></label>
+   </div>
+   <div class="two">
+    <label>رقم الجوال أو واتساب <i>*</i><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr"></label>
+    <label>الباقة المطلوبة <i>*</i><select name="pack" required><option value="">اختر الباقة</option><option>عقار واحد</option><option>محتوى المشروع</option><option>المحتوى مع التفعيل</option><option>لست متأكداً، ساعدني في الاختيار</option></select></label>
+   </div>
+   <label>نبذة عن المشروع (اختياري)<textarea name="notes" maxlength="600" placeholder="مثال: مشروع فلل في الرياض، لدينا رندرات ومخططات ونريد الإطلاق خلال أسبوعين"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+   <label class="chk"><input type="checkbox" name="consent" required><span>أوافق على تواصل بيزموشن معي بخصوص طلبي.</span></label>
+   <button class="btn btn-pri" type="submit">أرسل الطلب الآن</button>
+   <p id="msg" class="msg" role="status" aria-live="polite"></p>
+   <p class="alt"><a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">أو تواصل مباشرة عبر واتساب</a></p>
+  </form>
+  <aside class="after">
+   <h3>ماذا يحدث بعد إرسال الطلب؟</h3>
+   <ol>
+    <li>نتواصل معك خلال 24 ساعة لفهم هدف المشروع وجمهوره.</li>
+    <li>نراجع موادك الحالية ونحدد زوايا البيع الأنسب للإعلانات.</li>
+    <li>نرسل لك عرضًا مكتوبًا يحدد المخرجات والمدة والسعر النهائي قبل البدء.</li>
+   </ol>
+  </aside>
+ </div>
+</div></section>
+
+<!-- 12. FAQ (SOFT) -->
+<section class="sec-s"><div class="wrap faqg">
+ <div><p class="k">أسئلة شائعة</p><h2>إجابات واضحة قبل القرار</h2></div>
+ <div>
+  <details><summary>ما المواد التي أحتاج إرسالها؟</summary><p>أي مواد متوفرة لديك: صور العقار، رندرات 3D، مخططات الوحدات، ملف المشروع، أو أي فيديو قديم وهوية المشروع.</p></details>
+  <details><summary>كم عدد الريلز ومدة التسليم؟</summary><p>عقار واحد: 3 ريلز خلال 5 أيام عمل. محتوى المشروع: 8 ريلز خلال 10 أيام عمل. المحتوى مع التفعيل: تسليم المحتوى خلال 10 أيام ثم تشغيل ومتابعة شهرية. كل باقة تشمل جولتي تعديل.</p></details>
+  <details><summary>هل سعر باقة التفعيل يشمل ميزانية الإعلانات؟</summary><p>لا، سعر الباقة يشمل الإنتاج وإعداد وإدارة الحملات والتقارير، أما ميزانية الصرف على المنصات (سناب، ميتا، تيك توك) فيدفعها العميل مباشرة حسب ميزانيته.</p></details>
+  <details><summary>ليست لدينا رندرات بعد، هل يمكن البدء؟</summary><p>نعم. نبدأ بالصور المتاحة، أو تنتج مجموعتنا الرندرات المعمارية من مخططاتكم في عرض مستقل.</p></details>
+  <details><summary>هل تضيفون مميزات أو مشاهد غير موجودة في العقار؟</summary><p>أبدًا. نلتزم بما في ملف المشروع فقط، وأي مشهد تصوري يُوسَم بوضوح داخل الفيديو أنه تصوري.</p></details>
+  <details><summary>هل تضمنون عددًا محددًا من المبيعات؟</summary><p>نضمن جودة المحتوى ودقته والتسليم في الموعد، أما المبيعات والاستفسارات فتعتمد على السعر والموقع والعرض وميزانية الإعلان.</p></details>
+ </div>
+</div></section>
+</main>
+
+<!-- 13. BOTTOM ADDITIONAL SERVICES (NO TOP LEAKAGE!) + PROJECTLAUNCH STRIP + FOOTER -->
+<div class="xsvcs"><div class="wrap xsvcs-in">
+ <span class="xsvcs-t">خدمات إنتاج إضافية من مجموعتنا (Graphics House):</span>
+ <div class="xsvcs-links">
+  <a href="https://3dgraphicshouse.com/services/photography-media.html" target="_blank" rel="noopener">تصوير تجاري وعقاري</a>
+  <a href="https://3dgraphicshouse.com/services/production.html" target="_blank" rel="noopener">أفلام ترويجية</a>
+  <a href="https://3dgraphicshouse.com/solutions/institutional-events.html" target="_blank" rel="noopener">تغطية فعاليات</a>
+  <a href="https://3dgraphicshouse.com/services/production.html" target="_blank" rel="noopener">عروض تقديمية</a>
+ </div>
+</div></div>
+
+<div class="plstrip"><div class="wrap plstrip-in">
+ <p><b>تحتاج إطلاقًا متكاملًا لمشروع عقاري كبير؟</b> <span>شريك واحد من قبل الإطلاق حتى بيع آخر وحدة.</span></p>
+ <a class="btn btn-inv-out" href="https://3dgraphicshouse.com/solutions/project-launch.html" target="_blank" rel="noopener">اكتشف ProjectLaunch</a>
+</div></div>
+
+<footer><div class="wrap">
+ <p>بيزموشن — تسويق وإنتاج محتوى عقاري ضمن مجموعة تسامي.</p>
+ <p>واتساب: <bdi dir="ltr">+966 50 278 6513</bdi></p>
+</div></footer>
+
+<a class="wafloat" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg></a>
+<div class="bar"><a class="btn btn-pri" href="#request" data-cta="bar">اطلب باقتك</a><a class="btn btn-out" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.7 21.3l4.6-1.2A9.4 9.4 0 1 0 12 2.6z"/><path d="M8.6 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.6.8c-.1.2-.2.3 0 .6.5.9 1.3 1.8 2.4 2.4.3.2.4.1.6 0l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .7-.4 1.6-1.1 1.9-.9.4-2 .3-3.6-.4a9.4 9.4 0 0 1-4.3-4.2c-.6-1.2-.6-2.4-.1-3.6z"/></svg>واتساب</a></div>
+<dialog id="zoom"><button class="x" type="button">إغلاق</button><img alt=""></dialog>
+
+<script>
+(function(){
+var P={"wa":"966502786513","slug":"property-content-engine","lang":"ar","waText":"مرحباً بيزموشن، أريد الاستفسار عن محرك محتوى العقار.","errCheck":"أكمل الحقول المطلوبة ووافق على التواصل.","errSend":"تعذّر الإرسال. سنفتح واتساب لإكمال طلبك.","sending":"جارٍ الإرسال…"};
+function track(ev,props){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},props||{}));if(typeof window.gtag==="function")window.gtag("event",ev,props||{});}catch(e){}}
+var q=new URLSearchParams(location.search),utm={};
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
+try{if(Object.keys(utm).length)sessionStorage.setItem("bm-lp-utm",JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem("bm-lp-utm")||"{}")}catch(e){}
+var srcStr=q.get("src")||utm.src||"";
+var qs=Object.keys(utm).length?"?"+new URLSearchParams(utm).toString():"";
+document.querySelectorAll("[data-keepqs]").forEach(function(a){a.href=a.getAttribute("href").split("?")[0]+qs});
+var wa="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText);
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa;a.addEventListener("click",function(){track("click_whatsapp",{source:"lp_"+P.slug,lang:P.lang})})});
+document.querySelectorAll("[data-cta]").forEach(function(a){a.addEventListener("click",function(){track("cta_book_click",{source:"lp_"+P.slug,lang:P.lang,position:a.dataset.cta})})});
+var f=document.getElementById("lead");
+document.querySelectorAll("[data-pack]").forEach(function(b){b.addEventListener("click",function(){f.pack.value=b.dataset.pack;track("select_package",{source:"lp_"+P.slug,package:b.dataset.pack,lang:P.lang})})});
+var dlg=document.getElementById("zoom"),zimg=dlg.querySelector("img");
+document.querySelectorAll(".gal button").forEach(function(b){b.addEventListener("click",function(){zimg.src=b.dataset.full;zimg.alt=b.querySelector("img").alt||"";if(dlg.showModal)dlg.showModal();else window.open(b.dataset.full,"_blank")})});
+dlg.querySelector(".x").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+var bar=document.querySelector(".bar"),hero=document.querySelector(".hero"),req=document.getElementById("request");
+function onScroll(){var y=window.scrollY,h=hero.offsetHeight,r=req.getBoundingClientRect();bar.classList.toggle("on",y>h*.6&&!(r.top<window.innerHeight&&r.bottom>0))}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var msg=document.getElementById("msg"),btn=f.querySelector("button[type=submit]");
+function say(t,c){msg.textContent=t;msg.className="msg"+(c?" "+c:"")}
+function viaWa(d){var t=P.waText+"\n"+[d.name,d.company,d.phone,d.pack,d.notes].filter(Boolean).join(" | ");track("generate_lead",{method:"whatsapp_fallback",source:"lp_"+P.slug,lang:P.lang});window.open("https://wa.me/"+P.wa+"?text="+encodeURIComponent(t),"_blank","noopener")}
+f.addEventListener("submit",function(e){
+ e.preventDefault();
+ var d={name:f.name.value.trim(),company:f.company.value.trim(),phone:f.phone.value.trim(),pack:f.pack.value,notes:f.notes.value.trim()};
+ if(!d.name||d.phone.replace(/\D/g,"").length<7||!d.pack||!f.consent.checked){say(P.errCheck,"err");return}
+ var payload={name:d.name,company:d.company,email:"",phone:d.phone,
+  notes:["Page: "+P.slug+" ("+P.lang+")","Package: "+d.pack,d.notes?"Notes: "+d.notes:"",srcStr?"Src: "+srcStr:"",Object.keys(utm).length?"UTM: "+JSON.stringify(utm):""].filter(Boolean).join("\n"),
+  pack:d.pack,src:srcStr,website:f.website.value,consent:true,lang:P.lang,source:"home-lp-"+P.slug};
+ btn.disabled=true;say(P.sending,"");
+ var ctrl="AbortController" in window?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort()},9000):null;
+ fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+ .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {r:r,j:j}})})
+ .then(function(o){clearTimeout(timer);
+  if(o.r.ok&&o.j&&o.j.ok){track("generate_lead",{method:"api",source:"lp_"+P.slug,package:d.pack,lang:P.lang});location.href="/thank-you.html"}
+  else if(o.r.status===400){btn.disabled=false;say(P.errCheck,"err")}
+  else{btn.disabled=false;say(P.errSend,"err");viaWa(d)}})
+ .catch(function(){clearTimeout(timer);btn.disabled=false;say(P.errSend,"err");viaWa(d)});
+});
+var vs=document.querySelectorAll("[data-lazyvid]");
+if("IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.25});
+ vs.forEach(function(v){io.observe(v)});
+}else{vs.forEach(function(v){v.play().catch(function(){})})}
+})();
+</script>
+
+</body>
+</html>
