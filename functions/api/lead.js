@@ -13,7 +13,7 @@
  */
 const LIMITS = {
   name: 120, company: 160, phone: 40, email: 160, project: 160,
-  location: 120, choice: 60, notes: 1500, pack: 80, src: 160,
+  location: 120, choice: 60, notes: 1500, pack: 80, service: 80, src: 160,
 };
 
 const CHOICES = {
@@ -48,6 +48,7 @@ function validate(raw) {
     notes: clean(raw.notes, LIMITS.notes),
     lang: raw.lang === "ar" ? "ar" : "en",
     pack: clean(raw.pack, LIMITS.pack),
+    service: clean(raw.service, LIMITS.service),
     src: clean(raw.src, LIMITS.src),
     source: clean(raw.source, 80) || "propmotion-assessment",
   };
@@ -70,7 +71,8 @@ const LABELS = [
   ["name", "Name"], ["company", "Company"], ["phone", "Phone / WhatsApp"], ["email", "Email"],
   ["project", "Project name"], ["projectType", "Project type"], ["location", "Location"],
   ["stage", "Current stage"], ["materials", "Approved materials"], ["timeframe", "Launch timeframe"],
-  ["support", "Support needed"], ["notes", "Notes"], ["pack", "Package"], ["src", "Campaign src / UTM"],
+  ["support", "Support needed"], ["notes", "Notes"], ["pack", "Package"],
+  ["service", "Service"], ["src", "Campaign src / UTM"],
   ["lang", "Language"], ["source", "Source"],
 ];
 
