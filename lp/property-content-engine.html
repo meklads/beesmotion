@@ -460,6 +460,7 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 .tip-card{position:absolute;border:1px solid rgba(255,255,255,.28);bottom:calc(100% + .55rem);inset-inline-start:-.4rem;width:min(16rem,74vw);background:var(--ink);color:#fff;font-size:.85rem;line-height:1.55;padding:.7rem .85rem;border-radius:.65rem;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:40;pointer-events:none;box-shadow:0 12px 30px rgba(10,10,11,.25);font-weight:400;text-align:start}
 .tip.open .tip-card,.tip:focus-within .tip-card{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 @media(hover:hover){.tip:hover .tip-card{opacity:1;visibility:visible;transform:none;pointer-events:auto}}
+@media(max-width:760px){#packages .tip-card{inset-inline-start:auto;inset-inline-end:-.4rem}}
 .samples{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem;text-align:start}
 .sample-card{background:#fff;border:1px solid var(--g2);border-radius:1rem;padding:1.1rem}
 .sample-chip{display:inline-block;background:var(--fog);color:var(--g7);font-size:.78rem;font-weight:700;padding:.28rem .7rem;border-radius:999px;margin-bottom:.8rem}
