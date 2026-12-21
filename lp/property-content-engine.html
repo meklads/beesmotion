@@ -507,7 +507,7 @@ a.adband-card:hover .adband-t{text-decoration:underline}
 
 /* Unified AD band v2: three separate ads (2026-12-21) */
 .adband{background:transparent;padding:clamp(20px,3vw,32px) 0}
-.adband-grid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.adband-grid2{display:flex;gap:0}.adband-grid2 .ad-single{flex:1 1 0;min-width:0}
 .ad-single{position:relative;background:#101014;border:2px solid #b8955a;border-radius:16px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;min-height:104px}
 .ad-single img{width:118px;height:74px;object-fit:cover;border-radius:8px;flex:0 0 auto;display:block}
 .ad-single .adband-t{display:block;font-weight:800;font-size:1.02rem;line-height:1.45}
@@ -517,7 +517,7 @@ a.adband-card:hover .adband-t{text-decoration:underline}
 .ad-single.is-here{opacity:.85;cursor:default}
 .ad-single .adband-here{display:inline-block;background:rgba(184,149,90,.22);color:#e8cf9a;font-size:.7rem;font-weight:800;border-radius:999px;padding:.12rem .55rem;margin-bottom:.25rem}
 .ad-gap{width:2px;background:#b8955a;margin:10px 0;border-radius:2px}
-@media(max-width:900px){.adband-grid2{grid-template-columns:1fr}.ad-gap{width:auto;height:2px;margin:14px 10px}}
+@media(max-width:900px){.adband-grid2{flex-direction:column}.ad-gap{width:auto;height:2px;margin:14px 10px}}
 </style>
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
