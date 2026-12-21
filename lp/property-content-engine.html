@@ -489,6 +489,22 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
 .door-a{display:block;font-weight:700;font-size:.95rem}
 @media(max-width:760px){.doors-grid{grid-template-columns:1fr}}
 /*ADDOORS*/.doors{border-bottom:0}.doors-grid:has(>.door:only-child){grid-template-columns:1fr}.door{display:flex;flex-direction:row;align-items:center;gap:.85rem;transition:transform .25s ease}.door:hover{transform:translateY(-2px)}.door-thumb{flex:0 0 auto;width:104px;height:64px;border-radius:.6rem;object-fit:cover;display:block}.door-body{display:flex;flex-direction:column;min-width:0}@media(max-width:760px){.door-thumb{width:84px;height:52px}}
+
+/* Unified cross-service AD band (2026-12-21): three doors, AD label, gold dividers */
+.adband{background:#fff;padding:clamp(18px,3vw,30px) 0}
+.adband-box{position:relative;background:#101014;border:2px solid #b8955a;border-radius:18px;padding:clamp(16px,2.6vw,26px);overflow:hidden}
+.adband-tag{position:absolute;top:0;inset-inline-end:18px;background:#b8955a;color:#101014;font-weight:800;font-size:.72rem;letter-spacing:.14em;padding:.28rem .7rem;border-radius:0 0 8px 8px;z-index:3}
+.adband-grid{display:grid;grid-template-columns:1fr 1fr 1fr}
+.adband-card{display:flex;gap:.9rem;align-items:center;text-decoration:none;color:#fff;padding:.4rem clamp(14px,2vw,24px)}
+.adband-card + .adband-card{border-inline-start:1px solid rgba(184,149,90,.55)}
+.adband-card img{width:112px;height:76px;object-fit:cover;border-radius:10px;flex:0 0 auto;display:block}
+.adband-t{display:block;font-weight:800;font-size:1.08rem;line-height:1.4}
+.adband-d{display:block;color:#c9c9d1;font-size:.92rem;line-height:1.6;margin-top:.2rem}
+.adband-a{display:block;color:#e8cf9a;font-weight:700;font-size:.92rem;margin-top:.35rem}
+a.adband-card:hover .adband-t{text-decoration:underline}
+.adband-card.is-here{opacity:.82}
+.adband-here{display:inline-block;background:rgba(184,149,90,.22);color:#e8cf9a;font-size:.72rem;font-weight:800;border-radius:999px;padding:.15rem .6rem;margin-bottom:.3rem}
+@media(max-width:900px){.adband-grid{grid-template-columns:1fr}.adband-card + .adband-card{border-inline-start:0;border-top:1px solid rgba(184,149,90,.55)}.adband-card{padding:.9rem .2rem}}
 </style>
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
@@ -550,7 +566,7 @@ form{border:1px solid #e2e2e6;box-shadow:0 18px 50px rgba(10,10,11,.10)}
  <p class="k">كيف نعمل</p><h2>من الملف إلى الإطلاق في أربع خطوات</h2>
  <ol class="steps"><li class="rv"><h3>أرسل ملفك</h3><p>صور ورندرات ومخططات ومعلومات المشروع، بأي صيغة لديك.</p></li><li class="rv"><h3>نحدد الزوايا</h3><p>نختار زوايا البيع والرسائل المناسبة لمشروعك وجمهوره، ونرسلها لك للاعتماد.</p></li><li class="rv"><h3>ننتج ونراجع</h3><p>بأدوات الذكاء الاصطناعي، ويتحقق فريقنا من كل مشهد ومعلومة قبل التسليم.</p></li><li class="rv"><h3>تستلم وتطلق</h3><p>ملفات جاهزة للنشر والإعلان، مع فريقك أو معنا.</p></li></ol><div class="handoff">ملف تسليم واحد، كل شيء فيه جاهز: الريلز بصوتها وبدونه، وصور الأغلفة، وصفحة الهبوط إن كانت ضمن باقتك، بأسماء واضحة تنشرها كما هي.</div>
 </div></section>
-<section class="doors endcard" aria-label="خدمة ذات صلة"><div class="wrap"><div class="doors-grid"><a class="door solid" href="/lp/video-production?src=endcard-shoot" data-related="video-production" target="_blank" rel="noopener"><span class="adpatch">AD</span><img class="door-thumb" src="/assets/img/lp-production/camera-monitor.webp" width="640" height="400" alt="" loading="lazy"><span class="door-body"><span class="door-t">تحتاج تصويرًا من الصفر؟</span><span class="door-d">نصل إلى موقع مشروعك ونصوّر وننتج فيلمك كاملًا خلال أيام.</span><span class="door-a">انتقل إلى صفحة التصوير والإنتاج ↓</span></span></a></div></div></section>
+<section class="adband" aria-label="AD"><div class="wrap"><div class="adband-box"><span class="adband-tag">إعلان</span><div class="adband-grid"><a class="adband-card" href="https://vstaro.com/booths.html"><img src="https://vstaro.com/assets/img/concept-booth-corner-800.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">جناحك القادم يبدأ بتصور</span><span class="adband-d">صالة بيع أو جناح معرض أو وحدة عرض على مقاس مساحتك.</span><span class="adband-a">انتقل إلى صفحة أجنحة المعارض ↓</span></span></a><div class="adband-card is-here"><img src="/assets/img/lp-doors/naseem-thumb.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-here">أنت هنا</span><span class="adband-t">عندك مشروع بلا محتوى شهري؟</span><span class="adband-d">نحوّل صورك وفيديوهاتك إلى محتوى شهري يبيع ويبني اسم مشروعك.</span></span></div><a class="adband-card" href="https://beesmotion.com/lp/video-production"><img src="/assets/img/lp-production/camera-monitor.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">تحتاج تصويرًا من الصفر؟</span><span class="adband-d">نصل إلى موقع مشروعك ونصوّر وننتج فيلمك كاملًا.</span><span class="adband-a">انتقل إلى صفحة التصوير والإنتاج ↓</span></span></a></div></div></div></section>
 <section class="bigp" id="big-projects"><div class="wrap">
 <p class="k">للمشاريع الكبيرة والإطلاقات</p>
 <h2>باكيج إطلاق متكامل: من تأسيس المشروع إلى جاهزيته لاستقبال العملاء المحتملين</h2>
