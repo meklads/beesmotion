@@ -520,6 +520,18 @@ a.adband-card:hover .adband-t{text-decoration:underline}
 .ad-single .adband-here{display:inline-block;background:rgba(184,149,90,.22);color:#e8cf9a;font-size:.7rem;font-weight:800;border-radius:999px;padding:.12rem .55rem;margin-bottom:.25rem}
 .ad-gap{width:2px;background:#b8955a;margin:10px 0;border-radius:2px}
 @media(max-width:900px){.adband-grid2{flex-direction:column}.ad-single img{height:150px}.ad-gap{width:auto;height:2px;margin:14px 10px}}
+
+/* Unified AD band v4: two horizontal leaderboard ads per page (2026-12-21) */
+.adband{background:transparent;padding:clamp(20px,3vw,32px) 0}
+.ad-deck{display:flex;flex-direction:column;gap:18px;max-width:1060px;margin-inline:auto}
+.ad-leader{position:relative;display:flex;align-items:stretch;background:#101014;border:2px solid #b8955a;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;min-height:118px}
+.ad-leader img{width:220px;max-width:34%;object-fit:cover;flex:0 0 auto;display:block}
+.ad-leader .adband-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.25rem;padding:.9rem 1.4rem;min-width:0}
+.ad-leader .adband-t{display:block;font-weight:800;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.4}
+.ad-leader .adband-d{display:block;color:#c9c9d1;font-size:.98rem;line-height:1.65}
+.ad-leader .adband-a{margin-top:.55rem;background:#b8955a;color:#101014;font-weight:800;font-size:.9rem;border-radius:999px;padding:.42rem 1.15rem;white-space:nowrap}
+.ad-leader .adband-tag{position:absolute;top:0;inset-inline-end:16px;background:#b8955a;color:#101014;font-weight:800;font-size:.68rem;letter-spacing:.14em;padding:.22rem .6rem;border-radius:0 0 7px 7px;z-index:3}
+@media(max-width:640px){.ad-leader img{width:118px}.ad-leader .adband-body{padding:.8rem 1rem}.ad-leader .adband-d{font-size:.88rem}}
 </style>
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
@@ -581,7 +593,7 @@ a.adband-card:hover .adband-t{text-decoration:underline}
  <p class="k">كيف نعمل</p><h2>من الملف إلى الإطلاق في أربع خطوات</h2>
  <ol class="steps"><li class="rv"><h3>أرسل ملفك</h3><p>صور ورندرات ومخططات ومعلومات المشروع، بأي صيغة لديك.</p></li><li class="rv"><h3>نحدد الزوايا</h3><p>نختار زوايا البيع والرسائل المناسبة لمشروعك وجمهوره، ونرسلها لك للاعتماد.</p></li><li class="rv"><h3>ننتج ونراجع</h3><p>بأدوات الذكاء الاصطناعي، ويتحقق فريقنا من كل مشهد ومعلومة قبل التسليم.</p></li><li class="rv"><h3>تستلم وتطلق</h3><p>ملفات جاهزة للنشر والإعلان، مع فريقك أو معنا.</p></li></ol><div class="handoff">ملف تسليم واحد، كل شيء فيه جاهز: الريلز بصوتها وبدونه، وصور الأغلفة، وصفحة الهبوط إن كانت ضمن باقتك، بأسماء واضحة تنشرها كما هي.</div>
 </div></section>
-<section class="adband" aria-label="AD"><div class="wrap"><div class="adband-grid2"><a class="ad-single" href="https://vstaro.com/booths.html"><span class="adband-tag">AD</span><img src="https://vstaro.com/assets/img/concept-booth-corner-800.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">جناحك القادم يبدأ بتصور</span><span class="adband-d">صالة بيع أو جناح معرض على مقاس مساحتك.</span><span class="adband-a">اضغط هنا</span></span></a><div class="ad-gap" aria-hidden="true"></div><div class="ad-single is-here"><span class="adband-tag">AD</span><img src="/assets/img/lp-doors/naseem-thumb.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-here">أنت هنا</span><span class="adband-t">محتوى عقاري شهري يبيع مشروعك</span><span class="adband-d">نحوّل صورك إلى محتوى شهري باسمك.</span></span></div><div class="ad-gap" aria-hidden="true"></div><a class="ad-single" href="https://beesmotion.com/lp/video-production"><span class="adband-tag">AD</span><img src="/assets/img/lp-production/camera-monitor.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">تحتاج تصويرًا من الصفر؟</span><span class="adband-d">نصل لموقعك وننتج فيلمك كاملًا.</span><span class="adband-a">اضغط هنا</span></span></a></div></div></section>
+<section class="adband" aria-label="AD"><div class="wrap"><div class="ad-deck"><a class="ad-leader" href="https://vstaro.com/booths.html"><span class="adband-tag">AD</span><img src="https://vstaro.com/assets/img/concept-booth-corner-800.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">عندك معرض قريب؟</span><span class="adband-d">جناحك يستحق أن يُرى من الممر الأول. صمّمه على مقاس قطعتك وتراه قبل أن يُبنى.</span><span class="adband-a">اطلب تصور جناحك</span></span></a><a class="ad-leader" href="https://beesmotion.com/lp/video-production"><span class="adband-tag">AD</span><img src="/assets/img/lp-production/camera-monitor.webp" alt="" loading="lazy" decoding="async"><span class="adband-body"><span class="adband-t">تحتاج تصويرًا من الصفر؟</span><span class="adband-d">نصل إلى موقع مشروعك ونصوّر وننتج فيلم إطلاقك كاملًا.</span><span class="adband-a">اطلب تصوير مشروعك</span></span></a></div></div></section>
 <section class="bigp" id="big-projects"><div class="wrap">
 <p class="k">للمشاريع الكبيرة والإطلاقات</p>
 <h2>باكيج إطلاق متكامل: من تأسيس المشروع إلى جاهزيته لاستقبال العملاء المحتملين</h2>
