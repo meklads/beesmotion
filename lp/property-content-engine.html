@@ -543,19 +543,6 @@ a.adband-card:hover .adband-t{text-decoration:underline}
 <style>
 /* Cash pages DAMAC system (2026-12-21): centered hero, metric strip, cream why, grey form, green footer, ad cards */
 body{background:#fbf8f1}
-.cash-hero{position:relative;padding:clamp(96px,12vh,128px) 0 clamp(30px,4.5vh,48px);background:#08241a;overflow:hidden;text-align:center}
-.cash-hero .hero-bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.96)}
-.cash-hero .hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 50%,transparent 30%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.82) 75%,#000 100%),linear-gradient(to top,rgba(2,14,9,.85) 0%,rgba(2,14,9,.4) 40%,transparent 100%),radial-gradient(ellipse 60% 80% at 50% 32%,rgba(0,0,0,.45) 0%,rgba(0,0,0,.22) 22%,rgba(0,0,0,.08) 45%,transparent 70%)}
-.cash-hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
-.cash-hero .k{order:1;color:#c09c5d;justify-content:center;margin-bottom:.5rem}
-.cash-hero h1{order:2;font-size:clamp(1.8rem,3.8vw,2.8rem);color:#fff;max-width:52rem;margin:0 auto .4rem;text-shadow:0 1px 14px rgba(0,0,0,.55)}
-.cash-hero h1 em{color:#c09c5d;font-style:normal}
-.cash-hero .hero-media{order:3;width:min(680px,92%);margin:.9rem auto 0}
-.cash-hero .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
-.cash-hero .hero-media .frame{aspect-ratio:16/8;overflow:hidden}
-.cash-hero .hero-media figcaption{background:rgba(4,26,18,.78);color:#fff;padding:.45rem .9rem;font-size:.88rem}
-.cash-hero .sub{order:4;color:rgba(255,255,255,.9);max-width:44rem;margin:.85rem auto 0;text-align:center;line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.55)}
-.cash-hero .micro{order:6;color:rgba(255,255,255,.74);margin-top:.6rem;font-size:.88rem;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .hero-btns{order:5;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:.85rem}
 .hero-btns .btn{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;padding:.75em 1.6em;font-weight:700;text-decoration:none}
 .hero-btns .btn-gold{background:#fff;color:#08291d}
@@ -585,6 +572,21 @@ footer{background-color:#061f16;background-image:radial-gradient(ellipse 95% 42%
 footer p,footer a{color:rgba(255,255,255,.86)}
 .adband a.ad-leader .adband-body{text-align:center!important}
 </style>
+
+/* Cash hero v2 fixed containment (2026-12-22) */
+section.cash-hero{position:relative!important;overflow:hidden!important;padding:clamp(92px,11vh,120px) 0 clamp(28px,4vh,44px)!important}
+.hdr{position:relative;z-index:60}
+.cash-hero .hero-bgimg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:brightness(.78) saturate(.96)}
+.cash-hero .hero-shade{position:absolute!important;inset:0!important;background:radial-gradient(ellipse 75% 55% at 50% 50%,transparent 30%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.82) 75%,#000 100%),linear-gradient(to top,rgba(2,14,9,.85) 0%,rgba(2,14,9,.4) 40%,transparent 100%),radial-gradient(ellipse 60% 80% at 50% 32%,rgba(0,0,0,.45) 0%,rgba(0,0,0,.22) 22%,rgba(0,0,0,.08) 45%,transparent 70%);pointer-events:none}
+.cash-hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cash-hero .k{order:1;color:#c09c5d;justify-content:center;margin-bottom:.5rem}
+.cash-hero h1{order:2;font-size:clamp(1.7rem,3.6vw,2.6rem)!important;color:#fff!important;max-width:52rem;margin:0 auto .4rem;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.cash-hero .hero-media{order:3;width:min(640px,92%);margin:.9rem auto 0}
+.cash-hero .hero-media .frame{display:block;aspect-ratio:16/8;overflow:hidden;border-radius:14px}
+.cash-hero .hero-media video{width:100%;height:100%;object-fit:cover;display:block}
+.cash-hero .sub{order:4;color:rgba(255,255,255,.92)!important;max-width:44rem;margin:.85rem auto 0;text-align:center;line-height:1.7;font-size:1.02rem;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.cash-hero .micro{order:6;color:rgba(255,255,255,.78);margin-top:.6rem;font-size:.88rem;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.cash-hero .hero-btns{order:5}
 </head>
 <body>
 
@@ -596,7 +598,7 @@ footer p,footer a{color:rgba(255,255,255,.86)}
 </div></header>
 <main id="main">
 <section class="hero cash-hero">
- <div class="wrap"><img class="hero-bgimg" src="https://vstaro.com/assets/img/booth-hero-damac-900.webp" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
+ <div class="wrap"><img class="hero-bgimg" src="https://vstaro.com/assets/img/heroes/hero-content_01a29a67-900.webp" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
   <div>
    <p class="k">محرك محتوى العقار</p>
    <h1>حوّل مواد مشروعك إلى <em>محتوى يبيع</em></h1>
