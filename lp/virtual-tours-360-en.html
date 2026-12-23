@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061f16">
+<title>Interactive 360° Virtual Tours for Real Estate | Bees Motion</title>
+<meta name="description" content="4K interactive 360° virtual tours for Saudi & GCC real estate developments by Bees Motion: from aerial masterplan to executive interiors, built from your renders or captured on-site.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://beesmotion.com/lp/virtual-tours-360-en">
+<link rel="alternate" hreflang="ar" href="https://beesmotion.com/lp/virtual-tours-360">
+<link rel="alternate" hreflang="en" href="https://beesmotion.com/lp/virtual-tours-360-en">
+<link rel="icon" href="/assets/img/bees-motion-favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/img/lp-360/hero-rafal-1600-v7.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<link rel="stylesheet" href="/assets/css/adband-v3.css?v=1">
+<script src="/assets/js/site-config.js"></script>
+<script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;if(!id)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);gtag("js",new Date());gtag("config",id);})();</script>
+<style>
+:root{
+  --emerald:#061f16;
+  --emerald-2:#08291d;
+  --emerald-3:#0d3828;
+  --gold:#c09c5d;
+  --gold-2:#e5c888;
+  --ink:#1a201e;
+  --muted:#535d59;
+  --paper:#ffffff;
+  --white:#ffffff;
+  --stone:#f3f4f2;
+  --travertine:#f5f1e8;
+  --line:rgba(26,32,30,.11);
+  --line-light:rgba(255,255,255,.15);
+  --max:78rem;
+  --gut:clamp(1.25rem,4vw,3rem);
+  --fs:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fs);color:var(--ink);background:var(--paper);line-height:1.72;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.sec{padding-block:clamp(4rem,7vw,6.5rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:.8rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem}
+.eyebrow::before{content:"";width:2rem;height:1px;background:var(--gold);flex:none}
+h1,h2,h3{font-weight:500;line-height:1.18;letter-spacing:-.02em}
+h2{font-size:clamp(1.85rem,3.4vw,2.8rem);margin-bottom:.95rem}
+h3{font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600;line-height:1.35}
+.lead{font-size:clamp(1rem,1.25vw,1.12rem);color:var(--muted);max-width:46rem;line-height:1.78}
+.dark{background:var(--emerald);color:#fff}
+.dark .lead{color:rgba(255,255,255,.76)}
+.travertine{background:var(--travertine)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.1rem;padding:.72rem 1.85rem;border-radius:999px;font-size:.94rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2) 0%,var(--gold) 100%);color:var(--emerald);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-outline-light{background:rgba(6,31,22,.35);color:#fff;border-color:rgba(255,255,255,.52)}
+.btn-outline-light:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-emerald{background:var(--emerald);color:#fff}
+.btn-emerald:hover{background:var(--emerald-3)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(22,163,74,.32)}
+.btn-wa:hover{filter:brightness(1.06)}
+
+/* Frosted Sticky Header */
+.hdr{position:fixed;inset-inline:0;top:0;z-index:80;transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(6,31,22,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(192,156,93,.24)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:78px}
+.hdr .logo img{height:38px;width:auto}
+.hdr-nav{display:flex;align-items:center;gap:1.8rem;font-size:.9rem;color:rgba(255,255,255,.86)}
+.hdr-nav a{transition:color .2s}
+.hdr-nav a:hover{color:var(--gold-2)}
+.hdr-r{display:flex;align-items:center;gap:.65rem}
+.hdr .btn{min-height:2.55rem;padding:.45rem 1.35rem;font-size:.86rem}
+.lang-pill{display:inline-flex;align-items:center;justify-content:center;min-height:2.45rem;padding:0 .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.32);color:#fff;font-size:.84rem;font-weight:600;transition:border-color .2s,color .2s}
+.lang-pill:hover{border-color:var(--gold-2);color:var(--gold-2)}
+@media(max-width:900px){.hdr-nav{display:none}}
+
+/* Full-Bleed Architectural Hero */
+.hero{position:relative;min-height:min(94svh,840px);display:flex;align-items:center;color:#fff;background:var(--emerald);overflow:hidden;padding-block:6.8rem 4.2rem}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1.01)}}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,14,.74) 0%,rgba(4,20,14,.46) 44%,rgba(4,20,14,.92) 100%),radial-gradient(ellipse 70% 55% at 50% 42%,rgba(4,20,14,.42),rgba(4,20,14,.75))}
+.hero .wrap{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-pill{display:inline-flex;align-items:center;gap:.55rem;background:rgba(6,31,22,.72);border:1px solid rgba(229,200,136,.48);border-radius:999px;padding:.38rem 1.15rem;font-size:.82rem;font-weight:600;color:var(--gold-2);margin-bottom:1.35rem;backdrop-filter:blur(8px)}
+.hero-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:600;line-height:1.12;max-width:54rem;margin-bottom:1.1rem;text-shadow:0 6px 28px rgba(0,0,0,.5)}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero .sub{font-size:clamp(1.02rem,1.45vw,1.2rem);color:rgba(255,255,255,.9);max-width:44rem;margin-bottom:2rem;line-height:1.72;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.hero-micro{margin-top:1.35rem;font-size:.86rem;color:rgba(255,255,255,.74)}
+
+/* Metric Strip */
+.mstrip{background:linear-gradient(168deg,#08241a 0%,#061f16 55%,#04150e 100%);color:#fff;border-top:1px solid rgba(192,156,93,.22);border-bottom:1px solid rgba(192,156,93,.22)}
+.mstrip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.mstat{padding:clamp(1.6rem,3vw,2.4rem) clamp(1rem,2vw,1.8rem);text-align:center;position:relative}
+.mstat + .mstat::before{content:"";position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:1px;background:rgba(192,156,93,.24)}
+.mstat b{display:block;font-size:clamp(1.15rem,1.9vw,1.5rem);font-weight:600;color:var(--gold-2);margin-bottom:.3rem}
+.mstat span{display:block;font-size:.88rem;color:rgba(255,255,255,.76);line-height:1.55}
+@media(max-width:860px){.mstrip-grid{grid-template-columns:1fr 1fr}.mstat:nth-child(odd)::before{display:none}.mstat{border-bottom:1px solid rgba(192,156,93,.16)}}
+@media(max-width:520px){.mstrip-grid{grid-template-columns:1fr}.mstat::before{display:none}}
+
+/* VR 360 Engine */
+.vr-sec{background:linear-gradient(180deg,var(--travertine) 0%,#efeae0 100%)}
+.vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.vr-head .lead{margin-bottom:0}
+.vr-stage-wrap{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid rgba(192,156,93,.52);background:#04150e;box-shadow:0 28px 75px rgba(6,31,22,.24)}
+.vr-stage-wrap:fullscreen,.vr-stage-wrap:-webkit-full-screen,.vr-stage-wrap.is-fs{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;border-radius:0!important;border:0!important;margin:0!important}
+#tour360{width:100%;height:clamp(460px,70vh,700px)!important;background:#04150e;transition:filter .35s ease}
+.vr-stage-wrap:fullscreen #tour360,.vr-stage-wrap:-webkit-full-screen #tour360,.vr-stage-wrap.is-fs #tour360{width:100%!important;height:100%!important;max-height:none!important}
+.vr-walk-veil{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(229,200,136,.08) 0%,rgba(4,20,14,.58) 72%,rgba(4,20,14,.86) 100%);transition:opacity .32s cubic-bezier(.4,0,.2,1)}
+.vr-stage-wrap.walking .vr-walk-veil{opacity:1}
+.vr-stage-wrap.walking #tour360{filter:brightness(1.06) contrast(1.04)}
+.pnlm-controls-container{display:none!important}
+.pnlm-load-box{background:rgba(6,31,22,.92)!important;border:1px solid rgba(192,156,93,.45)!important;border-radius:16px!important}
+.pnlm-hotspot-base{left:0!important;top:0!important}
+.vr-hud-top{position:absolute;top:16px;inset-inline:16px;z-index:12;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+.vr-hud-top>*{pointer-events:auto}
+.vr-scene-badge{display:flex;align-items:center;gap:12px;background:rgba(5,22,16,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(229,200,136,.42);border-radius:14px;padding:.55rem 1rem;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.vr-count{display:inline-grid;place-items:center;min-width:44px;height:28px;border-radius:999px;background:rgba(192,156,93,.22);border:1px solid rgba(229,200,136,.5);color:var(--gold-2);font-family:var(--fs);font-size:.78rem;font-weight:700;padding-inline:8px}
+.vr-scene-meta b{display:block;font-size:.96rem;font-weight:700;line-height:1.25}
+.vr-scene-meta span{display:block;font-size:.75rem;color:rgba(255,255,255,.72);line-height:1.3}
+.vr-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;background:rgba(5,22,16,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 7px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.vr-tbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.vr-tbtn:hover{background:rgba(255,255,255,.12)}
+.vr-tbtn.on{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--emerald);font-weight:700}
+.vr-tbtn svg{width:15px;height:15px;flex:none}
+.vr-compass{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(229,200,136,.42);background:rgba(255,255,255,.06);position:relative}
+.vr-compass-needle{width:18px;height:18px;transition:transform .08s linear}
+.vr-minimap{position:absolute;top:76px;inset-inline-end:16px;z-index:12;width:270px;background:rgba(5,22,16,.92);backdrop-filter:blur(12px);border:1px solid rgba(229,200,136,.48);border-radius:16px;padding:8px;box-shadow:0 18px 46px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease}
+.vr-minimap.hidden{opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none}
+.vr-mm-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 6px;font-size:.74rem;color:var(--gold-2);font-weight:700}
+.vr-mm-stage{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9.5;background:#03100b}
+.vr-mm-stage img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.vr-pin{position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;background:rgba(6,31,22,.9);border:2.5px solid #fff;cursor:pointer;z-index:3;transition:transform .2s,background .2s,border-color .2s;padding:0}
+.vr-pin:hover{transform:translate(-50%,-50%) scale(1.25);border-color:var(--gold-2)}
+.vr-pin.on{background:var(--gold-2);border-color:#fff;transform:translate(-50%,-50%) scale(1.3);box-shadow:0 0 0 6px rgba(229,200,136,.32)}
+.vr-pin-tip{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(5,22,16,.94);color:#fff;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.vr-pin:hover .vr-pin-tip,.vr-pin.on .vr-pin-tip{opacity:1}
+.vr-radar{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none;z-index:2;transition:left .35s ease,top .35s ease}
+.vr-radar-cone{width:100%;height:100%;background:conic-gradient(from -28deg,rgba(229,200,136,.58) 0deg 56deg,transparent 56deg 360deg);border-radius:50%;transition:transform .08s linear}
+.vr-ring{width:64px;height:64px;background:transparent!important;border-radius:50%;cursor:pointer;transition:transform .22s ease}
+.vr-ring:hover{transform:scale(1.14)}
+.vr-ring-floor{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:radial-gradient(circle,rgba(229,200,136,.42) 0%,rgba(6,31,22,.45) 68%,transparent 100%);transform:perspective(220px) rotateX(58deg);box-shadow:0 0 0 6px rgba(229,200,136,.24),0 8px 20px rgba(0,0,0,.5);animation:vrFloorPulse 2.1s ease-in-out infinite}
+.vr-ring-floor::after{content:"";position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 12px rgba(229,200,136,.9)}
+@keyframes vrFloorPulse{0%,100%{box-shadow:0 0 0 4px rgba(229,200,136,.34),0 8px 20px rgba(0,0,0,.48)}55%{box-shadow:0 0 0 14px rgba(229,200,136,0),0 8px 22px rgba(0,0,0,.48)}}
+.vr-ring-chev{position:absolute;left:50%;top:4px;width:14px;height:14px;border-top:2.5px solid var(--gold-2);border-right:2.5px solid var(--gold-2);transform:translateX(-50%) rotate(-45deg);opacity:.92;animation:vrChev 1.5s ease-in-out infinite}
+@keyframes vrChev{0%,100%{transform:translate(-50%,0) rotate(-45deg);opacity:.75}50%{transform:translate(-50%,-5px) rotate(-45deg);opacity:1}}
+.vr-ring-lab{display:block!important;position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:rgba(5,22,16,.92);border:1px solid rgba(229,200,136,.6);color:#fff;font-family:var(--fs);font-weight:700;font-size:.76rem;padding:.28rem .85rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.48);transition:background .2s,color .2s}
+.vr-ring:hover .vr-ring-lab{background:var(--gold-2);color:var(--emerald)}
+.vr-info-spot{width:36px;height:36px;border-radius:50%;background:rgba(5,22,16,.9)!important;border:2px solid var(--gold-2)!important;color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-size:.92rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .2s,background .2s,color .2s}
+.vr-info-spot:hover,.vr-info-spot.open{transform:scale(1.12);background:var(--gold-2)!important;color:var(--emerald)}
+.vr-info-card{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:255px;background:rgba(5,22,16,.96);border:1px solid rgba(229,200,136,.62);border-radius:14px;padding:.85rem 1rem;color:#fff;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.vr-info-spot:hover .vr-info-card,.vr-info-spot.open .vr-info-card{opacity:1;pointer-events:auto}
+.vr-info-card b{display:block;color:var(--gold-2);font-size:.84rem;margin-bottom:.3rem}
+.vr-info-card span{display:block;font-size:.77rem;line-height:1.55;color:rgba(255,255,255,.88);font-weight:400}
+.vr-hint{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(5,22,16,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.8rem;font-weight:600;padding:.38rem 1rem;border-radius:999px;pointer-events:none;transition:opacity .45s ease}
+.vr-dock{position:absolute;inset-inline:0;bottom:0;z-index:12;background:linear-gradient(180deg,rgba(4,18,13,0) 0%,rgba(4,18,13,.88) 38%,rgba(4,18,13,.96) 100%);padding:18px 14px 12px;display:flex;align-items:center;gap:10px}
+.vr-nav-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(229,200,136,.45);background:rgba(6,31,22,.85);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;font-size:1.15rem;transition:background .2s,color .2s}
+.vr-nav-btn:hover{background:var(--gold-2);color:var(--emerald)}
+.vr-strip{display:flex;gap:10px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.vr-thumb{position:relative;flex:0 0 124px;height:68px;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.22);background:#04150e;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
+.vr-thumb:hover{transform:translateY(-2px);border-color:rgba(229,200,136,.75)}
+.vr-thumb.on{border-color:var(--gold-2);box-shadow:0 0 0 2px rgba(229,200,136,.35)}
+.vr-thumb img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .2s}
+.vr-thumb.on img,.vr-thumb:hover img{opacity:1}
+.vr-thumb span{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(4,18,13,.92));color:#fff;font-size:.69rem;font-weight:700;padding:12px 6px 4px;text-align:center;line-height:1.2}
+@media(max-width:780px){#tour360{height:480px!important}.vr-minimap{display:none}.vr-hud-top{flex-direction:column;align-items:stretch}.vr-toolbar{justify-content:center}.vr-tbtn .lbl{display:none}.vr-thumb{flex:0 0 98px;height:56px}}
+
+/* Split, Layers, Film, Roadmap */
+.split-grid{display:grid;grid-template-columns:1.1fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.split-media{border-radius:20px;overflow:hidden;border:1px solid rgba(192,156,93,.35);box-shadow:0 22px 54px rgba(6,31,22,.14)}
+.split-text p{color:var(--muted);margin-bottom:1.1rem;font-size:1.02rem}
+.split-list{list-style:none;display:grid;gap:.75rem;margin-top:1.3rem}
+.split-list li{display:flex;align-items:flex-start;gap:.75rem;font-weight:500;color:var(--ink)}
+.split-list li::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(192,156,93,.18);color:#8a682d;font-size:.78rem;font-weight:800;flex:none;margin-top:.15rem}
+@media(max-width:860px){.split-grid{grid-template-columns:1fr}}
+
+.layers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.35rem;margin-top:2.4rem}
+.layer-card{background:linear-gradient(160deg,rgba(13,56,40,.65) 0%,rgba(6,31,22,.92) 100%);border:1px solid rgba(192,156,93,.28);border-radius:20px;padding:clamp(1.6rem,3vw,2.2rem);transition:border-color .25s,transform .25s}
+.layer-card:hover{border-color:rgba(229,200,136,.68);transform:translateY(-3px)}
+.layer-num{display:inline-block;font-family:var(--fs);font-size:.78rem;font-weight:700;color:var(--gold-2);letter-spacing:.12em;margin-bottom:.85rem}
+.layer-card h3{color:#fff;margin-bottom:.55rem}
+.layer-card p{color:rgba(255,255,255,.76);font-size:.95rem;line-height:1.72}
+@media(max-width:760px){.layers-grid{grid-template-columns:1fr}}
+
+.film-box{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#04150e;border:1.5px solid rgba(192,156,93,.45);box-shadow:0 24px 60px rgba(6,31,22,.18);margin-top:1.8rem}
+.film-box iframe{width:100%;height:100%;border:0;display:block}
+
+.road-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.2rem}
+.road-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.4rem;position:relative}
+.road-step::before{content:attr(data-n);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--emerald);color:var(--gold-2);font-family:var(--fs);font-size:.84rem;font-weight:700;margin-bottom:1rem}
+.road-step h3{margin-bottom:.45rem}
+.road-step p{color:var(--muted);font-size:.91rem;line-height:1.68}
+@media(max-width:920px){.road-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.road-grid{grid-template-columns:1fr}}
+
+/* Pricing & Launch Add-Ons */
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem;margin-top:2rem;align-items:stretch}
+.pr-card{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:1.9rem 1.6rem 1.65rem;box-shadow:0 12px 32px rgba(6,31,22,.05);transition:transform .25s ease,box-shadow .25s ease}
+.pr-card:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(6,31,22,.1)}
+.pr-card.featured{background:linear-gradient(168deg,#0a2c20 0%,#061f16 58%,#04150e 100%);color:#fff;border:1.5px solid var(--gold);box-shadow:0 24px 56px rgba(6,31,22,.22)}
+.pr-tag{display:inline-flex;align-items:center;align-self:flex-start;font-size:.74rem;font-weight:700;padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;background:rgba(192,156,93,.15);color:#8a6a2f;border:1px solid rgba(192,156,93,.38)}
+.pr-card.featured .pr-tag{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--emerald);border-color:transparent}
+.pr-card h3{font-size:1.22rem;font-weight:700;color:var(--emerald);margin-bottom:.45rem}
+.pr-card.featured h3{color:#fff}
+.pr-sub{font-size:.91rem;color:var(--muted);line-height:1.62;margin-bottom:1.2rem}
+.pr-card.featured .pr-sub{color:rgba(255,255,255,.78)}
+.pr-price{padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.pr-card.featured .pr-price{border-color:rgba(192,156,93,.28)}
+.pr-from{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:.15rem;text-transform:uppercase;letter-spacing:.06em}
+.pr-card.featured .pr-from{color:var(--gold-2)}
+.pr-amt{display:flex;align-items:baseline;gap:.35rem;font-size:clamp(1.65rem,2.6vw,2.15rem);font-weight:700;color:var(--emerald);line-height:1.2}
+.pr-card.featured .pr-amt{color:var(--gold-2)}
+.pr-amt small{font-size:.88rem;font-weight:600;color:var(--muted)}
+.pr-card.featured .pr-amt small{color:rgba(255,255,255,.78)}
+.pr-meta{display:block;font-size:.79rem;color:var(--muted);margin-top:.35rem}
+.pr-card.featured .pr-meta{color:rgba(255,255,255,.7)}
+.pr-list{list-style:none;display:grid;gap:.62rem;margin-bottom:1.5rem;flex:1}
+.pr-list li{position:relative;padding-inline-start:1.35rem;font-size:.9rem;line-height:1.58;color:var(--ink)}
+.pr-card.featured .pr-list li{color:rgba(255,255,255,.9)}
+.pr-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:var(--gold);font-weight:800}
+.pr-card.featured .pr-list li::before{color:var(--gold-2)}
+.pr-card .btn{width:100%}
+.addons-box{margin-top:2.2rem;background:var(--white);border:1px solid rgba(192,156,93,.42);border-radius:20px;padding:1.85rem 1.75rem;box-shadow:0 12px 32px rgba(6,31,22,.05)}
+.addons-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+.addons-head h3{font-size:1.22rem;color:var(--emerald);margin-top:.2rem}
+.addons-head p{font-size:.9rem;color:var(--muted)}
+.addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.addon-item{display:flex;flex-direction:column;justify-content:space-between;gap:.85rem;background:var(--travertine);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.2rem;transition:border-color .2s,transform .2s}
+.addon-item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.addon-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.addon-item h4{font-size:1rem;font-weight:700;color:var(--emerald);line-height:1.38}
+.addon-price{flex:none;background:var(--emerald);color:var(--gold-2);font-size:.85rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;white-space:nowrap}
+.addon-item p{font-size:.87rem;color:var(--muted);line-height:1.62}
+.pr-footnote{text-align:center;font-size:.84rem;color:var(--muted);margin-top:1.35rem}
+@media(max-width:960px){.pr-grid,.addons-grid{grid-template-columns:1fr}}
+
+/* Executive Request Form */
+.req-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.req-form{background:#fff;border:1px solid rgba(192,156,93,.32);border-radius:22px;padding:clamp(1.6rem,3.4vw,2.6rem);box-shadow:0 20px 54px rgba(6,31,22,.08)}
+.req-two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.req-form label{display:block;font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:1.1rem}
+.req-form label i{font-style:normal;color:var(--gold)}
+.req-form input,.req-form select,.req-form textarea{display:block;width:100%;margin-top:.38rem;padding:.75rem .9rem;border:1px solid rgba(26,32,30,.16);border-radius:10px;background:#faf9f6;color:var(--ink);font-size:.95rem;transition:border-color .2s,background .2s}
+.req-form textarea{min-height:96px;resize:vertical}
+.req-form input:focus,.req-form select:focus,.req-form textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.req-chk{display:flex;align-items:flex-start;gap:.65rem;font-weight:400;color:var(--muted);font-size:.88rem;margin-bottom:1.2rem}
+.req-chk input{width:18px;height:18px;margin-top:.2rem;accent-color:var(--emerald);flex:none}
+.req-form .btn{width:100%}
+.req-msg{min-height:1.4em;margin-top:.85rem;font-size:.9rem;font-weight:600}
+.req-msg.err{color:#b3261e}
+.req-alt{text-align:center;margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.req-alt a{color:var(--emerald);font-weight:700;text-decoration:underline}
+.req-aside{background:var(--emerald);color:#fff;border-radius:22px;padding:clamp(1.6rem,3vw,2.3rem);border:1px solid rgba(192,156,93,.35)}
+.req-aside h3{color:var(--gold-2);margin-bottom:1.3rem}
+.req-aside ol{list-style:none;display:grid;gap:1.15rem;counter-reset:st}
+.req-aside li{display:flex;gap:.9rem;align-items:flex-start;color:rgba(255,255,255,.88);font-size:.94rem;counter-increment:st}
+.req-aside li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-family:var(--fs);font-size:.82rem;font-weight:700;margin-top:.1rem}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.req-grid,.req-two{grid-template-columns:1fr}}
+
+/* Footer + Floating WhatsApp Pill */
+footer{background:var(--emerald);color:rgba(255,255,255,.84);border-top:2px solid var(--gold);padding-block:2rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+.wafloat{position:fixed;inset-inline-end:20px;bottom:20px;z-index:75;display:inline-flex;align-items:center;gap:.6rem;height:54px;padding:0 1.25rem 0 1rem;border-radius:999px;background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2.4s infinite;transition:transform .2s ease,filter .2s ease}
+.wafloat:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.05)}
+.wafloat svg{width:24px;height:24px;flex:none}
+.wafloat-txt{line-height:1.1;white-space:nowrap}
+@keyframes waPulse{0%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:520px){.wafloat{inset-inline-end:14px;bottom:14px;height:50px;padding:0 1rem;font-size:.86rem}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="96" height="38"></a>
+    <nav class="hdr-nav" aria-label="Quick navigation">
+      <a href="#tour">Rafal 360° Tour</a>
+      <a href="#why">Why 360°</a>
+      <a href="#film">Project Film</a>
+      <a href="#pricing">Packages &amp; Pricing</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="lang-pill" href="/lp/virtual-tours-360" hreflang="ar">عربي</a>
+      <a class="btn btn-gold" href="#request" data-cta="header">Request Tour</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Full-Bleed Architectural Hero -->
+  <section class="hero">
+    <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="Rafal Pavilions — 360° Virtual Tour" width="1600" height="900" fetchpriority="high">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-pill">360° Virtual Tours · Interactive 4K · Bees Motion</div>
+      <h1>A Virtual Tour That <em>Precedes the Site Visit</em></h1>
+      <p class="sub">From aerial masterplan to the security gate, central fountain, and executive suite: an interactive 360° walkthrough where buyers experience your development before ever visiting on site.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#tour" data-cta="hero">Explore the Live Tour →</a>
+        <a class="btn btn-wa" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-outline-light" href="#pricing" data-cta="hero2">View Packages</a>
+      </div>
+      <p class="hero-micro">Built from your existing renders &amp; plans or captured on-site in 360° · 24-hour response</p>
+    </div>
+  </section>
+
+  <!-- 2. 4-Column Executive Metric Strip -->
+  <section class="mstrip" aria-label="Tour highlights">
+    <div class="wrap">
+      <div class="mstrip-grid">
+        <div class="mstat"><b>4K Ultra-HD</b><span>Crisp 4096×2048 architecturally graded panoramas</span></div>
+        <div class="mstat"><b>Off-Plan or Built</b><span>Created from renders/CAD or real on-site 360° shoots</span></div>
+        <div class="mstat"><b>Delivered in Days</b><span>One live link ready for ads, WhatsApp &amp; sales lounges</span></div>
+        <div class="mstat"><b>24-Hour Proposal</b><span>Clear station map, timeline &amp; pricing before commitment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FLAGSHIP NEXT-GEN VR 360° INTERACTIVE VIEWER -->
+  <section class="sec vr-sec" id="tour">
+    <div class="wrap">
+      <div class="vr-head">
+        <div>
+          <p class="eyebrow">Live Interactive Demo · Rafal Pavilions</p>
+          <h2>Walk From the Aerial View Into the Executive Suite</h2>
+          <p class="lead">Drag inside the 360° scene, click the illuminated floor rings to step through all 8 stations, or enable <strong>Auto-Tour</strong> and the <strong>Interactive Radar Map</strong> above.</p>
+        </div>
+        <a class="btn btn-emerald" href="#request" data-cta="tour-top">Build a Similar Tour →</a>
+      </div>
+
+      <div class="vr-stage-wrap" id="vrStageWrap">
+        <div id="tour360"></div>
+        <div class="vr-walk-veil" aria-hidden="true"></div>
+
+        <!-- Top HUD -->
+        <div class="vr-hud-top">
+          <div class="vr-scene-badge">
+            <span class="vr-count" id="vrCount">2 / 8</span>
+            <div class="vr-scene-meta">
+              <b id="vrTitle">Main Gate</b>
+              <span id="vrSub">Compound entrance &amp; security checkpoint</span>
+            </div>
+          </div>
+
+          <div class="vr-toolbar" role="toolbar" aria-label="Virtual tour controls">
+            <button type="button" class="vr-tbtn" id="btnGuided" title="Guided auto-tour">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span class="lbl">Auto-Tour</span>
+            </button>
+            <button type="button" class="vr-tbtn" id="btnRotate" title="Toggle rotation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              <span class="lbl">Rotate</span>
+            </button>
+            <button type="button" class="vr-tbtn on" id="btnMap" title="Toggle mini-map">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span class="lbl">Map</span>
+            </button>
+            <button type="button" class="vr-tbtn" id="btnZoomIn" title="Zoom in">+</button>
+            <button type="button" class="vr-tbtn" id="btnZoomOut" title="Zoom out">−</button>
+            <button type="button" class="vr-tbtn" id="btnFs" title="Fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+            <div class="vr-compass" title="Live compass">
+              <svg class="vr-compass-needle" id="vrCompass" viewBox="0 0 24 24">
+                <polygon points="12,2 15,12 12,10 9,12" fill="#e5c888"/>
+                <polygon points="12,22 15,12 12,14 9,12" fill="rgba(255,255,255,.35)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Map Radar -->
+        <div class="vr-minimap" id="vrMinimap" aria-label="Interactive masterplan mini-map">
+          <div class="vr-mm-head">
+            <span>Interactive Masterplan</span>
+            <span>8 Stations</span>
+          </div>
+          <div class="vr-mm-stage" id="vrMapStage">
+            <img src="/assets/img/lp-360/rafal-minimap-v7.jpg" alt="Rafal Pavilions masterplan">
+            <div class="vr-radar" id="vrRadar"><div class="vr-radar-cone" id="vrRadarCone"></div></div>
+          </div>
+        </div>
+
+        <div class="vr-hint" id="vrHint">Drag with mouse or finger to explore 360°</div>
+
+        <!-- Bottom Filmstrip Dock -->
+        <div class="vr-dock" aria-label="Tour station filmstrip">
+          <button type="button" class="vr-nav-btn" id="btnPrev" aria-label="Previous station">‹</button>
+          <div class="vr-strip" id="vrStrip"></div>
+          <button type="button" class="vr-nav-btn" id="btnNext" aria-label="Next station">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Editorial Why Section -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="split-grid">
+        <div class="split-media">
+          <img src="/assets/img/lp-360/rafal-fountain-pano-v7.jpg" alt="Central fountain courtyard at Rafal Pavilions" loading="lazy" width="1600" height="800">
+        </div>
+        <div class="split-text">
+          <p class="eyebrow">Why 360° Virtual Tours?</p>
+          <h2>A Complete Walkthrough Before Your Buyer Travels</h2>
+          <p>When buyers or tenants explore entrances, courtyards, and interior finishes directly from their phone, your sales team receives warmer, better-qualified inquiries with far fewer repetitive questions.</p>
+          <ul class="split-list">
+            <li>For off-plan projects: built directly from your approved renders and plans, or modeled in 3D from scratch.</li>
+            <li>For completed properties: captured on-site with professional 360° cameras and architecturally graded.</li>
+            <li>One link works across paid ads, your website, WhatsApp sales follow-ups, and exhibition touchscreens.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 4 Architectural Value Layers -->
+  <section class="sec dark">
+    <div class="wrap">
+      <p class="eyebrow">Architectural Presentation Engine</p>
+      <h2>Four Capabilities Built to Convert Serious Buyers</h2>
+      <p class="lead">Every detail of the walkthrough is engineered to guide visitors seamlessly from the masterplan overview down to interior finishes and direct inquiry.</p>
+      <div class="layers-grid">
+        <article class="layer-card">
+          <span class="layer-num">01 · AERIAL TO INTERIOR</span>
+          <h3>Seamless Spatial Progression</h3>
+          <p>Start with an elevated masterplan overview, descend smoothly to the main gate, landscaped boulevard, and central courtyard, then step inside reception lobbies and executive suites.</p>
+        </article>
+        <article class="layer-card">
+          <span class="layer-num">02 · INTERACTIVE RADAR MAP</span>
+          <h3>Live Orientation &amp; Radar Mini-Map</h3>
+          <p>Visitors always know where they stand and which direction they are facing via a live radar cone on the masterplan, paired with a visual filmstrip for instant jumps.</p>
+        </article>
+        <article class="layer-card">
+          <span class="layer-num">03 · INFO HOTSPOTS</span>
+          <h3>Architectural &amp; Sales Info Hotspots</h3>
+          <p>Embed clean interactive callouts highlighting materials, square footage, unit specs, or booking links right inside the 360° view without cluttering the architecture.</p>
+        </article>
+        <article class="layer-card">
+          <span class="layer-num">04 · ALL-SCREEN READY</span>
+          <h3>Fast on Mobile &amp; Gallery Displays</h3>
+          <p>Smart preloading of adjacent stations delivers instant walk-forward transitions, complete with true fullscreen and guided Auto-Tour mode for exhibitions and sales lounges.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Rafal 3D Film -->
+  <section class="sec travertine" id="film">
+    <div class="wrap">
+      <p class="eyebrow">Original Project Film</p>
+      <h2>The 3D Architectural Film Produced for Rafal</h2>
+      <p class="lead">Watch the full architectural film produced for Rafal Pavilions, then compare it with the free-roam 360° walkthrough above.</p>
+      <div class="film-box">
+        <iframe src="https://www.youtube-nocookie.com/embed/ilWeCush3ew" title="Rafal Pavilions 3D Architectural Film" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 4-Step Delivery Roadmap -->
+  <section class="sec" id="steps">
+    <div class="wrap">
+      <p class="eyebrow">Delivery Roadmap</p>
+      <h2>Four Clear Steps to Your Live 360° Tour</h2>
+      <div class="road-grid">
+        <div class="road-step" data-n="01">
+          <h3>Share Your Assets</h3>
+          <p>Send your existing renders and CAD plans, or schedule an on-site 360° shoot or full 3D build.</p>
+        </div>
+        <div class="road-step" data-n="02">
+          <h3>4K Station Production</h3>
+          <p>We produce and architecturally grade every 360° station—aerial, gate, courtyard, and interiors.</p>
+        </div>
+        <div class="road-step" data-n="03">
+          <h3>Interactive Branding</h3>
+          <p>We connect all stations with 3D floor rings, the radar mini-map, info hotspots, and your project branding.</p>
+        </div>
+        <div class="road-step" data-n="04">
+          <h3>Delivery &amp; Embed</h3>
+          <p>Receive a live hosted link and embed code ready for your website, campaigns, WhatsApp, and sales gallery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.5. Pricing Packages & Independent Launch Add-Ons -->
+  <section class="sec travertine" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Packages &amp; Investment</p>
+      <h2>Choose the Track That Fits Your Project Assets</h2>
+      <p class="lead">Transparent pricing tailored for projects with existing renders, completed sites, and off-plan developments starting from CAD drawings.</p>
+
+      <div class="pr-grid">
+        <article class="pr-card featured">
+          <span class="pr-tag">Most Popular · Like Rafal Demo</span>
+          <h3>Tour From Existing Assets</h3>
+          <p class="pr-sub">For projects that already have 3D renders, photos, or film footage and need a fast 360° launch.</p>
+          <div class="pr-price">
+            <span class="pr-from">Starting from</span>
+            <div class="pr-amt">4,900 <small>SAR</small></div>
+            <span class="pr-meta">Delivery in 3 – 5 business days · Excl. VAT</span>
+          </div>
+          <ul class="pr-list">
+            <li><strong>6 to 10</strong> 4K Ultra-HD 360° panoramic stations</li>
+            <li>Custom branded walkthrough engine with walk-forward transitions</li>
+            <li>Interactive radar mini-map &amp; sales info hotspots</li>
+            <li>1-year cloud hosting + website embed code</li>
+          </ul>
+          <a class="btn btn-gold" href="#request" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">Request This Package →</a>
+        </article>
+
+        <article class="pr-card">
+          <span class="pr-tag">For Completed Properties</span>
+          <h3>On-Site 360° Capture</h3>
+          <p class="pr-sub">Ideal for show villas, ready compounds, executive offices, hotels, and sales lounges.</p>
+          <div class="pr-price">
+            <span class="pr-from">Starting from</span>
+            <div class="pr-amt">5,500 <small>SAR</small></div>
+            <span class="pr-meta">Delivery in 4 – 6 business days · Excl. VAT</span>
+          </div>
+          <ul class="pr-list">
+            <li>Professional on-site 360° capture for <strong>6 to 10 stations</strong> with HDR grading</li>
+            <li>Same flagship custom-branded walkthrough interface</li>
+            <li>Full room-to-room linking + interactive radar mini-map</li>
+            <li>1-year cloud hosting + website embed code</li>
+          </ul>
+          <a class="btn btn-emerald" href="#request" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">Request This Package →</a>
+        </article>
+
+        <article class="pr-card">
+          <span class="pr-tag">Off-Plan · From CAD Drawings</span>
+          <h3>Full 3D Build &amp; Off-Plan Tour</h3>
+          <p class="pr-sub">When no renders exist yet: we model the project in 3D, produce full visuals, and build your 360° tour.</p>
+          <div class="pr-price">
+            <span class="pr-from">Starting from</span>
+            <div class="pr-amt">14,900 <small>SAR</small></div>
+            <span class="pr-meta">Delivery in 10 – 14 business days · Excl. VAT</span>
+          </div>
+          <ul class="pr-list">
+            <li>Production of <strong>14 to 20 architectural 3D renders</strong> for your project</li>
+            <li>Interactive 360° panoramic tour built with <strong>6 to 10 stations</strong></li>
+            <li>Full custom-branded walkthrough engine, radar map &amp; info hotspots</li>
+            <li>1-year cloud hosting + website embed code</li>
+          </ul>
+          <a class="btn btn-emerald" href="#request" data-pick="Full 3D Build (14–20 renders) + 6–10 Stations Tour (From 14,900 SAR)">Request This Package →</a>
+        </article>
+      </div>
+
+      <div class="addons-box">
+        <div class="addons-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.15rem">Independent Launch Add-Ons</p>
+            <h3>Complete Your Project's Sales Readiness</h3>
+          </div>
+          <p>Add any service to your tour or request it standalone</p>
+        </div>
+        <div class="addons-grid">
+          <div class="addon-item">
+            <div class="addon-top">
+              <h4>Project Brand Identity</h4>
+              <span class="addon-price">5,000 SAR</span>
+            </div>
+            <p>Project logo, color &amp; typography system, and core visual identity guidelines ready for launch.</p>
+          </div>
+          <div class="addon-item">
+            <div class="addon-top">
+              <h4>Complete PDF Sales Brochure</h4>
+              <span class="addon-price">8,000 SAR</span>
+            </div>
+            <p>Full sales catalogue featuring project specs, floor plans, and visuals—ready for WhatsApp and print.</p>
+          </div>
+          <div class="addon-item">
+            <div class="addon-top">
+              <h4>Custom Landing Page + Hosting</h4>
+              <span class="addon-price">4,500 SAR</span>
+            </div>
+            <p>Dedicated project sales page embedded with your 360° tour, lead form, WhatsApp &amp; ad pixel + 1-year hosting.</p>
+          </div>
+        </div>
+      </div>
+      <p class="pr-footnote">All prices are in Saudi Riyals (SAR) excluding VAT · Custom proposals for large masterplans delivered within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- 8. Cross-Service 3-Card Deck (adband-v3) -->
+  <section class="adband adband-v3" aria-label="Complementary Launch Services">
+    <div class="wrap">
+      <div class="adband-head">
+        <p class="adband-kicker">Complementary Launch Services</p>
+        <p class="adband-sub">Fast-Launch Ecosystem · Tasami Group</p>
+      </div>
+      <div class="ad-deck">
+        <a class="ad-card" href="https://vstaro.com/en/booths.html" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Exhibition Booths · VSTARO</span><img src="/assets/img/ads/ad-booth.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Exhibiting at an Upcoming Show?</span><span class="ad-desc">Your booth deserves attention from the first aisle. See it in full 3D built to your plot before construction.</span><span class="ad-cta">Request Your 3D Concept <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/property-content-engine-en" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Property Content · Bees Motion</span><img src="/assets/img/ads/ad-content.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Have Project Photos Without Reels?</span><span class="ad-desc">We turn your existing photos and renders into 60fps sales reels in 5 days — with zero new filming.</span><span class="ad-cta">Explore Reel Packages <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/video-production-en" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Video Production · Bees Motion</span><img src="/assets/img/ads/ad-video.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Need On-Site Filming &amp; Film?</span><span class="ad-desc">Our crew comes to your project site for interior, exterior and aerial filming, delivered ready to launch.</span><span class="ad-cta">Book Your Project Film <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Executive Request Form -->
+  <section class="sec travertine" id="request">
+    <div class="wrap">
+      <p class="eyebrow">Get Started</p>
+      <h2>Send Your Project Details for a 360° Tour</h2>
+      <p class="lead">Tell us about your development and available materials, and our team will reply within 24 hours with your station map and written proposal.</p>
+      <div class="req-grid" style="margin-top:2rem">
+        <form class="req-form" id="lead" novalidate>
+          <div class="req-two">
+            <label>Full Name <i>*</i><input name="name" autocomplete="name" required></label>
+            <label>Company / Developer<input name="company" autocomplete="organization"></label>
+          </div>
+          <div class="req-two">
+            <label>Phone or WhatsApp <i>*</i><input name="phone" type="tel" minlength="8" inputmode="tel" autocomplete="tel" required dir="ltr"></label>
+            <label>Tour Package <i>*</i>
+              <select name="pack" required>
+                <option value="">Select</option>
+                <option>Tour From Existing Assets (6–10 stations · From 4,900 SAR)</option>
+                <option>On-Site 360° Capture (6–10 stations · From 5,500 SAR)</option>
+                <option>Full 3D Build (14–20 renders) + 6–10 Stations Tour (From 14,900 SAR)</option>
+                <option>360° Tour + Launch Add-Ons (Identity / Brochure / Landing Page)</option>
+                <option>Not sure yet — help me choose</option>
+              </select>
+            </label>
+          </div>
+          <label>About Your Project (Optional)<textarea name="notes" maxlength="600" placeholder="e.g., Residential or office compound in Riyadh, existing 3D renders ready, launching in 4 weeks"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="req-chk"><input type="checkbox" name="consent" required><span>I agree to be contacted by Bees Motion regarding my request.</span></label>
+          <button class="btn btn-gold" type="submit">Send Tour Request →</button>
+          <p id="msg" class="req-msg" role="status" aria-live="polite"></p>
+          <p class="req-alt">Or message us directly: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">WhatsApp +966 50 278 6513</a></p>
+        </form>
+        <aside class="req-aside">
+          <h3>What Happens Next?</h3>
+          <ol>
+            <li>We contact you within 24 hours via WhatsApp or phone.</li>
+            <li>We review your renders, CAD plans, or site and map out the optimal 360° stations.</li>
+            <li>You receive a clear written proposal covering stations, timeline, and pricing before any commitment.</li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Bees Motion — Marketing &amp; Content Production, part of Tasami Group.</p>
+    <p>WhatsApp: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr">+966 50 278 6513</a></p>
+  </div>
+</footer>
+
+<a class="wafloat" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0Z"/></svg>
+  <span class="wafloat-txt">WhatsApp Us</span>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+(function(){
+  var hdr=document.getElementById("hdr");
+  function sync(){hdr.classList.toggle("scrolled",window.scrollY>48);}
+  window.addEventListener("scroll",sync,{passive:true});sync();
+})();
+
+/* Next-Gen Luxury VR 360 Engine (Rafal Pavilions v7 4K — EN) */
+(function(){
+  "use strict";
+  var el=document.getElementById("tour360");
+  if(!el||typeof pannellum==="undefined") return;
+  var IMG="/assets/img/lp-360/";
+
+  var META=[
+    {id:"aerial",title:"Aerial Overview",sub:"Full masterplan view of Rafal Pavilions",x:50,y:16,thumb:IMG+"thumb-aerial-v7.jpg"},
+    {id:"gate",title:"Main Gate",sub:"Compound entrance & security checkpoint",x:50,y:86,thumb:IMG+"thumb-gate-v7.jpg"},
+    {id:"axis",title:"Landscape Axis",sub:"Main boulevard, jacaranda trees & timber facades",x:50,y:66,thumb:IMG+"thumb-axis-v7.jpg"},
+    {id:"fountain",title:"Fountain Plaza",sub:"Central courtyard & shaded outdoor seating",x:50,y:48,thumb:IMG+"thumb-fountain-v7.jpg"},
+    {id:"building",title:"Office Building",sub:"Travertine stone, timber louvers & glass entry",x:28,y:46,thumb:IMG+"thumb-building-v7.jpg"},
+    {id:"lobby",title:"Reception Lobby",sub:"Double-height hospitality lobby with natural light",x:22,y:34,thumb:IMG+"thumb-lobby-v7.jpg"},
+    {id:"openoffice",title:"Open Offices",sub:"Flexible workspaces overlooking the gardens",x:72,y:42,thumb:IMG+"thumb-openoffice-v7.jpg"},
+    {id:"office",title:"Executive Suite",sub:"Private executive office with warm timber finishes",x:78,y:28,thumb:IMG+"thumb-office-v7.jpg"}
+  ];
+
+  var isTransitioning=false;
+  var vrWrap=document.getElementById("vrStageWrap");
+
+  function walkToScene(targetId,fromPitch,fromYaw){
+    var sc=scenes[targetId];
+    if(!sc||isTransitioning||targetId===curId) return;
+    isTransitioning=true;
+    var aimPitch=(typeof fromPitch==="number")?fromPitch:viewer.getPitch();
+    var aimYaw=(typeof fromYaw==="number")?fromYaw:viewer.getYaw();
+    var startHfov=viewer.getHfov();
+    var diveHfov=Math.max(54,startHfov-36);
+    try{
+      viewer.stopAutoRotate();
+      viewer.lookAt(aimPitch,aimYaw,diveHfov,420);
+    }catch(e){}
+    if(vrWrap) vrWrap.classList.add("walking");
+
+    setTimeout(function(){
+      var arrPitch=sc.pitch!=null?sc.pitch:-4;
+      var arrYaw=sc.yaw!=null?sc.yaw:0;
+      var arrHfov=sc.hfov!=null?sc.hfov:100;
+      viewer.loadScene(targetId,arrPitch,arrYaw,Math.min(116,arrHfov+12));
+      setTimeout(function(){
+        if(vrWrap) vrWrap.classList.remove("walking");
+        try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
+        if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        isTransitioning=false;
+      },240);
+    },380);
+  }
+
+  function makeWalkSpot(h){
+    return {
+      pitch:h.pitch,yaw:h.yaw,type:"custom",cssClass:"vr-ring",
+      createTooltipFunc:function(div){
+        div.innerHTML='<span class="vr-ring-chev"></span><span class="vr-ring-floor"></span><span class="vr-ring-lab">'+h.text+'</span>';
+        div.addEventListener("click",function(e){
+          e.stopPropagation();
+          stopGuided();
+          walkToScene(h.sceneId,h.pitch,h.yaw);
+        });
+      }
+    };
+  }
+  function makeInfoSpot(h){
+    return {
+      pitch:h.pitch,yaw:h.yaw,type:"info",cssClass:"vr-info-spot",
+      createTooltipFunc:function(div){
+        div.innerHTML='i<div class="vr-info-card"><b>'+h.title+'</b><span>'+h.body+'</span></div>';
+        div.addEventListener("click",function(e){e.stopPropagation();div.classList.toggle("open");});
+      }
+    };
+  }
+
+  var scenes={
+    aerial:{
+      panorama:IMG+"rafal-aerial-pano-v7.jpg",pitch:-24,yaw:10,hfov:108,
+      hotSpots:[
+        makeWalkSpot({pitch:-44,yaw:2,text:"Descend to Main Gate",sceneId:"gate"}),
+        makeWalkSpot({pitch:-30,yaw:-4,text:"Central Fountain Plaza",sceneId:"fountain"}),
+        makeWalkSpot({pitch:-16,yaw:2,text:"Landscape Axis",sceneId:"axis"}),
+        makeWalkSpot({pitch:-25,yaw:-36,text:"Office Building",sceneId:"building"}),
+        makeWalkSpot({pitch:-22,yaw:-48,text:"Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-26,yaw:42,text:"Open Offices",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-20,yaw:54,text:"Executive Suite",sceneId:"office"})
+      ]
+    },
+    gate:{
+      panorama:IMG+"rafal-gate-pano-v7.jpg",pitch:-4,yaw:0,hfov:100,
+      hotSpots:[
+        makeWalkSpot({pitch:-15,yaw:-3,text:"Walk to Landscape Axis",sceneId:"axis"}),
+        makeWalkSpot({pitch:-12,yaw:-28,text:"Office Building Facade",sceneId:"building"}),
+        makeWalkSpot({pitch:20,yaw:180,text:"Rise to Aerial View",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-1,yaw:26,title:"Rafal Pavilions Gate",body:"Executive controlled entry featuring a smart barrier and travertine-clad security pavilion with dark metal framing."})
+      ]
+    },
+    axis:{
+      panorama:IMG+"rafal-axis-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
+      hotSpots:[
+        makeWalkSpot({pitch:-16,yaw:0,text:"Walk to Fountain Plaza",sceneId:"fountain"}),
+        makeWalkSpot({pitch:-14,yaw:-38,text:"To Office Building",sceneId:"building"}),
+        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Main Gate",sceneId:"gate"}),
+        makeInfoSpot({pitch:-4,yaw:34,title:"Jacaranda Boulevard",body:"Shaded pedestrian spine lined with palms and purple jacaranda trees connecting the main gate directly to the central courtyard."})
+      ]
+    },
+    fountain:{
+      panorama:IMG+"rafal-fountain-pano-v7.jpg",pitch:-4,yaw:0,hfov:102,
+      hotSpots:[
+        makeWalkSpot({pitch:-15,yaw:-22,text:"To Office Building",sceneId:"building"}),
+        makeWalkSpot({pitch:-12,yaw:28,text:"Enter Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Landscape Axis",sceneId:"axis"}),
+        makeWalkSpot({pitch:22,yaw:120,text:"Rise to Aerial View",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-8,yaw:4,title:"Central Fountain Plaza",body:"Architectural focal point linking the office pavilions with a tranquil water feature and timber lounge seating."})
+      ]
+    },
+    building:{
+      panorama:IMG+"rafal-building-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
+      hotSpots:[
+        makeWalkSpot({pitch:-14,yaw:0,text:"Enter Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Fountain Plaza",sceneId:"fountain"}),
+        makeInfoSpot({pitch:6,yaw:-24,title:"Pavilion Architecture",body:"Contemporary blend of natural travertine stone, warm timber louvers, and insulated floor-to-ceiling glazing."})
+      ]
+    },
+    lobby:{
+      panorama:IMG+"rafal-lobby-pano-v7.jpg",pitch:-2,yaw:0,hfov:104,
+      hotSpots:[
+        makeWalkSpot({pitch:-18,yaw:18,text:"To Open Offices",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-16,yaw:-24,text:"To Executive Suite",sceneId:"office"}),
+        makeWalkSpot({pitch:-18,yaw:180,text:"Step Outside to Plaza",sceneId:"building"}),
+        makeInfoSpot({pitch:4,yaw:0,title:"Main Reception Lobby",body:"Polished travertine flooring, warm fluted timber walls, and double-height glazing welcoming guests and tenants."})
+      ]
+    },
+    openoffice:{
+      panorama:IMG+"rafal-openoffice-pano-v7.jpg",pitch:-3,yaw:0,hfov:104,
+      hotSpots:[
+        makeWalkSpot({pitch:-18,yaw:0,text:"Enter Executive Suite",sceneId:"office"}),
+        makeWalkSpot({pitch:-18,yaw:180,text:"Back to Reception Lobby",sceneId:"lobby"}),
+        makeInfoSpot({pitch:-2,yaw:36,title:"Open Workspaces",body:"Flexible executive floorplates with glass meeting rooms and panoramic views over the landscaped gardens."})
+      ]
+    },
+    office:{
+      panorama:IMG+"rafal-office-pano-v7.jpg",pitch:-3,yaw:0,hfov:102,
+      hotSpots:[
+        makeWalkSpot({pitch:-18,yaw:180,text:"Back to Open Offices",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-16,yaw:125,text:"Back to Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:18,yaw:0,text:"Return to Aerial View",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-3,yaw:-30,title:"Executive Suite",body:"Calm interior palette with ambient daylight, bespoke timber millwork, and private meeting lounge."})
+      ]
+    }
+  };
+
+  var viewer=pannellum.viewer("tour360",{
+    default:{firstScene:"gate",autoLoad:true,sceneFadeDuration:650,autoRotate:-1.2,autoRotateInactivityDelay:6000,mouseZoom:true,showControls:false,keyboard:true,hfov:100,minHfov:50,maxHfov:120},
+    scenes:scenes
+  });
+
+  var curId="gate",isRotating=true,guidedTimer=null;
+  var vrTitle=document.getElementById("vrTitle");
+  var vrSub=document.getElementById("vrSub");
+  var vrCount=document.getElementById("vrCount");
+  var vrStrip=document.getElementById("vrStrip");
+  var vrMapStage=document.getElementById("vrMapStage");
+  var vrRadar=document.getElementById("vrRadar");
+  var vrRadarCone=document.getElementById("vrRadarCone");
+  var vrCompass=document.getElementById("vrCompass");
+  var vrHint=document.getElementById("vrHint");
+  var btnRotate=document.getElementById("btnRotate");
+  var btnGuided=document.getElementById("btnGuided");
+  var btnMap=document.getElementById("btnMap");
+  var vrMinimap=document.getElementById("vrMinimap");
+
+  btnRotate.classList.add("on");
+
+  function preloadAround(idx){
+    [idx-1,idx+1,idx+2].forEach(function(j){
+      var m=META[(j+META.length)%META.length];
+      if(m&&!m._pre){m._pre=true;var im=new Image();im.src=scenes[m.id].panorama;}
+    });
+  }
+
+  var thumbBtns={},pinBtns={};
+  META.forEach(function(m){
+    var tb=document.createElement("button");
+    tb.type="button";tb.className="vr-thumb"+(m.id===curId?" on":"");
+    tb.innerHTML='<img src="'+m.thumb+'" alt="'+m.title+'" loading="lazy"><span>'+m.title+'</span>';
+    tb.addEventListener("click",function(){stopGuided();goTo(m.id);});
+    vrStrip.appendChild(tb);thumbBtns[m.id]=tb;
+
+    var pb=document.createElement("button");
+    pb.type="button";pb.className="vr-pin"+(m.id===curId?" on":"");
+    pb.style.left=m.x+"%";pb.style.top=m.y+"%";
+    pb.setAttribute("aria-label",m.title);
+    pb.innerHTML='<span class="vr-pin-tip">'+m.title+'</span>';
+    pb.addEventListener("click",function(){stopGuided();goTo(m.id);});
+    vrMapStage.appendChild(pb);pinBtns[m.id]=pb;
+  });
+
+  function syncUI(id){
+    curId=id;
+    var idx=META.findIndex(function(m){return m.id===id;});
+    if(idx<0) idx=0;
+    var m=META[idx];
+    vrTitle.textContent=m.title;
+    vrSub.textContent=m.sub;
+    vrCount.textContent=(idx+1)+" / "+META.length;
+    Object.keys(thumbBtns).forEach(function(k){thumbBtns[k].classList.toggle("on",k===id);});
+    Object.keys(pinBtns).forEach(function(k){pinBtns[k].classList.toggle("on",k===id);});
+    if(thumbBtns[id]&&thumbBtns[id].scrollIntoView){
+      thumbBtns[id].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+    }
+    vrRadar.style.left=m.x+"%";
+    vrRadar.style.top=m.y+"%";
+    preloadAround(idx);
+  }
+
+  function goTo(id){walkToScene(id);}
+  viewer.on("scenechange",function(id){syncUI(id);});
+  syncUI(curId);
+
+  function tickCompass(){
+    try{
+      var y=viewer.getYaw();
+      vrCompass.style.transform="rotate("+(-y)+"deg)";
+      vrRadarCone.style.transform="rotate("+y+"deg)";
+    }catch(e){}
+    requestAnimationFrame(tickCompass);
+  }
+  requestAnimationFrame(tickCompass);
+
+  function hideHint(){if(vrHint)vrHint.style.opacity="0";}
+  viewer.on("mousedown",function(){hideHint();stopGuided();});
+  viewer.on("touchstart",function(){hideHint();stopGuided();});
+
+  btnRotate.addEventListener("click",function(){
+    isRotating=!isRotating;
+    btnRotate.classList.toggle("on",isRotating);
+    if(isRotating) viewer.startAutoRotate(-1.6);
+    else viewer.stopAutoRotate();
+  });
+
+  function stopGuided(){
+    if(guidedTimer){clearInterval(guidedTimer);guidedTimer=null;}
+    btnGuided.classList.remove("on");
+  }
+  btnGuided.addEventListener("click",function(){
+    if(guidedTimer){stopGuided();return;}
+    hideHint();
+    btnGuided.classList.add("on");
+    viewer.startAutoRotate(-3.2);
+    isRotating=true;btnRotate.classList.add("on");
+    guidedTimer=setInterval(function(){
+      var idx=META.findIndex(function(m){return m.id===curId;});
+      goTo(META[(idx+1)%META.length].id);
+    },6500);
+  });
+
+  btnMap.addEventListener("click",function(){
+    var open=vrMinimap.classList.toggle("hidden");
+    btnMap.classList.toggle("on",!open);
+  });
+
+  document.getElementById("btnZoomIn").addEventListener("click",function(){viewer.setHfov(Math.max(55,viewer.getHfov()-12));});
+  document.getElementById("btnZoomOut").addEventListener("click",function(){viewer.setHfov(Math.min(120,viewer.getHfov()+12));});
+
+  var btnFs=document.getElementById("btnFs");
+  var stageWrap=document.getElementById("vrStageWrap");
+  function enterFallbackFs(){
+    stageWrap.classList.add("is-fs");
+    document.documentElement.style.overflow="hidden";
+    btnFs.classList.add("on");
+    onFsChange();
+  }
+  function exitFallbackFs(){
+    stageWrap.classList.remove("is-fs");
+    document.documentElement.style.overflow="";
+    btnFs.classList.remove("on");
+    onFsChange();
+  }
+  btnFs.addEventListener("click",function(){
+    var inNative=!!(document.fullscreenElement||document.webkitFullscreenElement);
+    var inFallback=stageWrap.classList.contains("is-fs");
+    if(!inNative&&!inFallback){
+      var req=stageWrap.requestFullscreen||stageWrap.webkitRequestFullscreen;
+      if(req){
+        try{
+          var p=req.call(stageWrap);
+          if(p&&typeof p.catch==="function"){p.catch(function(){enterFallbackFs();});}
+          setTimeout(function(){
+            if(!document.fullscreenElement&&!document.webkitFullscreenElement&&!stageWrap.classList.contains("is-fs")){
+              enterFallbackFs();
+            }
+          },180);
+        }catch(e){enterFallbackFs();}
+      }else{enterFallbackFs();}
+    }else{
+      if(inNative){
+        if(document.exitFullscreen)document.exitFullscreen();
+        else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+      }
+      if(inFallback)exitFallbackFs();
+    }
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&stageWrap.classList.contains("is-fs"))exitFallbackFs();
+  });
+  function onFsChange(){
+    var active=!!(document.fullscreenElement||document.webkitFullscreenElement||stageWrap.classList.contains("is-fs"));
+    btnFs.classList.toggle("on",active);
+    setTimeout(function(){try{viewer.resize();}catch(e){}},60);
+    setTimeout(function(){try{viewer.resize();}catch(e){}},260);
+  }
+  document.addEventListener("fullscreenchange",onFsChange);
+  document.addEventListener("webkitfullscreenchange",onFsChange);
+  window.addEventListener("resize",function(){try{viewer.resize();}catch(e){}});
+
+  document.getElementById("btnPrev").addEventListener("click",function(){
+    stopGuided();
+    var idx=META.findIndex(function(m){return m.id===curId;});
+    goTo(META[(idx-1+META.length)%META.length].id);
+  });
+  document.getElementById("btnNext").addEventListener("click",function(){
+    stopGuided();
+    var idx=META.findIndex(function(m){return m.id===curId;});
+    goTo(META[(idx+1)%META.length].id);
+  });
+})();
+
+/* Lead Form + Tracking (GA4 + Meta Pixel 1859582428586216 + WhatsApp Fallback) */
+(function(){
+  var P={wa:"966502786513",slug:"virtual-tours-360",lang:"en",waText:"Hello Bees Motion, I would like to inquire about a 360° Virtual Tour for my project.",errCheck:"Please complete all required fields and agree to be contacted.",errSend:"Could not submit right now. Opening WhatsApp to complete your request.",sending:"Sending…"};
+  function track(ev,props){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},props||{}));if(typeof window.gtag==="function")window.gtag("event",ev,props||{});if(typeof window.fbq==="function"&&ev==="generate_lead")window.fbq("track","Lead",{content_name:P.slug});}catch(e){}}
+  var q=new URLSearchParams(location.search),utm={};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src"].forEach(function(k){if(q.get(k))utm[k]=q.get(k);});
+  var wa="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText);
+  document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa;a.addEventListener("click",function(){track("click_whatsapp",{source:"lp_"+P.slug,lang:P.lang});});});
+  var f=document.getElementById("lead"),msg=document.getElementById("msg"),btn=f.querySelector("button[type=submit]");
+  document.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var v=b.getAttribute("data-pick");
+      if(f&&f.pack&&v){f.pack.value=v;}
+    });
+  });
+  function say(t,c){msg.textContent=t;msg.className="req-msg"+(c?" "+c:"");}
+  function viaWa(d){var t=P.waText+"\n"+[d.name,d.company,d.phone,d.pack,d.notes].filter(Boolean).join(" | ");track("generate_lead",{method:"whatsapp_fallback",source:"lp_"+P.slug,lang:P.lang});window.open("https://wa.me/"+P.wa+"?text="+encodeURIComponent(t),"_blank","noopener");}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d={name:f.name.value.trim(),company:f.company.value.trim(),phone:f.phone.value.trim(),pack:f.pack.value,notes:f.notes.value.trim()};
+    if(!d.name||d.phone.replace(/\D/g,"").length<7||!d.pack||!f.consent.checked){say(P.errCheck,"err");return;}
+    var payload={name:d.name,company:d.company,email:"",phone:d.phone,notes:["Page: "+P.slug+" (en)","Package: "+d.pack,d.notes?"Notes: "+d.notes:"",Object.keys(utm).length?"UTM: "+JSON.stringify(utm):""].filter(Boolean).join("\n"),pack:d.pack,website:f.website.value,consent:true,lang:P.lang,source:"home-lp-"+P.slug};
+    btn.disabled=true;say(P.sending,"");
+    fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {r:r,j:j};});})
+      .then(function(o){
+        if(o.r.ok&&o.j&&o.j.ok){track("generate_lead",{method:"api",source:"lp_"+P.slug,package:d.pack,lang:P.lang});location.href="/thank-you.html";}
+        else if(o.r.status===400){btn.disabled=false;say(P.errCheck,"err");}
+        else{btn.disabled=false;say(P.errSend,"err");viaWa(d);}
+      })
+      .catch(function(){btn.disabled=false;say(P.errSend,"err");viaWa(d);});
+  });
+})();
+</script>
+</body>
+</html>
