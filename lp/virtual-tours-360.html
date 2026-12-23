@@ -754,6 +754,28 @@ section.hero.cash-hero{position:relative!important;overflow:hidden!important;min
 .tour-chip.on{background:#bf8c1c;color:#fff;border-color:#bf8c1c}
 .film-frame{aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:1.2rem;box-shadow:0 18px 44px rgba(8,41,29,.18);background:#061f16}
 .film-frame iframe{width:100%;height:100%;border:0;display:block}
+.tour-exitbar{position:absolute;bottom:52px;inset-inline:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 8px;z-index:5}
+.tour-exitbtn{background:rgba(6,31,22,.78);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:.8rem;border-radius:999px;padding:.32rem .8rem;cursor:pointer}
+.tour-exitbtn.on{background:#bf8c1c;border-color:#bf8c1c}
+.dev-grid{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start;margin-top:1.6rem}
+.dev-phone{background:#101014;border-radius:34px;padding:10px;box-shadow:0 18px 44px rgba(8,41,29,.22)}
+.dev-phone-in{border-radius:26px;overflow:hidden;aspect-ratio:9/16}
+.dev-phone-in img{width:100%;height:100%;object-fit:cover;display:block}
+.dev-grid p{color:#3d4a42;font-size:.95rem;line-height:1.7;margin-top:.7rem;text-align:center}
+.dev-laptop-in{border:10px solid #101014;border-bottom-width:2px;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:16/10;background:#061f16}
+.dev-laptop-in img{width:100%;height:100%;object-fit:cover;display:block}
+.dev-laptop-base{height:14px;background:linear-gradient(180deg,#2a2d33,#101014);border-radius:0 0 14px 14px;margin:0 -14px}
+@media(max-width:820px){.dev-grid{grid-template-columns:1fr;justify-items:center}}
+.film-tour{margin-top:1.4rem}
+.film-stage{position:relative;border-radius:16px;overflow:hidden;background:#061f16;box-shadow:0 18px 44px rgba(8,41,29,.18)}
+.film-stage img{width:100%;height:auto;display:block}
+.film-cap{position:absolute;bottom:12px;inset-inline-start:14px;background:rgba(6,31,22,.72);color:#f3e9d2;font-weight:700;font-size:.9rem;padding:.3rem .9rem;border-radius:999px}
+.film-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(6,31,22,.66);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.film-prev{inset-inline-start:12px}.film-next{inset-inline-end:12px}
+.film-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.film-thumb{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;cursor:pointer;background:none;width:150px}
+.film-thumb img{width:100%;height:auto;display:block}
+.film-thumb.on{border-color:#bf8c1c}
 .why-media img{width:100%;height:auto;border-radius:16px;display:block}
 </style>
 </head>
@@ -767,7 +789,7 @@ section.hero.cash-hero{position:relative!important;overflow:hidden!important;min
 </div></header>
 <main>
 <section class="hero cash-hero">
- <img class="hero-bgimg" src="/assets/img/lp-360/hero-rafal-900-v4.jpg" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
+ <img class="hero-bgimg" src="/assets/img/lp-360/hero-rafal-900-v5.jpg" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
  <div class="wrap">
   <div>
    <p class="k">جولات افتراضية 360</p>
@@ -788,15 +810,31 @@ section.hero.cash-hero{position:relative!important;overflow:hidden!important;min
  <p class="k">جولة رفال</p><h2>من البوابة إلى المكتب في خمس محطات</h2>
  <p class="lead">اسحب داخل المشهد لتدوير النظر يمينًا ويسارًا وفوق وتحت، وانتقل بين المحطات من الأزرار أسفل العارض. هذه جولة مشروع رفال (بافيليونز) التنفيذية بأجنحتها الخشبية وساحاتها الخضراء.</p>
  <div id="tour360" class="tour-box">
-  <div id="tourLabel" class="tour-label">البوابة</div>
+  <div id="tourLabel" class="tour-label">لقطة علوية</div>
   <div id="tourHint" class="tour-hint">اسحب لتدوير النظر حولك</div>
-  <div class="tour-chips"><button type="button" class="tour-chip on" data-go="0">البوابة</button><button type="button" class="tour-chip" data-go="1">اللاندسكيب</button><button type="button" class="tour-chip" data-go="2">النافورة</button><button type="button" class="tour-chip" data-go="3">المبنى المكتبي</button><button type="button" class="tour-chip" data-go="4">المكتب التنفيذي</button></div>
-  <span data-scene="/assets/img/lp-360/rafal-gate-pano.jpg" data-name="البوابة" hidden></span><span data-scene="/assets/img/lp-360/rafal-axis-pano.jpg" data-name="اللاندسكيب" hidden></span><span data-scene="/assets/img/lp-360/rafal-fountain-pano.jpg" data-name="النافورة" hidden></span><span data-scene="/assets/img/lp-360/rafal-building-pano.jpg" data-name="المبنى المكتبي" hidden></span><span data-scene="/assets/img/lp-360/rafal-office-pano.jpg" data-name="المكتب التنفيذي" hidden></span>
+  <div class="tour-chips"><button type="button" class="tour-chip on" data-go="0">لقطة علوية</button><button type="button" class="tour-chip" data-go="1">البوابة</button><button type="button" class="tour-chip" data-go="2">اللاندسكيب</button><button type="button" class="tour-chip" data-go="3">النافورة</button><button type="button" class="tour-chip" data-go="4">المبنى المكتبي</button><button type="button" class="tour-chip" data-go="5">المكتب التنفيذي</button><button type="button" class="tour-chip" data-go="6">بهو الاستقبال</button><button type="button" class="tour-chip" data-go="7">المكاتب المفتوحة</button></div>
+  <span data-scene="/assets/img/lp-360/rafal-aerial-pano.jpg" data-name="لقطة علوية" hidden></span><span data-scene="/assets/img/lp-360/rafal-gate-pano.jpg" data-name="البوابة" hidden></span><span data-scene="/assets/img/lp-360/rafal-axis-pano.jpg" data-name="اللاندسكيب" hidden></span><span data-scene="/assets/img/lp-360/rafal-fountain-pano.jpg" data-name="النافورة" hidden></span><span data-scene="/assets/img/lp-360/rafal-building-pano.jpg" data-name="المبنى المكتبي" hidden></span><span data-scene="/assets/img/lp-360/rafal-office-pano.jpg" data-name="المكتب التنفيذي" hidden></span><span data-scene="/assets/img/lp-360/rafal-lobby-pano.jpg" data-name="بهو الاستقبال" hidden></span><span data-scene="/assets/img/lp-360/rafal-openoffice-pano.jpg" data-name="المكاتب المفتوحة" hidden></span>
  </div>
+</div></section>
+<section class="cash-why" id="filmtour"><div class="wrap">
+ <p class="k">من الفيلم الأصلي</p><h2>لقطات الفيلم محطاتٌ تنقّل بينها بالنقر</h2>
+ <p class="lead">هذه لقطات حقيقية من فيلم مشروع رفال كما أُنتج. انقر أي محطة في الأسفل أو استخدم السهمين للتنقل بين الواجهات والبهو والمكتب واللقطة الجوية.</p>
+ <div class="film-tour">
+  <div class="film-stage"><img id="filmStage" src="/assets/img/lp-360/film-axis.jpg" alt="لقطة من فيلم رفال" width="1280" height="720"><span id="filmCap" class="film-cap">المحور الأخضر</span>
+  <button type="button" class="film-nav film-prev" id="filmPrev" aria-label="المحطة السابقة">&#8250;</button><button type="button" class="film-nav film-next" id="filmNext" aria-label="المحطة التالية">&#8249;</button></div>
+  <div class="film-thumbs">
+   <button type="button" class="film-thumb" data-cap="المحور الأخضر"><img src="/assets/img/lp-360/film-axis.jpg" alt="" loading="lazy" width="320" height="180"></button>
+   <button type="button" class="film-thumb" data-cap="الواجهات"><img src="/assets/img/lp-360/film-facades.jpg" alt="" loading="lazy" width="320" height="180"></button>
+   <button type="button" class="film-thumb" data-cap="بهو الاستقبال"><img src="/assets/img/lp-360/film-lobby.jpg" alt="" loading="lazy" width="320" height="180"></button>
+   <button type="button" class="film-thumb" data-cap="المكتب التنفيذي"><img src="/assets/img/lp-360/film-office.jpg" alt="" loading="lazy" width="320" height="180"></button>
+   <button type="button" class="film-thumb" data-cap="لقطة جوية"><img src="/assets/img/lp-360/film-aerial.jpg" alt="" loading="lazy" width="320" height="180"></button>
+  </div>
+ </div>
+ <script>(function(){var st=document.getElementById("filmStage"),cap=document.getElementById("filmCap"),thumbs=[].slice.call(document.querySelectorAll(".film-thumb")),i=0;function show(n){i=(n+thumbs.length)%thumbs.length;var im=thumbs[i].querySelector("img");st.src=im.src;cap.textContent=thumbs[i].getAttribute("data-cap");thumbs.forEach(function(t,k){t.classList.toggle("on",k===i);});}thumbs.forEach(function(t,k){t.addEventListener("click",function(){show(k);});});document.getElementById("filmNext").addEventListener("click",function(){show(i+1);});document.getElementById("filmPrev").addEventListener("click",function(){show(i-1);});show(0);})();</script>
 </div></section>
 <section class="cash-why"><div class="wrap">
  <div class="why-grid">
-  <div class="why-media"><img src="/assets/img/lp-360/rafal-fountain-pano-v4.jpg" alt="ساحة النافورة في مشروع رفال" loading="lazy" decoding="async" width="1536" height="768"></div>
+  <div class="why-media"><img src="/assets/img/lp-360/rafal-fountain-pano-v5.jpg" alt="ساحة النافورة في مشروع رفال" loading="lazy" decoding="async" width="1536" height="768"></div>
   <div class="why-text"><div class="sec-head rv">
    <p class="k">لماذا جولة 360</p><h2>زيارة واحدة كاملة، دون أن يسافر أحد</h2>
    <p>المشتري الذي يمشي داخل مشروعك من بيته يعرف المساحات والمداخل والإطلالة قبل أن يطلب الزيارة. توفر عليه وقتًا، وتوفر على فريق مبيعاتك أسئلة تتكرر في كل مكالمة.</p>
@@ -808,6 +846,14 @@ section.hero.cash-hero{position:relative!important;overflow:hidden!important;min
  <p class="k">فيلم المشروع</p><h2>الفيلم الثلاثي الأبعاد كما أُنتج لرفال</h2>
  <p class="lead">قبل الجولة 360 كان فيلم المشروع يأخذ المشتري في رحلة من الجو إلى المكتب. شاهده هنا، ثم امشِ بنفسك داخل الجولة أعلاه.</p>
  <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/ilWeCush3ew" title="فيلم رفال بافيليونز ثلاثي الأبعاد" loading="lazy" allowfullscreen></iframe></div>
+</div></section>
+<section><div class="wrap">
+ <p class="k">العرض على كل شاشة</p><h2>جولة واحدة، من فوق ومن الداخل، على جوالك ولابتوبك</h2>
+ <p class="lead">تبدأ الجولة من لقطة علوية للمجمع كاملًا، وتنزل بالنقر إلى البوابة واللاندسكيب والنافورة، ثم تدخل الاستقبال والمكاتب والمكتب التنفيذي. الرابط نفسه يعمل في إعلانك وموقعك ومعرض مبيعاتك، وعلى شاشة العميل كما هي على شاشتك.</p>
+ <div class="dev-grid">
+  <div class="dev-phone"><div class="dev-phone-in"><img src="/assets/img/lp-360/rafal-aerial-pano-v5.jpg" alt="المجمع من فوق على الجوال" width="640" height="1024" loading="lazy"></div><p>على الجوال: من فوق إلى البوابة بنقرة واحدة</p></div>
+  <div class="dev-laptop"><div class="dev-laptop-in"><img src="/assets/img/lp-360/rafal-office-pano-v5.jpg" alt="المكتب التنفيذي على اللابتوب" width="1024" height="640" loading="lazy"></div><div class="dev-laptop-base"></div><p>على اللابتوب: داخل المكتب التنفيذي وبهو الاستقبال بتفاصيل الديكور</p></div>
+ </div>
 </div></section>
 <section class="dark"><div class="wrap">
  <p class="k">خطوات العمل</p><h2>أربع خطوات حتى تصبح جولتك جاهزة</h2>
@@ -923,20 +969,28 @@ var el=document.getElementById("tour360"); if(!el||typeof pannellum==="undefined
 var IMG="/assets/img/lp-360/";
 var labelEl=document.getElementById("tourLabel");
 var scenes={
- gate:{title:"البوابة",panorama:IMG+"rafal-gate-pano-v4.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل إلى اللاندسكيب",sceneId:"axis"}]},
- axis:{title:"اللاندسكيب",panorama:IMG+"rafal-axis-pano-v4.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى النافورة",sceneId:"fountain"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى البوابة",sceneId:"gate"}]},
- fountain:{title:"النافورة",panorama:IMG+"rafal-fountain-pano-v4.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى المبنى المكتبي",sceneId:"building"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى اللاندسكيب",sceneId:"axis"}]},
- building:{title:"المبنى المكتبي",panorama:IMG+"rafal-building-pano-v4.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل المكتب التنفيذي",sceneId:"office"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى النافورة",sceneId:"fountain"}]},
- office:{title:"المكتب التنفيذي",panorama:IMG+"rafal-office-pano-v4.jpg",hotSpots:[{pitch:-4,yaw:180,type:"scene",text:"خروج إلى المبنى",sceneId:"building"}]}
+ aerial:{title:"لقطة علوية",panorama:IMG+"rafal-aerial-pano-v5.jpg",hotSpots:[{pitch:-32,yaw:0,type:"scene",text:"انزل إلى البوابة",sceneId:"gate"}]},
+ gate:{title:"البوابة",panorama:IMG+"rafal-gate-pano-v5.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل إلى اللاندسكيب",sceneId:"axis"},{pitch:28,yaw:180,type:"scene",text:"عد إلى اللقطة العلوية",sceneId:"aerial"}]},
+ axis:{title:"اللاندسكيب",panorama:IMG+"rafal-axis-pano-v5.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى النافورة",sceneId:"fountain"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى البوابة",sceneId:"gate"}]},
+ fountain:{title:"النافورة",panorama:IMG+"rafal-fountain-pano-v5.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى المبنى المكتبي",sceneId:"building"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى اللاندسكيب",sceneId:"axis"}]},
+ building:{title:"المبنى المكتبي",panorama:IMG+"rafal-building-pano-v5.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل بهو الاستقبال",sceneId:"lobby"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى النافورة",sceneId:"fountain"}]},
+ lobby:{title:"بهو الاستقبال",panorama:IMG+"rafal-lobby-pano-v5.jpg",hotSpots:[{pitch:-26,yaw:0,type:"scene",text:"إلى المكاتب المفتوحة",sceneId:"openoffice"},{pitch:-26,yaw:180,type:"scene",text:"خروج إلى المبنى",sceneId:"building"}]},
+ openoffice:{title:"المكاتب المفتوحة",panorama:IMG+"rafal-openoffice-pano-v5.jpg",hotSpots:[{pitch:-26,yaw:0,type:"scene",text:"إلى المكتب التنفيذي",sceneId:"office"},{pitch:-26,yaw:180,type:"scene",text:"عودة إلى الاستقبال",sceneId:"lobby"}]},
+ office:{title:"المكتب التنفيذي",panorama:IMG+"rafal-office-pano-v5.jpg",hotSpots:[{pitch:-26,yaw:180,type:"scene",text:"خروج إلى المكاتب المفتوحة",sceneId:"openoffice"}]}
 };
-var order=["gate","axis","fountain","building","office"];
+var order=["aerial","gate","axis","fountain","building","lobby","openoffice","office"];
 var viewer=pannellum.viewer("tour360",{
- default:{firstScene:"gate",autoLoad:true,autoRotate:-0.35,mouseZoom:true,showZoomCtrl:true,showFullscreenCtrl:true,keyboard:true},
+ default:{firstScene:"aerial",autoLoad:true,autoRotate:-0.35,mouseZoom:true,showZoomCtrl:true,showFullscreenCtrl:true,keyboard:true},
  scenes:scenes
 });
 var chips={};document.querySelectorAll(".tour-chip").forEach(function(c){chips[c.getAttribute("data-go")]=c;c.addEventListener("click",function(){viewer.loadScene(order[+c.getAttribute("data-go")],0,-4);});});
 viewer.on("scenechange",function(id){var i=order.indexOf(id);if(labelEl)labelEl.textContent=scenes[id]?scenes[id].title:"";Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);});});
 viewer.on("mousedown",function(){var h=document.getElementById("tourHint");if(h)h.style.opacity="0";});
+// Always-visible exit/navigation bar (owner stuck in office scene)
+var BAR=document.createElement("div");BAR.className="tour-exitbar";
+order.forEach(function(id,i){var b=document.createElement("button");b.type="button";b.className="tour-exitbtn";b.textContent=scenes[id].title;b.setAttribute("data-scene-id",id);b.addEventListener("click",function(){viewer.loadScene(id,0,-4);});BAR.appendChild(b);});
+viewer.on("scenechange",function(id){BAR.querySelectorAll(".tour-exitbtn").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-scene-id")===id);});});
+var box0=document.getElementById("tour360");if(box0)box0.appendChild(BAR);
 })();
 
 </script>
