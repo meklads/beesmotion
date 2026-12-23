@@ -291,9 +291,14 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 /* Footer + Floating WhatsApp */
 footer{background:var(--emerald);color:rgba(255,255,255,.84);border-top:2px solid var(--gold);padding-block:2rem}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
-.wafloat{position:fixed;inset-inline-end:20px;bottom:20px;z-index:70;width:54px;height:54px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.3);transition:transform .2s}
-.wafloat:hover{transform:scale(1.06)}
-.wafloat svg{width:28px;height:28px}
+.wafloat{position:fixed;inset-inline-end:20px;bottom:20px;z-index:75;display:inline-flex;align-items:center;gap:.6rem;height:54px;padding:0 1.25rem 0 1rem;border-radius:999px;background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;font-weight:700;font-size:.94rem;box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,.55);animation:waPulse 2.4s infinite;transition:transform .2s ease,filter .2s ease}
+.wafloat:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.05)}
+.wafloat svg{width:24px;height:24px;flex:none}
+.wafloat-txt{line-height:1.1;white-space:nowrap}
+@keyframes waPulse{0%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px rgba(22,163,74,.42),0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:520px){.wafloat{inset-inline-end:14px;bottom:14px;height:50px;padding:0 1rem;font-size:.88rem}}
+.btn-wa{background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(22,163,74,.32)}
+.btn-wa:hover{filter:brightness(1.06)}
 </style>
 </head>
 <body>
@@ -324,7 +329,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <p class="sub">من اللقطة العلوية إلى البوابة والنافورة والمكتب التنفيذي: تجربة تجوال 360° حقيقية يعيش فيها المشتري مشروعك بنفسه، قبل أن يزور الموقع.</p>
       <div class="hero-btns">
         <a class="btn btn-gold" href="#tour" data-cta="hero">ابدأ الجولة التفاعلية الآن ←</a>
-        <a class="btn btn-outline-light" href="#request" data-cta="hero2">اطلب جولة لمشروعك</a>
+        <a class="btn btn-wa" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">تواصل عبر واتساب</a>
+        <a class="btn btn-outline-light" href="#pricing" data-cta="hero2">استعرض الباقات</a>
       </div>
       <p class="hero-micro">من رندراتك ومخططاتك الجاهزة أو من تصوير واقعي 360° لموقعك · نرد خلال 24 ساعة</p>
     </div>
@@ -546,30 +552,30 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
             <span class="pr-meta">التسليم خلال 4 – 6 أيام عمل · قبل الضريبة</span>
           </div>
           <ul class="pr-list">
-            <li>تصوير ميداني 360° احترافي ومعالجة HDR للألوان</li>
+            <li>تصوير ميداني 360° لـ <strong>6 إلى 10 محطات</strong> ومعالجة HDR</li>
             <li>نفس واجهة التجوال الفاخرة بشعارك وهويتك</li>
             <li>ربط كامل بين الغرف والمرافق + خريطة تفاعلية</li>
             <li>استضافة سحابية لمدة سنة + كود دمج لموقعك</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (تبدأ من 5,500 ر.س)">اطلب هذه الباقة ←</a>
+          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">اطلب هذه الباقة ←</a>
         </article>
 
         <article class="pr-card">
           <span class="pr-tag">على الخارطة · من المخططات</span>
           <h3>بناء 3D وجولة على الخارطة</h3>
-          <p class="pr-sub">عندما لا تتوفر رندرات جاهزة: نبني النموذج ثلاثي الأبعاد وننتج صور المشروع ونحوّل محطاته لبانوراما 360°.</p>
+          <p class="pr-sub">عندما لا تتوفر رندرات جاهزة: نبني النموذج ثلاثي الأبعاد وننتج صور المشروع ونحوّلها لجولة 360°.</p>
           <div class="pr-price">
-            <span class="pr-from">حسب عدد المحطات · تبدأ من</span>
-            <div class="pr-amt">16,500 <small>ر.س</small></div>
+            <span class="pr-from">تبدأ من</span>
+            <div class="pr-amt">14,900 <small>ر.س</small></div>
             <span class="pr-meta">التسليم خلال 10 – 14 يوم عمل · قبل الضريبة</span>
           </div>
           <ul class="pr-list">
             <li>إنتاج <strong>14 إلى 20 صورة 3D</strong> معمارية احترافية للمشروع</li>
-            <li>صناعة محطات البانوراما 360° التفاعلية من النموذج (تُسعّر حسب عدد المحطات)</li>
+            <li>بناء جولة بانوراما 360° تفاعلية من <strong>6 إلى 10 محطات</strong></li>
             <li>محرك التجوال الكامل بالهوية والخريطة ونقاط المعلومات</li>
-            <li>استضافة سحابية لمدة سنة + عرض فني ومالي خلال 24 ساعة</li>
+            <li>استضافة سحابية لمدة سنة + كود دمج لموقعك</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="بناء 3D (14-20 صورة) وجولة 360° حسب المحطات">اطلب تسعير محطات مشروعك ←</a>
+          <a class="btn btn-emerald" href="#request" data-pick="بناء 3D (14-20 صورة) وجولة 6–10 محطات (تبدأ من 14,900 ر.س)">اطلب هذه الباقة ←</a>
         </article>
       </div>
 
@@ -651,8 +657,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
               <select name="pack" required>
                 <option value="">اختر</option>
                 <option>جولة من مواد جاهزة (تبدأ من 4,900 ر.س)</option>
-                <option>تصوير ميداني 360° لموقع قائم (تبدأ من 5,500 ر.س)</option>
-                <option>بناء 3D (14-20 صورة) وجولة 360° حسب المحطات</option>
+                <option>تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)</option>
+                <option>بناء 3D (14-20 صورة) وجولة 6–10 محطات (تبدأ من 14,900 ر.س)</option>
                 <option>جولة 360° + خدمات إطلاق إضافية (هوية / بروشور / صفحة هبوط)</option>
                 <option>لست متأكدًا — ساعدوني في الاختيار</option>
               </select>
@@ -686,7 +692,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </footer>
 
 <a class="wafloat" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0Z"/></svg>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0Z"/></svg>
+  <span class="wafloat-txt">تواصل واتساب</span>
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
