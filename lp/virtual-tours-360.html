@@ -637,6 +637,7 @@ section.cash-hero{padding-top:76px!important}
 .tour-hot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.4rem;background:rgba(6,31,22,.78);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:.82rem;border-radius:999px;padding:.32rem .8rem .32rem .45rem;cursor:pointer;z-index:4}
 .tour-hot-dot{width:12px;height:12px;border-radius:50%;background:#bf8c1c;box-shadow:0 0 0 4px rgba(191,140,28,.35);flex:none;animation:hotpulse 1.8s infinite}
 @keyframes hotpulse{0%{box-shadow:0 0 0 3px rgba(191,140,28,.45)}70%{box-shadow:0 0 0 10px rgba(191,140,28,0)}100%{box-shadow:0 0 0 3px rgba(191,140,28,0)}}
+#tour360{height:clamp(320px,54vw,560px)!important}
 .tour-box canvas{display:block;width:100%;height:clamp(300px,52vw,560px);cursor:grab;touch-action:none}
 .tour-box canvas:active{cursor:grabbing}
 .tour-label{position:absolute;top:14px;inset-inline-start:16px;background:rgba(6,31,22,.72);color:#f3e9d2;font-weight:700;font-size:.95rem;padding:.35rem .9rem;border-radius:999px;pointer-events:none}
@@ -680,7 +681,6 @@ section.cash-hero{padding-top:76px!important}
  <p class="k">جولة رفال</p><h2>من البوابة إلى المكتب في خمس محطات</h2>
  <p class="lead">اسحب داخل المشهد لتدوير النظر يمينًا ويسارًا وفوق وتحت، وانتقل بين المحطات من الأزرار أسفل العارض. هذه جولة مشروع رفال (بافيليونز) التنفيذية بأجنحتها الخشبية وساحاتها الخضراء.</p>
  <div id="tour360" class="tour-box">
-  <canvas aria-label="عارض جولة افتراضية 360 درجة"></canvas>
   <div id="tourLabel" class="tour-label">البوابة</div>
   <div id="tourHint" class="tour-hint">اسحب لتدوير النظر حولك</div>
   <div class="tour-chips"><button type="button" class="tour-chip on" data-go="0">البوابة</button><button type="button" class="tour-chip" data-go="1">اللاندسكيب</button><button type="button" class="tour-chip" data-go="2">النافورة</button><button type="button" class="tour-chip" data-go="3">المبنى المكتبي</button><button type="button" class="tour-chip" data-go="4">المكتب التنفيذي</button></div>
@@ -807,71 +807,29 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(nul
 btns.forEach(function(b){place(b)});window.addEventListener("resize",function(){btns.forEach(function(b){place(b)})});
 })();
 </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script>
 (function(){
 "use strict";
-var root=document.getElementById("tour360"); if(!root) return;
-var cv=root.querySelector("canvas");
-var labelEl=document.getElementById("tourLabel"), hintEl=document.getElementById("tourHint");
-var gl=cv.getContext("webgl",{antialias:true,alpha:false});
-if(!gl){ if(hintEl)hintEl.textContent="المتصفح لا يدعم WebGL"; return; }
-var VS="attribute vec3 p;attribute vec2 uvA;varying vec2 uv;uniform float yaw,pitch,tanF,asp;void main(){uv=uvA;float cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);vec3 a=vec3(cy*p.x-sy*p.z,p.y,sy*p.x+cy*p.z);vec3 b=vec3(a.x,cp*a.y-sp*a.z,sp*a.y+cp*a.z);gl_Position=vec4(b.x/(tanF*asp),b.y/tanF,b.z*0.9,b.z);}";
-var FS="precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,vec2(uv.x,clamp(uv.y,0.0,1.0)));}";
-function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
-var SEG=64,RINGS=24,pos=[],uvs=[];
-for(var r=0;r<RINGS;r++){var la0=-Math.PI/2+Math.PI*r/RINGS,la1=-Math.PI/2+Math.PI*(r+1)/RINGS;
- for(var s2=0;s2<SEG;s2++){var lo0=Math.PI*2*s2/SEG,lo1=Math.PI*2*(s2+1)/SEG;
-  function pt(lo,la){var ph=lo+Math.PI;return [Math.cos(la)*Math.sin(ph),Math.sin(la),-Math.cos(la)*Math.cos(ph)];}
-  function quad(a,b,c,d,ua,ub,va,vb){pos.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2], b[0],b[1],b[2],d[0],d[1],d[2],c[0],c[1],c[2]);uvs.push(ua,vb, ub,vb, ua,va, ub,vb, ub,va, ua,va);}
-  quad(pt(lo0,la0),pt(lo1,la0),pt(lo0,la1),pt(lo1,la1), lo0/(Math.PI*2), lo1/(Math.PI*2), 0.5+la0/Math.PI, 0.5+la1/Math.PI);}}
-var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pos),gl.STATIC_DRAW);
-var loc=gl.getAttribLocation(prog,"p"),locUv=gl.getAttribLocation(prog,"uvA");
-var uvbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,uvbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uvs),gl.STATIC_DRAW);var mLoc=gl.getUniformLocation(prog,"m"),tLoc=gl.getUniformLocation(prog,"t");
-function fit(){var r=cv.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,2);var w=Math.max(320,Math.round(r.width*d)),h=Math.max(200,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}}
-var scenes=[];root.querySelectorAll("[data-scene]").forEach(function(b){scenes.push({id:b.getAttribute("data-scene"),name:b.getAttribute("data-name"),tex:null,loading:false,img:null});});
-var cur=0,yaw=0,pitch=0,fov=1.15,dragging=false,lx=0,ly=0,interacted=false,lastT=0,raf=null,onHot=false;
-var chips={};root.querySelectorAll(".tour-chip").forEach(function(c){chips[c.getAttribute("data-go")]=c;c.addEventListener("click",function(){go(+c.getAttribute("data-go"));});});
-/* hotspots: scene index -> list of {to,label,lonDeg,latDeg} */
-var LINKS={0:[{to:1,label:"ادخل إلى اللاندسكيب",lon:0,lat:-4}],
-1:[{to:0,label:"عودة إلى البوابة",lon:180,lat:-4},{to:2,label:"إلى النافورة",lon:0,lat:-4}],
-2:[{to:1,label:"عودة إلى اللاندسكيب",lon:180,lat:-4},{to:3,label:"إلى المبنى المكتبي",lon:0,lat:-4}],
-3:[{to:2,label:"عودة إلى النافورة",lon:180,lat:-4},{to:4,label:"ادخل المكتب التنفيذي",lon:0,lat:-4}],
-4:[{to:3,label:"خروج إلى المبنى",lon:180,lat:-4}]};
-var hotEls=[];
-function makeHotspots(){hotEls.forEach(function(e){e.el.remove();});hotEls=[];(LINKS[cur]||[]).forEach(function(h){var b=document.createElement("button");b.type="button";b.className="tour-hot";b.innerHTML='<span class="tour-hot-dot"></span><span class="tour-hot-lab">'+h.label+'</span>';b.addEventListener("click",function(ev){ev.stopPropagation();go(h.to);});root.appendChild(b);hotEls.push({el:b,lon:h.lon*Math.PI/180,lat:h.lat*Math.PI/180});});}
-function project(lon,lat){
-  var fx=Math.sin(lon)*Math.cos(lat),fz=-Math.cos(lon)*Math.cos(lat),fy=Math.sin(lat);
-  var fx2=Math.sin(lon+Math.PI)*Math.cos(lat),fz2=-Math.cos(lon+Math.PI)*Math.cos(lat);
-  fx=fx2;fz=fz2;
-  var cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
-  var x2=cy*fx-sy*fz, z2=sy*fx+cy*fz;
-  var y2=cp*fy-sp*z2, z3=sp*fy+cp*z2;
-  if(z3<=0.05) return null;
-  var tanF=Math.tan(fov/2), W=cv.width,H=cv.height;
-  var sx=(0.5+(x2/z3)/tanF*(H/W)*0.5)*W;
-  var sy2=(0.5-(y2/z3)/tanF*0.5)*H;
-  return [sx,sy2];
-}
-function placeHotspots(){var r=cv.getBoundingClientRect();hotEls.forEach(function(h){var p=project(h.lon,h.lat);if(!p){h.el.style.display="none";return;}var x=p[0]/cv.width*r.width,y=p[1]/cv.height*r.height;if(x<-40||x>r.width+40||y<-40||y>r.height+40){h.el.style.display="none";return;}h.el.style.display="flex";h.el.style.left=x+"px";h.el.style.top=y+"px";});}
-function setView(){gl.uniform1f(gl.getUniformLocation(prog,"yaw"),yaw);gl.uniform1f(gl.getUniformLocation(prog,"pitch"),pitch);gl.uniform1f(gl.getUniformLocation(prog,"tanF"),Math.tan(fov/2));gl.uniform1f(gl.getUniformLocation(prog,"asp"),cv.width/cv.height);}
-function draw(){
- var s=scenes[cur];if(!s||!s.tex)return;
- gl.disable(gl.CULL_FACE);gl.clearColor(0.02,0.1,0.07,1);gl.clear(gl.COLOR_BUFFER_BIT);
- gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.tex);gl.uniform1i(tLoc,0);setView();
- gl.enableVertexAttribArray(locUv);gl.bindBuffer(gl.ARRAY_BUFFER,uvbuf);gl.vertexAttribPointer(locUv,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,pos.length/3);
-}
-function loop(ts){if(!lastT)lastT=ts;if(!dragging&&!interacted)yaw+=0.00012*(ts-lastT);lastT=ts;draw();placeHotspots();raf=requestAnimationFrame(loop);}
-function go(i){cur=i;yaw=0;pitch=0;loadScene(i);var s=scenes[cur];if(labelEl)labelEl.textContent=s?s.name:"";Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);});makeHotspots();}
-function loadScene(i){var s=scenes[i];if(!s||s.tex||s.loading)return;s.loading=true;var img=new Image();img.onload=function(){var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);var pc=document.createElement("canvas");pc.width=4096;pc.height=2048;pc.getContext("2d").drawImage(img,0,0,4096,2048);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pc);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);s.tex=tx;s.img=img;draw();};img.src=s.id;}
-cv.addEventListener("pointerdown",function(e){dragging=true;interacted=true;onHot=false;lx=e.clientX;ly=e.clientY;if(hintEl)hintEl.style.opacity="0";try{cv.setPointerCapture(e.pointerId);}catch(err){}});
-cv.addEventListener("pointermove",function(e){if(!dragging)return;var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;yaw-=dx*0.0016;pitch+=dy*0.0011;pitch=Math.max(-0.9,Math.min(0.9,pitch));});
-["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){dragging=false;});});
-cv.addEventListener("wheel",function(e){e.preventDefault();fov=Math.max(0.55,Math.min(1.9,fov+(e.deltaY>0?0.08:-0.08)));interacted=true;},{passive:false});
-scenes.forEach(function(s,i){if(i===0)loadScene(0);});
-window.addEventListener("resize",function(){fit();draw();});
-fit();makeHotspots();raf=requestAnimationFrame(loop);
+var el=document.getElementById("tour360"); if(!el||typeof pannellum==="undefined") return;
+var IMG="/assets/img/lp-360/";
+var labelEl=document.getElementById("tourLabel");
+var scenes={
+ gate:{title:"البوابة",panorama:IMG+"rafal-gate-pano-v3.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل إلى اللاندسكيب",sceneId:"axis"}]},
+ axis:{title:"اللاندسكيب",panorama:IMG+"rafal-axis-pano-v3.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى النافورة",sceneId:"fountain"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى البوابة",sceneId:"gate"}]},
+ fountain:{title:"النافورة",panorama:IMG+"rafal-fountain-pano-v3.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى المبنى المكتبي",sceneId:"building"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى اللاندسكيب",sceneId:"axis"}]},
+ building:{title:"المبنى المكتبي",panorama:IMG+"rafal-building-pano-v3.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل المكتب التنفيذي",sceneId:"office"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى النافورة",sceneId:"fountain"}]},
+ office:{title:"المكتب التنفيذي",panorama:IMG+"rafal-office-pano-v3.jpg",hotSpots:[{pitch:-4,yaw:180,type:"scene",text:"خروج إلى المبنى",sceneId:"building"}]}
+};
+var order=["gate","axis","fountain","building","office"];
+var viewer=pannellum.viewer("tour360",{
+ default:{firstScene:"gate",autoLoad:true,autoRotate:-0.35,mouseZoom:true,showZoomCtrl:true,showFullscreenCtrl:true,keyboard:true},
+ scenes:scenes
+});
+var chips={};document.querySelectorAll(".tour-chip").forEach(function(c){chips[c.getAttribute("data-go")]=c;c.addEventListener("click",function(){viewer.loadScene(order[+c.getAttribute("data-go")],0,-4);});});
+viewer.on("scenechange",function(id){var i=order.indexOf(id);if(labelEl)labelEl.textContent=scenes[id]?scenes[id].title:"";Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);});});
+viewer.on("mousedown",function(){var h=document.getElementById("tourHint");if(h)h.style.opacity="0";});
 })();
 
 </script>
