@@ -109,7 +109,13 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .vr-head .lead{margin-bottom:0}
 .vr-stage-wrap{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid rgba(192,156,93,.52);background:#04150e;box-shadow:0 28px 75px rgba(6,31,22,.24)}
-#tour360{width:100%;height:clamp(420px,68vh,680px)!important;background:#04150e}
+.vr-stage-wrap:fullscreen,.vr-stage-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;max-width:none!important;border-radius:0!important;border:0!important;margin:0!important}
+#tour360{width:100%;height:clamp(460px,70vh,700px)!important;background:#04150e;transition:filter .35s ease}
+.vr-stage-wrap:fullscreen #tour360,.vr-stage-wrap:-webkit-full-screen #tour360{height:100vh!important}
+/* Matterport-style cinematic walk-forward transition veil */
+.vr-walk-veil{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(229,200,136,.08) 0%,rgba(4,20,14,.58) 72%,rgba(4,20,14,.86) 100%);transition:opacity .32s cubic-bezier(.4,0,.2,1)}
+.vr-stage-wrap.walking .vr-walk-veil{opacity:1}
+.vr-stage-wrap.walking #tour360{filter:brightness(1.06) contrast(1.04)}
 .pnlm-controls-container{display:none!important}
 .pnlm-load-box{background:rgba(6,31,22,.92)!important;border:1px solid rgba(192,156,93,.45)!important;border-radius:16px!important}
 .pnlm-hotspot-base{left:0!important;top:0!important}
@@ -145,16 +151,22 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-radar{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none;z-index:2;transition:left .35s ease,top .35s ease}
 .vr-radar-cone{width:100%;height:100%;background:conic-gradient(from -28deg,rgba(229,200,136,.58) 0deg 56deg,transparent 56deg 360deg);border-radius:50%;transition:transform .08s linear}
 
-/* Kuula/Matterport Luxury Walk Hotspots + Info Hotspots */
-.vr-ring{width:46px;height:46px;background:transparent!important;border-radius:50%;cursor:pointer}
-.vr-ring-dot{display:block;width:22px;height:22px;margin:12px auto;border-radius:50%;border:3.5px solid #fff;background:rgba(192,156,93,.35);box-shadow:0 0 0 5px rgba(229,200,136,.28),0 4px 14px rgba(0,0,0,.5);animation:vrPulse 2s ease-in-out infinite}
-@keyframes vrPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 4px rgba(229,200,136,.32)}50%{transform:scale(1.14);box-shadow:0 0 0 11px rgba(229,200,136,0)}}
-.vr-ring-lab{display:block!important;position:absolute;bottom:44px;left:50%;transform:translateX(-50%);background:rgba(5,22,16,.9);border:1px solid rgba(229,200,136,.52);color:#fff;font-family:var(--fa);font-weight:700;font-size:.76rem;padding:.26rem .75rem;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.vr-info-spot{width:34px;height:34px;border-radius:50%;background:rgba(5,22,16,.88)!important;border:2px solid var(--gold-2)!important;color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-size:.9rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.vr-info-card{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:235px;background:rgba(5,22,16,.95);border:1px solid rgba(229,200,136,.55);border-radius:12px;padding:.75rem .9rem;color:#fff;text-align:right;box-shadow:0 14px 34px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s ease}
+/* Matterport/Kuula Pro 3D Perspective Floor Disc Walk Hotspots + Info Hotspots */
+.vr-ring{width:64px;height:64px;background:transparent!important;border-radius:50%;cursor:pointer;transition:transform .22s ease}
+.vr-ring:hover{transform:scale(1.14)}
+.vr-ring-floor{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:radial-gradient(circle,rgba(229,200,136,.42) 0%,rgba(6,31,22,.45) 68%,transparent 100%);transform:perspective(220px) rotateX(58deg);box-shadow:0 0 0 6px rgba(229,200,136,.24),0 8px 20px rgba(0,0,0,.5);animation:vrFloorPulse 2.1s ease-in-out infinite}
+.vr-ring-floor::after{content:"";position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 12px rgba(229,200,136,.9)}
+@keyframes vrFloorPulse{0%,100%{box-shadow:0 0 0 4px rgba(229,200,136,.34),0 8px 20px rgba(0,0,0,.48)}55%{box-shadow:0 0 0 14px rgba(229,200,136,0),0 8px 22px rgba(0,0,0,.48)}}
+.vr-ring-chev{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:14px;height:14px;border-top:2.5px solid var(--gold-2);border-right:2.5px solid var(--gold-2);transform:translateX(-50%) rotate(-45deg);opacity:.92;animation:vrChev 1.5s ease-in-out infinite}
+@keyframes vrChev{0%,100%{transform:translate(-50%,0) rotate(-45deg);opacity:.75}50%{transform:translate(-50%,-5px) rotate(-45deg);opacity:1}}
+.vr-ring-lab{display:block!important;position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:rgba(5,22,16,.92);border:1px solid rgba(229,200,136,.6);color:#fff;font-family:var(--fa);font-weight:700;font-size:.78rem;padding:.28rem .85rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.48);transition:background .2s,color .2s}
+.vr-ring:hover .vr-ring-lab{background:var(--gold-2);color:var(--emerald)}
+.vr-info-spot{width:36px;height:36px;border-radius:50%;background:rgba(5,22,16,.9)!important;border:2px solid var(--gold-2)!important;color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-size:.92rem;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .2s,background .2s,color .2s}
+.vr-info-spot:hover,.vr-info-spot.open{transform:scale(1.12);background:var(--gold-2)!important;color:var(--emerald)}
+.vr-info-card{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);width:250px;background:rgba(5,22,16,.96);border:1px solid rgba(229,200,136,.62);border-radius:14px;padding:.85rem 1rem;color:#fff;text-align:right;box-shadow:0 16px 40px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s ease}
 .vr-info-spot:hover .vr-info-card,.vr-info-spot.open .vr-info-card{opacity:1;pointer-events:auto}
-.vr-info-card b{display:block;color:var(--gold-2);font-size:.82rem;margin-bottom:.25rem}
-.vr-info-card span{display:block;font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.86);font-weight:400}
+.vr-info-card b{display:block;color:var(--gold-2);font-size:.85rem;margin-bottom:.3rem}
+.vr-info-card span{display:block;font-size:.78rem;line-height:1.58;color:rgba(255,255,255,.88);font-weight:400}
 
 /* Drag Hint */
 .vr-hint{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(5,22,16,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.82rem;font-weight:600;padding:.38rem 1rem;border-radius:999px;pointer-events:none;transition:opacity .45s ease}
@@ -301,8 +313,9 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <a class="btn btn-emerald" href="#request" data-cta="tour-top">أريد جولة مماثلة لمشروعي ←</a>
       </div>
 
-      <div class="vr-stage-wrap">
+      <div class="vr-stage-wrap" id="vrStageWrap">
         <div id="tour360"></div>
+        <div class="vr-walk-veil" aria-hidden="true"></div>
 
         <!-- Top HUD: Scene Info + Pro VR Toolbar -->
         <div class="vr-hud-top">
@@ -562,11 +575,49 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     {id:"office",title:"المكتب التنفيذي",sub:"جناح الإدارة التنفيذية بتشطيبات خشبية فاخرة",x:78,y:28,thumb:IMG+"thumb-office-v7.jpg"}
   ];
 
+  var isTransitioning=false;
+  var vrWrap=document.getElementById("vrStageWrap");
+
+  function walkToScene(targetId,fromPitch,fromYaw){
+    var sc=scenes[targetId];
+    if(!sc||isTransitioning||targetId===curId) return;
+    isTransitioning=true;
+    /* Step 1: Smoothly aim toward the hotspot/doorway & dolly-zoom forward (Matterport stride) */
+    var aimPitch=(typeof fromPitch==="number")?fromPitch:viewer.getPitch();
+    var aimYaw=(typeof fromYaw==="number")?fromYaw:viewer.getYaw();
+    var startHfov=viewer.getHfov();
+    var diveHfov=Math.max(54,startHfov-36);
+    try{
+      viewer.stopAutoRotate();
+      viewer.lookAt(aimPitch,aimYaw,diveHfov,420);
+    }catch(e){}
+    if(vrWrap) vrWrap.classList.add("walking");
+
+    /* Step 2: Load target panorama slightly wide, then smoothly settle into natural FOV */
+    setTimeout(function(){
+      var arrPitch=sc.pitch!=null?sc.pitch:-4;
+      var arrYaw=sc.yaw!=null?sc.yaw:0;
+      var arrHfov=sc.hfov!=null?sc.hfov:100;
+      viewer.loadScene(targetId,arrPitch,arrYaw,Math.min(116,arrHfov+12));
+      setTimeout(function(){
+        if(vrWrap) vrWrap.classList.remove("walking");
+        try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
+        if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        isTransitioning=false;
+      },240);
+    },380);
+  }
+
   function makeWalkSpot(h){
     return {
-      pitch:h.pitch,yaw:h.yaw,type:"scene",sceneId:h.sceneId,cssClass:"vr-ring",
+      pitch:h.pitch,yaw:h.yaw,type:"custom",cssClass:"vr-ring",
       createTooltipFunc:function(div){
-        div.innerHTML='<span class="vr-ring-dot"></span><span class="vr-ring-lab">'+h.text+'</span>';
+        div.innerHTML='<span class="vr-ring-chev"></span><span class="vr-ring-floor"></span><span class="vr-ring-lab">'+h.text+'</span>';
+        div.addEventListener("click",function(e){
+          e.stopPropagation();
+          stopGuided();
+          walkToScene(h.sceneId,h.pitch,h.yaw);
+        });
       }
     };
   }
@@ -582,67 +633,77 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var scenes={
     aerial:{
-      panorama:IMG+"rafal-aerial-pano-v7.jpg",pitch:-24,yaw:12,hfov:108,
+      panorama:IMG+"rafal-aerial-pano-v7.jpg",pitch:-24,yaw:10,hfov:108,
       hotSpots:[
-        makeWalkSpot({pitch:-46,yaw:2,text:"انزل إلى البوابة",sceneId:"gate"}),
-        makeWalkSpot({pitch:-30,yaw:0,text:"ساحة النافورة",sceneId:"fountain"}),
-        makeWalkSpot({pitch:-16,yaw:0,text:"محور اللاندسكيب",sceneId:"axis"}),
-        makeWalkSpot({pitch:-25,yaw:36,text:"المبنى المكتبي",sceneId:"building"}),
-        makeWalkSpot({pitch:-27,yaw:48,text:"المكاتب المفتوحة",sceneId:"openoffice"}),
-        makeWalkSpot({pitch:-25,yaw:58,text:"المكتب التنفيذي",sceneId:"office"})
+        makeWalkSpot({pitch:-44,yaw:2,text:"انزل إلى البوابة الرئيسية",sceneId:"gate"}),
+        makeWalkSpot({pitch:-30,yaw:-4,text:"ساحة النافورة المركزية",sceneId:"fountain"}),
+        makeWalkSpot({pitch:-16,yaw:2,text:"محور اللاندسكيب",sceneId:"axis"}),
+        makeWalkSpot({pitch:-25,yaw:-36,text:"المبنى المكتبي",sceneId:"building"}),
+        makeWalkSpot({pitch:-22,yaw:-48,text:"بهو الاستقبال",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-26,yaw:42,text:"المكاتب المفتوحة",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-20,yaw:54,text:"المكتب التنفيذي",sceneId:"office"})
       ]
     },
     gate:{
       panorama:IMG+"rafal-gate-pano-v7.jpg",pitch:-4,yaw:0,hfov:100,
       hotSpots:[
-        makeWalkSpot({pitch:-16,yaw:0,text:"ادخل محور اللاندسكيب",sceneId:"axis"}),
-        makeWalkSpot({pitch:22,yaw:180,text:"اصعد للقطة العلوية",sceneId:"aerial"}),
-        makeInfoSpot({pitch:-2,yaw:34,title:"بوابة رفال بافيليونز",body:"مدخل تنفيذي محكوم ببوابة ذكية وكشك حراسة مكسو بحجر الترافرتين والإطارات المعدنية الداكنة."})
+        makeWalkSpot({pitch:-15,yaw:-3,text:"تقدّم إلى محور اللاندسكيب",sceneId:"axis"}),
+        makeWalkSpot({pitch:-12,yaw:-28,text:"واجهة المبنى المكتبي",sceneId:"building"}),
+        makeWalkSpot({pitch:20,yaw:180,text:"اصعد للقطة العلوية",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-1,yaw:26,title:"بوابة رفال بافيليونز",body:"مدخل تنفيذي محكوم ببوابة ذكية وكشك حراسة مكسو بحجر الترافرتين والإطارات المعدنية الداكنة."})
       ]
     },
     axis:{
       panorama:IMG+"rafal-axis-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
       hotSpots:[
         makeWalkSpot({pitch:-16,yaw:0,text:"تقدّم إلى ساحة النافورة",sceneId:"fountain"}),
-        makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى البوابة",sceneId:"gate"})
+        makeWalkSpot({pitch:-14,yaw:-38,text:"إلى المبنى المكتبي",sceneId:"building"}),
+        makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى البوابة",sceneId:"gate"}),
+        makeInfoSpot({pitch:-4,yaw:34,title:"ممر الجاكرندا واللاندسكيب",body:"محور مشاة مظلّل بأشجار النخيل والجاكرندا البنفسجية يربط البوابة مباشرة بالساحة المركزية."})
       ]
     },
     fountain:{
       panorama:IMG+"rafal-fountain-pano-v7.jpg",pitch:-4,yaw:0,hfov:102,
       hotSpots:[
-        makeWalkSpot({pitch:-16,yaw:0,text:"إلى المبنى المكتبي",sceneId:"building"}),
+        makeWalkSpot({pitch:-15,yaw:-22,text:"إلى المبنى المكتبي",sceneId:"building"}),
+        makeWalkSpot({pitch:-12,yaw:28,text:"ادخل بهو الاستقبال",sceneId:"lobby"}),
         makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى اللاندسكيب",sceneId:"axis"}),
-        makeInfoSpot({pitch:-10,yaw:26,title:"الساحة المركزية والنافورة",body:"نقطة التقاء الأجنحة المكتبية مع جلسات خشبية محاطة بأشجار الجاكرندا والنخيل."})
+        makeWalkSpot({pitch:22,yaw:120,text:"اصعد للقطة العلوية",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-8,yaw:4,title:"الساحة المركزية والنافورة",body:"نقطة التقاء الأجنحة المكتبية مع نافورة مائية وجلسات خشبية محاطة بالمساحات الخضراء."})
       ]
     },
     building:{
       panorama:IMG+"rafal-building-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
       hotSpots:[
         makeWalkSpot({pitch:-14,yaw:0,text:"ادخل بهو الاستقبال",sceneId:"lobby"}),
-        makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى النافورة",sceneId:"fountain"})
+        makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى ساحة النافورة",sceneId:"fountain"}),
+        makeInfoSpot({pitch:6,yaw:-24,title:"واجهات بافيليونز المعمارية",body:"تصميم معاصر يجمع بين كسوة الترافرتين الطبيعي، الشرائح الخشبية، والواجهات الزجاجية العازلة."})
       ]
     },
     lobby:{
       panorama:IMG+"rafal-lobby-pano-v7.jpg",pitch:-2,yaw:0,hfov:104,
       hotSpots:[
-        makeWalkSpot({pitch:-18,yaw:0,text:"إلى المكاتب المفتوحة",sceneId:"openoffice"}),
-        makeWalkSpot({pitch:-18,yaw:180,text:"خروج إلى المبنى",sceneId:"building"}),
-        makeInfoSpot({pitch:4,yaw:28,title:"بهو الاستقبال الرئيسي",body:"أرضيات رخام ترافرتين مصقول، جدران شرائح خشبية دافئة، وواجهات زجاجية بارتفاع كامل."})
+        makeWalkSpot({pitch:-18,yaw:18,text:"إلى المكاتب المفتوحة",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-16,yaw:-24,text:"إلى المكتب التنفيذي",sceneId:"office"}),
+        makeWalkSpot({pitch:-18,yaw:180,text:"خروج إلى ساحة المبنى",sceneId:"building"}),
+        makeInfoSpot({pitch:4,yaw:0,title:"بهو الاستقبال الرئيسي",body:"أرضيات رخام ترافرتين مصقول، جدران شرائح خشبية دافئة، وواجهات زجاجية بارتفاع مزدوج."})
       ]
     },
     openoffice:{
       panorama:IMG+"rafal-openoffice-pano-v7.jpg",pitch:-3,yaw:0,hfov:104,
       hotSpots:[
         makeWalkSpot({pitch:-18,yaw:0,text:"ادخل المكتب التنفيذي",sceneId:"office"}),
-        makeWalkSpot({pitch:-18,yaw:180,text:"عودة إلى بهو الاستقبال",sceneId:"lobby"})
+        makeWalkSpot({pitch:-18,yaw:180,text:"عودة إلى بهو الاستقبال",sceneId:"lobby"}),
+        makeInfoSpot({pitch:-2,yaw:36,title:"مساحات العمل المفتوحة",body:"توزيع مرن للفرق التنفيذية مع غرف اجتماعات زجاجية وإطلالة بانورامية على الحدائق."})
       ]
     },
     office:{
       panorama:IMG+"rafal-office-pano-v7.jpg",pitch:-3,yaw:0,hfov:102,
       hotSpots:[
         makeWalkSpot({pitch:-18,yaw:180,text:"خروج إلى المكاتب المفتوحة",sceneId:"openoffice"}),
-        makeWalkSpot({pitch:16,yaw:0,text:"العودة للقطة العلوية",sceneId:"aerial"}),
-        makeInfoSpot({pitch:-4,yaw:-32,title:"الجناح التنفيذي",body:"تصميم داخلي هادئ بإضاءة طبيعية محيطة، مكتبة خشبية مدمجة، ومنطقة اجتماعات خاصة."})
+        makeWalkSpot({pitch:-16,yaw:125,text:"عودة إلى بهو الاستقبال",sceneId:"lobby"}),
+        makeWalkSpot({pitch:18,yaw:0,text:"العودة للقطة العلوية",sceneId:"aerial"}),
+        makeInfoSpot({pitch:-3,yaw:-30,title:"الجناح التنفيذي",body:"تصميم داخلي هادئ بإضاءة طبيعية محيطة، مكتبة خشبية مدمجة، ومنطقة اجتماعات خاصة."})
       ]
     }
   };
@@ -651,14 +712,14 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     default:{
       firstScene:"gate",
       autoLoad:true,
-      sceneFadeDuration:900,
+      sceneFadeDuration:650,
       autoRotate:-1.2,
       autoRotateInactivityDelay:6000,
       mouseZoom:true,
       showControls:false,
       keyboard:true,
       hfov:100,
-      minHfov:55,
+      minHfov:50,
       maxHfov:120
     },
     scenes:scenes
@@ -726,9 +787,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   }
 
   function goTo(id){
-    var sc=scenes[id];
-    if(!sc) return;
-    viewer.loadScene(id,sc.pitch||-4,sc.yaw||0,sc.hfov||100);
+    walkToScene(id);
   }
 
   viewer.on("scenechange",function(id){syncUI(id);});
@@ -782,10 +841,22 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   document.getElementById("btnZoomIn").addEventListener("click",function(){viewer.setHfov(Math.max(55,viewer.getHfov()-12));});
   document.getElementById("btnZoomOut").addEventListener("click",function(){viewer.setHfov(Math.min(120,viewer.getHfov()+12));});
   document.getElementById("btnFs").addEventListener("click",function(){
-    var wrap=document.querySelector(".vr-stage-wrap");
-    if(!document.fullscreenElement){if(wrap.requestFullscreen)wrap.requestFullscreen();}
-    else{if(document.exitFullscreen)document.exitFullscreen();}
+    var wrap=document.getElementById("vrStageWrap");
+    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+      if(wrap.requestFullscreen)wrap.requestFullscreen();
+      else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
+    }else{
+      if(document.exitFullscreen)document.exitFullscreen();
+      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    }
   });
+  function onFsChange(){
+    setTimeout(function(){try{viewer.resize();}catch(e){}},60);
+    setTimeout(function(){try{viewer.resize();}catch(e){}},260);
+  }
+  document.addEventListener("fullscreenchange",onFsChange);
+  document.addEventListener("webkitfullscreenchange",onFsChange);
+  window.addEventListener("resize",function(){try{viewer.resize();}catch(e){}});
   document.getElementById("btnPrev").addEventListener("click",function(){
     stopGuided();
     var idx=META.findIndex(function(m){return m.id===curId;});
