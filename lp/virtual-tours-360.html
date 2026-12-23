@@ -722,17 +722,6 @@ section.cash-hero{padding-top:76px!important}
   <span data-scene="/assets/img/lp-360/rafal-aerial-pano.jpg" data-name="لقطة علوية" hidden></span><span data-scene="/assets/img/lp-360/rafal-gate-pano.jpg" data-name="البوابة" hidden></span><span data-scene="/assets/img/lp-360/rafal-axis-pano.jpg" data-name="اللاندسكيب" hidden></span><span data-scene="/assets/img/lp-360/rafal-fountain-pano.jpg" data-name="النافورة" hidden></span><span data-scene="/assets/img/lp-360/rafal-building-pano.jpg" data-name="المبنى المكتبي" hidden></span><span data-scene="/assets/img/lp-360/rafal-office-pano.jpg" data-name="المكتب التنفيذي" hidden></span><span data-scene="/assets/img/lp-360/rafal-lobby-pano.jpg" data-name="بهو الاستقبال" hidden></span><span data-scene="/assets/img/lp-360/rafal-openoffice-pano.jpg" data-name="المكاتب المفتوحة" hidden></span>
  </div>
 </div></section>
-<section class="cash-why" id="cinetour"><div class="wrap">
- <p class="k">من الفيلم الخام الأصلي</p><h2>تجوال سينمائي بنفس ترتيب الفيلم</h2>
- <p class="lead">لقطات مأخوذة من النسخة الخام الكبيرة لفيلم رفال على الهارد الأصلي، لا من نسخة يوتيوب. تنقّل بينها بالأسهم أو بالصور المصغرة، وكل لقطة تتحرك بحركة زوم سينمائية بطيئة كما في الفيلم.</p>
- <div class="film-tour">
-  <div class="film-stage cin-stage"><img id="cinStage" src="/assets/img/lp-360/cine-01-title.jpg" alt="لقطة من فيلم رفال الخام" width="1280" height="720">
-  <span id="cinCap" class="film-cap">عنوان الفيلم: موقع ملهم وهادئ</span><span id="cinCount" class="cin-count">1 / 8</span>
-  <button type="button" class="film-nav film-prev" id="cinPrev" aria-label="اللقطة السابقة">&#8250;</button><button type="button" class="film-nav film-next" id="cinNext" aria-label="اللقطة التالية">&#8249;</button></div>
-  <div class="film-thumbs"><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-01-title.jpg" data-cap="عنوان الفيلم: موقع ملهم وهادئ"><img src="/assets/img/lp-360/cine-01-title.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-02-location.jpg" data-cap="بين الدائري الشمالي وطريق الملك سلمان"><img src="/assets/img/lp-360/cine-02-location.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-03-aerial.jpg" data-cap="المجمع من الجو"><img src="/assets/img/lp-360/cine-03-aerial.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-04-axis.jpg" data-cap="المحور والممرات الخضراء"><img src="/assets/img/lp-360/cine-04-axis.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-05-water.jpg" data-cap="ركن الماء"><img src="/assets/img/lp-360/cine-05-water.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-06-reception.jpg" data-cap="بهو الاستقبال"><img src="/assets/img/lp-360/cine-06-reception.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-07-office.jpg" data-cap="المكتب التنفيذي"><img src="/assets/img/lp-360/cine-07-office.jpg" alt="" loading="lazy" width="320" height="180"></button><button type="button" class="film-thumb cin-thumb" data-full="/assets/img/lp-360/cine-08-closing.jpg" data-cap="المجمع كاملًا من فوق"><img src="/assets/img/lp-360/cine-08-closing.jpg" alt="" loading="lazy" width="320" height="180"></button></div>
- </div>
- <script>(function(){var st=document.getElementById("cinStage"),cap=document.getElementById("cinCap"),cnt=document.getElementById("cinCount"),thumbs=[].slice.call(document.querySelectorAll(".cin-thumb")),i=0,timer=null;function show(n){i=(n+thumbs.length)%thumbs.length;st.src=thumbs[i].getAttribute("data-full");cap.textContent=thumbs[i].getAttribute("data-cap");cnt.textContent=(i+1)+" / "+thumbs.length;thumbs.forEach(function(t,k){t.classList.toggle("on",k===i);});st.classList.remove("cin-zoom");void st.offsetWidth;st.classList.add("cin-zoom");}function auto(){clearInterval(timer);timer=setInterval(function(){show(i+1);},6000);}thumbs.forEach(function(t,k){t.addEventListener("click",function(){show(k);auto();});});document.getElementById("cinNext").addEventListener("click",function(){show(i+1);auto();});document.getElementById("cinPrev").addEventListener("click",function(){show(i-1);auto();});var stage=st.parentElement;stage.addEventListener("pointerenter",function(){clearInterval(timer);});stage.addEventListener("pointerleave",auto);show(0);auto();})();</script>
-</div></section>
 <section class="cash-why"><div class="wrap">
  <div class="why-grid">
   <div class="why-media"><img src="/assets/img/lp-360/rafal-fountain-pano-v6.jpg" alt="ساحة النافورة في مشروع رفال" loading="lazy" decoding="async" width="1536" height="768"></div>
@@ -866,12 +855,19 @@ btns.forEach(function(b){place(b)});window.addEventListener("resize",function(){
 <script>
 (function(){
 "use strict";
-function ringHot(hs){return hs.map(function(h){return {pitch:-34,yaw:h.yaw,type:"scene",text:h.text,sceneId:h.sceneId,cssClass:"kuula-ring",createTooltipFunc:function(hotSpotDiv){hotSpotDiv.innerHTML="<span class=\"kuula-ring-in\"></span><span class=\"kuula-lab\">"+h.text+"</span>";},clickHandlerFunc:function(e,args){viewer.loadScene(args.sceneId,0,-6);}};});}
+function ringHot(hs){return hs.map(function(h){return {pitch:(h.pitch<=-28?h.pitch:-34),yaw:h.yaw,type:"scene",text:h.text,sceneId:h.sceneId,cssClass:"kuula-ring",createTooltipFunc:function(hotSpotDiv){hotSpotDiv.innerHTML="<span class=\"kuula-ring-in\"></span><span class=\"kuula-lab\">"+h.text+"</span>";},clickHandlerFunc:function(e,args){viewer.loadScene(args.sceneId,0,-6);}};});}
 var el=document.getElementById("tour360"); if(!el||typeof pannellum==="undefined") return;
 var IMG="/assets/img/lp-360/";
 var labelEl=document.getElementById("tourLabel");
 var scenes={
- aerial:{title:"لقطة علوية",panorama:IMG+"rafal-aerial-pano-v6.jpg",hotSpots:[{pitch:-32,yaw:0,type:"scene",text:"انزل إلى البوابة",sceneId:"gate"}]},
+ aerial:{title:"لقطة علوية",panorama:IMG+"rafal-aerial-pano-v6.jpg",hotSpots:[
+ {pitch:-38,yaw:0,type:"scene",text:"البوابة",sceneId:"gate"},
+ {pitch:-30,yaw:38,type:"scene",text:"اللاندسكيب",sceneId:"axis"},
+ {pitch:-42,yaw:78,type:"scene",text:"النافورة",sceneId:"fountain"},
+ {pitch:-30,yaw:118,type:"scene",text:"المبنى المكتبي",sceneId:"building"},
+ {pitch:-44,yaw:158,type:"scene",text:"بهو الاستقبال",sceneId:"lobby"},
+ {pitch:-30,yaw:198,type:"scene",text:"المكاتب المفتوحة",sceneId:"openoffice"},
+ {pitch:-42,yaw:238,type:"scene",text:"المكتب التنفيذي",sceneId:"office"}]},
  gate:{title:"البوابة",panorama:IMG+"rafal-gate-pano-v6.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"ادخل إلى اللاندسكيب",sceneId:"axis"},{pitch:28,yaw:180,type:"scene",text:"عد إلى اللقطة العلوية",sceneId:"aerial"}]},
  axis:{title:"اللاندسكيب",panorama:IMG+"rafal-axis-pano-v6.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى النافورة",sceneId:"fountain"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى البوابة",sceneId:"gate"}]},
  fountain:{title:"النافورة",panorama:IMG+"rafal-fountain-pano-v6.jpg",hotSpots:[{pitch:-4,yaw:0,type:"scene",text:"إلى المبنى المكتبي",sceneId:"building"},{pitch:-4,yaw:180,type:"scene",text:"عودة إلى اللاندسكيب",sceneId:"axis"}]},
