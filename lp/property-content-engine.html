@@ -924,5 +924,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll(nul
 btns.forEach(function(b){place(b)});window.addEventListener("resize",function(){btns.forEach(function(b){place(b)})});
 })();
 </script>
+<style>
+/* ads-one-row-v1: three smaller cards in one row, slightly larger titles */
+.adband .ad-deck{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.adband a.ad-leader{min-height:0!important;aspect-ratio:16/9.5}
+.adband a.ad-leader .adband-t{font-size:1.42rem!important}
+.adband a.ad-leader .adband-d{font-size:.92rem!important}
+@media(max-width:820px){.adband .ad-deck{grid-template-columns:1fr!important}}
+</style>
 </body>
 </html>
