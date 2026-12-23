@@ -847,7 +847,7 @@ footer .wrap{padding-inline-end:4.5rem}
 <script>
 (function(){
 var P={"wa": "966502786513", "slug": "video-production", "lang": "ar", "waText": "مرحباً بيزموشن، أريد الاستفسار عن تصوير مشروعي.", "errCheck": "أكمل الحقول المطلوبة ووافق على التواصل.", "errSend": "تعذّر الإرسال. سنفتح واتساب لإكمال طلبك.", "sending": "جارٍ الإرسال…"};
-function track(ev,props){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},props||{}));if(typeof window.gtag==="function")window.gtag("event",ev,props||{});}catch(e){}}
+function track(ev,props){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},props||{}));if(typeof window.gtag==="function")window.gtag("event",ev,props||{});if(typeof window.fbq==="function"&&ev==="generate_lead")window.fbq("track","Lead",{content_name:P.slug});}catch(e){}}
 var q=new URLSearchParams(location.search),utm={};
 ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src"].forEach(function(k){if(q.get(k))utm[k]=q.get(k)});
 try{if(Object.keys(utm).length)sessionStorage.setItem("bm-lp-utm",JSON.stringify(utm));else utm=JSON.parse(sessionStorage.getItem("bm-lp-utm")||"{}")}catch(e){}

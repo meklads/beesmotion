@@ -267,6 +267,11 @@
       if (typeof window.gtag === "function") {
         window.gtag("event", event, props || {});
       }
+      if (typeof window.fbq === "function") {
+        if (/lead|submit/i.test(String(event || ""))) {
+          window.fbq("track", "Lead", { content_name: (props && (props.source || props.package)) || location.pathname });
+        }
+      }
     } catch (_) {}
   }
 
