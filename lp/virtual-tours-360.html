@@ -656,7 +656,7 @@ section.cash-hero{padding-top:76px!important}
 </div></header>
 <main>
 <section class="hero cash-hero">
- <img class="hero-bgimg" src="/assets/img/lp-360/hero-rafal-900-v2.jpg" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
+ <img class="hero-bgimg" src="/assets/img/lp-360/hero-rafal-900-v3.jpg" alt="" width="1600" height="900" fetchpriority="high"><div class="hero-shade" aria-hidden="true"></div>
  <div class="wrap">
   <div>
    <p class="k">جولات افتراضية 360</p>
@@ -686,7 +686,7 @@ section.cash-hero{padding-top:76px!important}
 </div></section>
 <section class="cash-why"><div class="wrap">
  <div class="why-grid">
-  <div class="why-media"><img src="/assets/img/lp-360/rafal-fountain-pano-v2.jpg" alt="ساحة النافورة في مشروع رفال" loading="lazy" decoding="async" width="1536" height="768"></div>
+  <div class="why-media"><img src="/assets/img/lp-360/rafal-fountain-pano-v3.jpg" alt="ساحة النافورة في مشروع رفال" loading="lazy" decoding="async" width="1536" height="768"></div>
   <div class="why-text"><div class="sec-head rv">
    <p class="k">لماذا جولة 360</p><h2>زيارة واحدة كاملة، دون أن يسافر أحد</h2>
    <p>المشتري الذي يمشي داخل مشروعك من بيته يعرف المساحات والمداخل والإطلالة قبل أن يطلب الزيارة. توفر عليه وقتًا، وتوفر على فريق مبيعاتك أسئلة تتكرر في كل مكالمة.</p>
@@ -815,7 +815,7 @@ root.querySelectorAll("[data-scene]").forEach(function(b){scenes.push({id:b.getA
 var cur=0, yaw=0, pitch=0, fov=1.15, dragging=false, lx=0, ly=0, auto=0.00012, lastT=0, raf=null, interacted=false;
 var chips={};
 root.querySelectorAll(".tour-chip").forEach(function(c){chips[c.getAttribute("data-go")]=c; c.addEventListener("click",function(){go(+c.getAttribute("data-go"));});});
-function fit(){var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,1.5); var w=Math.max(320,Math.round(r.width*d)), h=Math.max(200,Math.round(r.height*d)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} }
+function fit(){var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,2); var w=Math.max(320,Math.round(r.width*d)), h=Math.max(200,Math.round(r.height*d)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} }
 function srcXY(u,v){ /* u,v in [-.5,.5] screen-plane coords */ var x=Math.tan(fov/2)*u, y=Math.tan(fov/2)*v; var cp=Math.cos(pitch), sp=Math.sin(pitch), cy=Math.cos(yaw), sy=Math.sin(yaw); var X=cy*x+sy*(cp*1-sp*y), Y=cp*y+sp, Z=-sy*x+cy*(cp*1-sp*y); var lon=Math.atan2(Z,X); if(lon<0)lon+=Math.PI*2; var lat=Math.asin(Math.max(-1,Math.min(1,Y/Math.sqrt(X*X+Y*Y+Z*Z)))); return [lon/(Math.PI*2), 0.5-lat/Math.PI]; }
 function draw(){
   var s=scenes[cur]; if(!s||!s.imgEl) return;
@@ -836,17 +836,14 @@ function draw(){
   }
 }
 function loop(ts){ if(!dragging&&!interacted) yaw+=auto*(ts-lastT||16); lastT=ts; draw(); raf=requestAnimationFrame(loop); }
-function go(i){ cur=i; yaw=0; pitch=0; var s=scenes[cur]; if(labelEl) labelEl.textContent=s?s.name:""; Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);}); draw(); }
+function go(i){ cur=i; loadScene(i); yaw=0; pitch=0; var s=scenes[cur]; if(labelEl) labelEl.textContent=s?s.name:""; Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);}); draw(); }
 function down(x,y,pid){dragging=true;interacted=true;lx=x;ly=y; if(hintEl)hintEl.style.opacity="0"; try{cv.setPointerCapture(pid);}catch(e){}}
 cv.addEventListener("pointerdown",function(e){down(e.clientX,e.clientY,e.pointerId);});
 cv.addEventListener("pointermove",function(e){ if(!dragging)return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw-=dx*0.0016; pitch+=dy*0.0011; pitch=Math.max(-0.9,Math.min(0.9,pitch)); });
 ["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){dragging=false;});});
 cv.addEventListener("wheel",function(e){ e.preventDefault(); fov=Math.max(0.55,Math.min(1.9,fov+(e.deltaY>0?0.08:-0.08))); interacted=true; },{passive:false});
-scenes.forEach(function(s,i){
-  var img=new Image(); img.crossOrigin="anonymous";
-  img.onload=function(){ s.imgEl=img; s.ready=true; if(i===0){ fit(); draw(); if(!raf) raf=requestAnimationFrame(loop); } };
-  img.src=s.id;
-});
+function loadScene(i){var s=scenes[i]; if(!s||s.imgEl||s.loading)return; s.loading=true; var img=new Image(); img.onload=function(){s.imgEl=img; s.ready=true; draw();}; img.src=s.id;}
+scenes.forEach(function(s,i){ if(i===0) loadScene(0); });
 window.addEventListener("resize",function(){fit();draw();});
 fit();
 })();
