@@ -641,6 +641,8 @@ section.cash-hero{padding-top:76px!important}
 .tour-chips{position:absolute;bottom:12px;inset-inline:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}
 .tour-chip{background:rgba(255,255,255,.92);color:#123324;border:1px solid rgba(18,51,36,.25);font-weight:700;font-size:.85rem;border-radius:999px;padding:.38rem 1rem;cursor:pointer}
 .tour-chip.on{background:#bf8c1c;color:#fff;border-color:#bf8c1c}
+.film-frame{aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:1.2rem;box-shadow:0 18px 44px rgba(8,41,29,.18);background:#061f16}
+.film-frame iframe{width:100%;height:100%;border:0;display:block}
 .why-media img{width:100%;height:auto;border-radius:16px;display:block}
 </style>
 </head>
@@ -691,6 +693,11 @@ section.cash-hero{padding-top:76px!important}
    <p>للمشاريع القائمة نصوّر الموقع الحقيقي، وللمشاريع على الورق نبني الجولة من الرندرات والمخططات التي أُنتجت لمشروعك. الرابط نفسه يعمل في إعلانك وموقعك ومعرض مبيعاتك.</p>
   </div></div>
  </div>
+</div></section>
+<section class="cash-why"><div class="wrap">
+ <p class="k">فيلم المشروع</p><h2>الفيلم الثلاثي الأبعاد كما أُنتج لرفال</h2>
+ <p class="lead">قبل الجولة 360 كان فيلم المشروع يأخذ المشتري في رحلة من الجو إلى المكتب. شاهده هنا، ثم امشِ بنفسك داخل الجولة أعلاه.</p>
+ <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/ilWeCush3ew" title="فيلم رفال بافيليونز ثلاثي الأبعاد" loading="lazy" allowfullscreen></iframe></div>
 </div></section>
 <section class="dark"><div class="wrap">
  <p class="k">خطوات العمل</p><h2>أربع خطوات حتى تصبح جولتك جاهزة</h2>
@@ -805,38 +812,39 @@ var cv=root.querySelector("canvas"), ctx=cv.getContext("2d");
 var labelEl=document.getElementById("tourLabel"), hintEl=document.getElementById("tourHint");
 var scenes=[];
 root.querySelectorAll("[data-scene]").forEach(function(b){scenes.push({id:b.getAttribute("data-scene"),name:b.getAttribute("data-name"),img:null,ready:false});});
-var cur=0, yaw=0, pitch=0, fov=1.15, dragging=false, lx=0, ly=0, auto=0.00035, lastT=0, raf=null, interacted=false;
+var cur=0, yaw=0, pitch=0, fov=1.15, dragging=false, lx=0, ly=0, auto=0.00012, lastT=0, raf=null, interacted=false;
 var chips={};
 root.querySelectorAll(".tour-chip").forEach(function(c){chips[c.getAttribute("data-go")]=c; c.addEventListener("click",function(){go(+c.getAttribute("data-go"));});});
-function fit(){var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,2); var w=Math.max(320,Math.round(r.width*d)), h=Math.max(200,Math.round(r.height*d)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} }
+function fit(){var r=cv.getBoundingClientRect(); var d=Math.min(window.devicePixelRatio||1,1.5); var w=Math.max(320,Math.round(r.width*d)), h=Math.max(200,Math.round(r.height*d)); if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;} }
 function srcXY(u,v){ /* u,v in [-.5,.5] screen-plane coords */ var x=Math.tan(fov/2)*u, y=Math.tan(fov/2)*v; var cp=Math.cos(pitch), sp=Math.sin(pitch), cy=Math.cos(yaw), sy=Math.sin(yaw); var X=cy*x+sy*(cp*1-sp*y), Y=cp*y+sp, Z=-sy*x+cy*(cp*1-sp*y); var lon=Math.atan2(Z,X); if(lon<0)lon+=Math.PI*2; var lat=Math.asin(Math.max(-1,Math.min(1,Y/Math.sqrt(X*X+Y*Y+Z*Z)))); return [lon/(Math.PI*2), 0.5-lat/Math.PI]; }
 function draw(){
-  var s=scenes[cur]; if(!s||!s.img) return;
-  var W=cv.width,H=cv.height, img=s.img, iw=img.width, ih=img.height;
-  var step=Math.max(2,Math.floor(Math.min(W,H)/160));
-  for(var py=0;py<H;py+=step){
-    for(var px=0;px<W;px+=step){
-      var u=(px/W-0.5)*2, v=(0.5-py/H)*2*(H/W)*(1/Math.tan(fov/2))*Math.tan(fov/2); v=(0.5-py/H)*2;
-      var q=srcXY(u,v);
-      var sx=Math.floor(q[0]*iw)%iw; if(sx<0)sx+=iw;
-      var sy=Math.floor(Math.max(0,Math.min(0.999,q[1]))*ih);
-      var si=(sy*iw+sx)*4;
-      ctx.fillStyle="rgb("+img.data[si]+","+img.data[si+1]+","+img.data[si+2]+")";
-      ctx.fillRect(px,py,step+1,step+1);
-    }
+  var s=scenes[cur]; if(!s||!s.imgEl) return;
+  var W=cv.width,H=cv.height, img=s.imgEl, iw=img.width, ih=img.height;
+  var tanF=Math.tan(fov/2), asp=H/W;
+  var cp=Math.cos(pitch), sp=Math.sin(pitch), cy=Math.cos(yaw), sy=Math.sin(yaw);
+  for(var px=0;px<W;px++){
+    var x=((px+0.5)/W-0.5)*2*tanF;
+    var dx=cy*x+sy*cp, dy=cp*0+sp, dz=-sy*x+cy*cp;
+    var lon=Math.atan2(dz,dx); if(lon<0)lon+=Math.PI*2;
+    var col=lon/(Math.PI*2)*iw;
+    var top=0.5-(Math.atan2(cp+sp*0,Math.sqrt(x*x+1))*0+ (Math.asin(Math.max(-1,Math.min(1,dy)))/Math.PI))*0;
+    var latTop=Math.atan2(sp+cp*tanF*asp,1), latBot=Math.atan2(sp-cp*tanF*asp,1);
+    var y0=(0.5-latTop/Math.PI)*ih, y1=(0.5-latBot/Math.PI)*ih;
+    var sw=iw/360;
+    ctx.drawImage(img, col, y0, sw, y1-y0, px, 0, 1, H);
+    void top;
   }
 }
 function loop(ts){ if(!dragging&&!interacted) yaw+=auto*(ts-lastT||16); lastT=ts; draw(); raf=requestAnimationFrame(loop); }
 function go(i){ cur=i; yaw=0; pitch=0; var s=scenes[cur]; if(labelEl) labelEl.textContent=s?s.name:""; Object.keys(chips).forEach(function(k){chips[k].classList.toggle("on",+k===i);}); draw(); }
 function down(x,y,pid){dragging=true;interacted=true;lx=x;ly=y; if(hintEl)hintEl.style.opacity="0"; try{cv.setPointerCapture(pid);}catch(e){}}
 cv.addEventListener("pointerdown",function(e){down(e.clientX,e.clientY,e.pointerId);});
-cv.addEventListener("pointermove",function(e){ if(!dragging)return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw-=dx*0.0032; pitch+=dy*0.0022; pitch=Math.max(-0.9,Math.min(0.9,pitch)); });
+cv.addEventListener("pointermove",function(e){ if(!dragging)return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; yaw-=dx*0.0016; pitch+=dy*0.0011; pitch=Math.max(-0.9,Math.min(0.9,pitch)); });
 ["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){dragging=false;});});
 cv.addEventListener("wheel",function(e){ e.preventDefault(); fov=Math.max(0.55,Math.min(1.9,fov+(e.deltaY>0?0.08:-0.08))); interacted=true; },{passive:false});
 scenes.forEach(function(s,i){
   var img=new Image(); img.crossOrigin="anonymous";
-  img.onload=function(){ var c=document.createElement("canvas"); c.width=img.naturalWidth; c.height=img.naturalHeight; var cx=c.getContext("2d"); cx.drawImage(img,0,0); try{ s.img=cx.getImageData(0,0,c.width,c.height); s.ready=true; }catch(e){ s.img=null; }
-    if(i===0){ fit(); draw(); if(!raf) raf=requestAnimationFrame(loop); } };
+  img.onload=function(){ s.imgEl=img; s.ready=true; if(i===0){ fit(); draw(); if(!raf) raf=requestAnimationFrame(loop); } };
   img.src=s.id;
 });
 window.addEventListener("resize",function(){fit();draw();});
