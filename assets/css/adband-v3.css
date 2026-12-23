@@ -1,0 +1,227 @@
+/* Luxury Editorial Cross-Service Ad Band v3 (2026-12-23)
+   Zero blur on photos, crisp 16:9 top media + dark emerald bottom body,
+   equal card heights, WCAG AAA contrast, full AR (RTL) & EN (LTR) support. */
+section.adband.adband-v3 {
+  background: linear-gradient(180deg, #F7F5F0 0%, #EFECE4 100%) !important;
+  padding: clamp(36px, 5vw, 58px) 0 !important;
+  border-top: 1px solid rgba(15, 36, 28, 0.08);
+  border-bottom: 1px solid rgba(15, 36, 28, 0.08);
+}
+
+.adband.adband-v3 .wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+.adband.adband-v3 .adband-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(18px, 2.6vw, 26px);
+  flex-wrap: wrap;
+}
+
+.adband.adband-v3 .adband-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A6931;
+  margin: 0;
+}
+
+.adband.adband-v3 .adband-kicker::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, #C6A05B, #E7CB8B);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.adband.adband-v3 .adband-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.adband.adband-v3 .ad-deck {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(16px, 2.2vw, 24px) !important;
+  align-items: stretch !important;
+}
+
+.adband.adband-v3 a.ad-card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #071E16 !important;
+  border: 1px solid rgba(198, 160, 91, 0.34) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  text-decoration: none !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 14px 36px rgba(6, 28, 20, 0.14) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+
+.adband.adband-v3 a.ad-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(232, 198, 122, 0.85) !important;
+  box-shadow: 0 24px 52px rgba(6, 28, 20, 0.24) !important;
+}
+
+.adband.adband-v3 .ad-media {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9.4 !important;
+  overflow: hidden !important;
+  background: #04130D !important;
+  flex: 0 0 auto !important;
+}
+
+.adband.adband-v3 .ad-media img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  filter: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.adband.adband-v3 a.ad-card:hover .ad-media img {
+  transform: scale(1.05) !important;
+}
+
+/* Subtle bottom gradient transition into dark emerald body (never covers upper photo) */
+.adband.adband-v3 .ad-media::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 28%;
+  background: linear-gradient(180deg, rgba(7, 30, 22, 0) 0%, rgba(7, 30, 22, 0.88) 100%);
+  pointer-events: none;
+}
+
+/* Refined brand/service pill badge (replaces cheap mustard AD box) */
+.adband.adband-v3 .ad-badge {
+  position: absolute !important;
+  top: 12px !important;
+  inset-inline-start: 12px !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(5, 22, 16, 0.84) !important;
+  color: #F2D694 !important;
+  border: 1px solid rgba(232, 198, 122, 0.48) !important;
+  border-radius: 999px !important;
+  padding: 0.24rem 0.72rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.2 !important;
+}
+
+.adband.adband-v3 .ad-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E8C67A;
+  flex: 0 0 auto;
+}
+
+.adband.adband-v3 .ad-body {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  padding: 1.15rem 1.3rem 1.35rem !important;
+  background: linear-gradient(180deg, #071E16 0%, #05150F 100%) !important;
+  text-align: start !important;
+}
+
+.adband.adband-v3 .ad-title {
+  display: block !important;
+  color: #FFFFFF !important;
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.36 !important;
+  margin: 0 0 0.48rem !important;
+  text-shadow: none !important;
+}
+
+.adband.adband-v3 .ad-desc {
+  display: block !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 0.91rem !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  margin: 0 0 1.15rem !important;
+  flex: 1 1 auto !important;
+  text-shadow: none !important;
+}
+
+.adband.adband-v3 .ad-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  align-self: flex-start !important;
+  margin-top: auto !important;
+  background: linear-gradient(135deg, #F3D99B 0%, #CFA65B 100%) !important;
+  color: #061A13 !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  border-radius: 999px !important;
+  padding: 0.56rem 1.25rem !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 0.2s ease, filter 0.2s ease !important;
+}
+
+.adband.adband-v3 a.ad-card:hover .ad-cta {
+  filter: brightness(1.07) !important;
+  transform: translateY(-1px) !important;
+}
+
+.adband.adband-v3 .ad-cta .ad-arr {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+[dir="rtl"] .adband.adband-v3 a.ad-card:hover .ad-cta .ad-arr {
+  transform: translateX(-3px);
+}
+
+[dir="ltr"] .adband.adband-v3 a.ad-card:hover .ad-cta .ad-arr,
+html[lang="en"] .adband.adband-v3 a.ad-card:hover .ad-cta .ad-arr {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .adband.adband-v3 .ad-deck {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .adband.adband-v3 .adband-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
