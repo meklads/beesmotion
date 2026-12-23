@@ -109,9 +109,9 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .vr-head .lead{margin-bottom:0}
 .vr-stage-wrap{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid rgba(192,156,93,.52);background:#04150e;box-shadow:0 28px 75px rgba(6,31,22,.24)}
-.vr-stage-wrap:fullscreen,.vr-stage-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;max-width:none!important;border-radius:0!important;border:0!important;margin:0!important}
+.vr-stage-wrap:fullscreen,.vr-stage-wrap:-webkit-full-screen,.vr-stage-wrap.is-fs{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;border-radius:0!important;border:0!important;margin:0!important}
 #tour360{width:100%;height:clamp(460px,70vh,700px)!important;background:#04150e;transition:filter .35s ease}
-.vr-stage-wrap:fullscreen #tour360,.vr-stage-wrap:-webkit-full-screen #tour360{height:100vh!important}
+.vr-stage-wrap:fullscreen #tour360,.vr-stage-wrap:-webkit-full-screen #tour360,.vr-stage-wrap.is-fs #tour360{width:100%!important;height:100%!important;max-height:none!important}
 /* Matterport-style cinematic walk-forward transition veil */
 .vr-walk-veil{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(229,200,136,.08) 0%,rgba(4,20,14,.58) 72%,rgba(4,20,14,.86) 100%);transition:opacity .32s cubic-bezier(.4,0,.2,1)}
 .vr-stage-wrap.walking .vr-walk-veil{opacity:1}
@@ -840,17 +840,52 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   document.getElementById("btnZoomIn").addEventListener("click",function(){viewer.setHfov(Math.max(55,viewer.getHfov()-12));});
   document.getElementById("btnZoomOut").addEventListener("click",function(){viewer.setHfov(Math.min(120,viewer.getHfov()+12));});
-  document.getElementById("btnFs").addEventListener("click",function(){
-    var wrap=document.getElementById("vrStageWrap");
-    if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-      if(wrap.requestFullscreen)wrap.requestFullscreen();
-      else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
+  var btnFs=document.getElementById("btnFs");
+  var stageWrap=document.getElementById("vrStageWrap");
+  function enterFallbackFs(){
+    stageWrap.classList.add("is-fs");
+    document.documentElement.style.overflow="hidden";
+    btnFs.classList.add("on");
+    onFsChange();
+  }
+  function exitFallbackFs(){
+    stageWrap.classList.remove("is-fs");
+    document.documentElement.style.overflow="";
+    btnFs.classList.remove("on");
+    onFsChange();
+  }
+  btnFs.addEventListener("click",function(){
+    var inNative=!!(document.fullscreenElement||document.webkitFullscreenElement);
+    var inFallback=stageWrap.classList.contains("is-fs");
+    if(!inNative&&!inFallback){
+      var req=stageWrap.requestFullscreen||stageWrap.webkitRequestFullscreen;
+      if(req){
+        try{
+          var p=req.call(stageWrap);
+          if(p&&typeof p.catch==="function"){p.catch(function(){enterFallbackFs();});}
+          setTimeout(function(){
+            if(!document.fullscreenElement&&!document.webkitFullscreenElement&&!stageWrap.classList.contains("is-fs")){
+              enterFallbackFs();
+            }
+          },180);
+        }catch(e){enterFallbackFs();}
+      }else{
+        enterFallbackFs();
+      }
     }else{
-      if(document.exitFullscreen)document.exitFullscreen();
-      else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+      if(inNative){
+        if(document.exitFullscreen)document.exitFullscreen();
+        else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+      }
+      if(inFallback)exitFallbackFs();
     }
   });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&stageWrap.classList.contains("is-fs"))exitFallbackFs();
+  });
   function onFsChange(){
+    var active=!!(document.fullscreenElement||document.webkitFullscreenElement||stageWrap.classList.contains("is-fs"));
+    btnFs.classList.toggle("on",active);
     setTimeout(function(){try{viewer.resize();}catch(e){}},60);
     setTimeout(function(){try{viewer.resize();}catch(e){}},260);
   }
