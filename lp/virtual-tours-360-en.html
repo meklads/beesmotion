@@ -410,6 +410,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* Gate Executive Enter CTA Pill */
 .vr-enter-btn{position:absolute;bottom:112px;left:50%;transform:translateX(-50%) translateY(8px);z-index:15;display:inline-flex;align-items:center;gap:9px;background:rgba(248,246,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);color:#0b1411;font-size:.86rem;font-weight:700;padding:.55rem 1.35rem;border-radius:999px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .32s ease,transform .32s ease,bottom .28s ease,background .2s ease}
 .vr-enter-btn.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.vr-stage-wrap.gate-on .vr-hint{opacity:0!important;pointer-events:none!important}
 .vr-enter-btn:hover{background:#fff;transform:translateX(-50%) translateY(-2px)}
 .vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:196px}
 @media(max-width:780px){.vr-enter-btn{bottom:86px;font-size:.8rem;padding:.46rem 1.1rem}.vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:176px}}
@@ -1285,7 +1286,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     vrRadar.style.left=m.x+"%";
     vrRadar.style.top=m.y+"%";
     syncStory(id);
-    var bEnt=document.getElementById("btnEnterGate");if(bEnt){bEnt.classList.toggle("on",id==="gate");}
+    var bEnt=document.getElementById("btnEnterGate");if(bEnt){bEnt.classList.toggle("on",id==="gate");}if(vrWrap){vrWrap.classList.toggle("gate-on",id==="gate");}
     preloadAround(idx);
   }
 
