@@ -363,7 +363,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(max-width:520px){.wafloat{inset-inline-end:14px;bottom:14px;height:50px;padding:0 1rem;font-size:.86rem}}
 
 /* VisionOS Left Vertical Rail + Half-Width Compact Scene Pill + Silky Wide 60fps Fountain Pan */
-.vr-live-vid{transform:scale(1.18)!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr-live-vid{transform:scale(1.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .vr-live-vid.on{animation:vrLiveDriftWide 22s ease-in-out infinite alternate!important}
 @keyframes vrLiveDriftWide{0%{transform:scale(1.18) translate3d(-6.8%,0,0)}50%{transform:scale(1.18) translate3d(6.8%,-0.4%,0)}100%{transform:scale(1.18) translate3d(-6.8%,0.3%,0)}}
 .vr-hud-top{position:static!important;pointer-events:none!important}
@@ -540,9 +540,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <div class="vr-caption" id="vrCaption" aria-live="polite"></div>
         <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
         <a class="vr-brand-mark" href="/" target="_blank" rel="noopener" aria-label="Your Logo Here">
-          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24">
-          <div class="vr-brand-cap"><b>Your Logo Here</b></div>
-        </a>
+          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24"></a>
         <div class="vr-hint" id="vrHint">Drag with mouse or finger to explore 360°</div>
 
         <!-- Bottom Filmstrip Dock -->
@@ -1056,7 +1054,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         if(vrWrap) vrWrap.classList.remove("walking");
         try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
         if(LIVE_SCENES[targetId]){setTimeout(function(){startLiveScene(targetId);},560);}
-        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
         if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},560);}
         isTransitioning=false;
       },240);
@@ -1287,8 +1285,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   btnRotate.addEventListener("click",function(){
     isRotating=!isRotating;
     btnRotate.classList.toggle("on",isRotating);
-    if(isRotating) viewer.startAutoRotate(-1.6);
-    else viewer.stopAutoRotate();
+    if(isRotating){stopLiveScene();try{viewer.startAutoRotate(-1.6);}catch(e){}}
+    else{try{viewer.stopAutoRotate();}catch(e){}}
   });
 
   function stopGuided(){

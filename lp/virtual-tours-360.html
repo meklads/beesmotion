@@ -271,12 +271,6 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-film-close:hover{background:var(--gold-2);color:var(--emerald)}
 .vr-film-frame{width:min(960px,100%);aspect-ratio:16/9;max-height:calc(100% - 54px);border-radius:16px;overflow:hidden;border:1.5px solid rgba(229,200,136,.55);background:#000;box-shadow:0 24px 64px rgba(0,0,0,.65)}
 .vr-film-frame iframe{width:100%;height:100%;border:0;display:block}
-  .vr-minimap{display:none}
-  .vr-hud-top{flex-direction:column;align-items:stretch}
-  
-  .vr-tbtn .lbl{display:none}
-  .vr-thumb{flex:0 0 98px;height:56px}
-}
 
 /* Editorial Split Section */
 .split-grid{display:grid;grid-template-columns:1.1fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
@@ -388,7 +382,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .btn-wa:hover{filter:brightness(1.06)}
 
 /* VisionOS Left Vertical Rail + Half-Width Compact Scene Pill + Silky Wide 60fps Fountain Pan */
-.vr-live-vid{transform:scale(1.18)!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr-live-vid{transform:scale(1.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .vr-live-vid.on{animation:vrLiveDriftWide 22s ease-in-out infinite alternate!important}
 @keyframes vrLiveDriftWide{0%{transform:scale(1.18) translate3d(-6.8%,0,0)}50%{transform:scale(1.18) translate3d(6.8%,-0.4%,0)}100%{transform:scale(1.18) translate3d(-6.8%,0.3%,0)}}
 .vr-hud-top{position:static!important;pointer-events:none!important}
@@ -565,9 +559,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         <div class="vr-caption" id="vrCaption" dir="ltr" aria-live="polite"></div>
         <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
         <a class="vr-brand-mark" href="/" target="_blank" rel="noopener" aria-label="مكان شعارك هنا">
-          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24">
-          <div class="vr-brand-cap"><b>مكان شعارك هنا</b></div>
-        </a>
+          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24"></a>
         <!-- Drag Hint -->
         <div class="vr-hint" id="vrHint">اسحب بإصبعك أو الماوس للاستكشاف 360°</div>
 
@@ -1085,7 +1077,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         if(vrWrap) vrWrap.classList.remove("walking");
         try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
         if(LIVE_SCENES[targetId]){setTimeout(function(){startLiveScene(targetId);},560);}
-        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
         if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},560);}
         isTransitioning=false;
       },240);
@@ -1336,8 +1328,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   btnRotate.addEventListener("click",function(){
     isRotating=!isRotating;
     btnRotate.classList.toggle("on",isRotating);
-    if(isRotating) viewer.startAutoRotate(-1.6);
-    else viewer.stopAutoRotate();
+    if(isRotating){stopLiveScene();try{viewer.startAutoRotate(-1.6);}catch(e){}}
+    else{try{viewer.stopAutoRotate();}catch(e){}}
   });
 
   function stopGuided(){
