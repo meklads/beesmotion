@@ -227,9 +227,9 @@ h3{font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600;line-height:1.35}
   .vr-count{min-width:38px;height:24px;font-size:.72rem;padding-inline:6px}
   .vr-scene-meta b{font-size:.86rem}
   .vr-scene-meta span{display:none}
-  .vr-toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 6px;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vr-toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:space-between!important;padding:4px 6px;gap:3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#btnMap,#btnZoomIn,#btnZoomOut,.vr-compass{display:none!important}
   .vr-toolbar::-webkit-scrollbar{display:none}
-  .vr-tbtn{width:36px;height:36px;flex:none}
+  .vr-tbtn{width:34px;height:34px;flex:none}
   .vr-tbtn svg{width:18px;height:18px}
   .vr-compass{width:34px;height:34px;flex:none}
   .vr-live-pill{top:112px;inset-inline-start:10px;font-size:.7rem;padding:.26rem .72rem}
@@ -257,7 +257,7 @@ h3{font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600;line-height:1.35}
 .vr-film-close{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(229,200,136,.5);color:#fff;padding:.4rem 1rem;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
 .vr-film-close:hover{background:var(--gold-2);color:var(--emerald)}
 .vr-film-frame{width:min(960px,100%);aspect-ratio:16/9;max-height:calc(100% - 54px);border-radius:16px;overflow:hidden;border:1.5px solid rgba(229,200,136,.55);background:#000;box-shadow:0 24px 64px rgba(0,0,0,.65)}
-.vr-film-frame iframe{width:100%;height:100%;border:0;display:block}.vr-minimap{display:none}.vr-hud-top{flex-direction:column;align-items:stretch}.vr-toolbar{justify-content:center}.vr-tbtn .lbl{display:none}.vr-thumb{flex:0 0 98px;height:56px}}
+.vr-film-frame iframe{width:100%;height:100%;border:0;display:block}.vr-minimap{display:none}.vr-hud-top{flex-direction:column;align-items:stretch}.vr-tbtn .lbl{display:none}.vr-thumb{flex:0 0 98px;height:56px}}
 
 /* Split, Layers, Film, Roadmap */
 .split-grid{display:grid;grid-template-columns:1.1fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
