@@ -426,13 +426,20 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .vr-ring-lab{bottom:34px!important;font-size:.72rem!important;padding:.22rem .72rem!important;background:rgba(10,16,14,.80)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 6px 16px rgba(0,0,0,.42)!important}
 .vr-ring:hover .vr-ring-lab{background:#f8f6f2!important;color:#0b1411!important}
 
-/* Gate Executive Enter CTA Pill */
-.vr-enter-btn{position:absolute;bottom:112px;left:50%;transform:translateX(-50%) translateY(8px);z-index:15;display:inline-flex;align-items:center;gap:9px;background:rgba(248,246,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);color:#0b1411;font-size:.86rem;font-weight:700;padding:.55rem 1.35rem;border-radius:999px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .32s ease,transform .32s ease,bottom .28s ease,background .2s ease}
-.vr-enter-btn.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.vr-stage-wrap.gate-on .vr-hint{opacity:0!important;pointer-events:none!important}
-.vr-enter-btn:hover{background:#fff;transform:translateX(-50%) translateY(-2px)}
-.vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:196px}
-@media(max-width:780px){.vr-enter-btn{bottom:86px;font-size:.8rem;padding:.46rem 1.1rem}.vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:176px}}
+
+/* True Liquid Glass Transparency Across All VR Overlays + Full-Bleed Mobile + Compact Mobile WhatsApp */
+.vr-toolbar,.vr-scene-badge,.vr-story-card,.vr-strip,.vr-brand-mark,.vr-live-pill,.vr-hint{background:rgba(10,16,14,.30)!important;backdrop-filter:blur(10px) saturate(135%)!important;-webkit-backdrop-filter:blur(10px) saturate(135%)!important;border-color:rgba(255,255,255,.26)!important}
+.vr-caption,.vr-minimap,.vr-toast{background:rgba(10,16,14,.34)!important;backdrop-filter:blur(10px) saturate(135%)!important;-webkit-backdrop-filter:blur(10px) saturate(135%)!important;border-color:rgba(255,255,255,.26)!important}
+.vr-dock{background:linear-gradient(180deg,rgba(6,12,10,0) 0%,rgba(6,12,10,.26) 55%,rgba(6,12,10,.48) 100%)!important}
+.vr-scene-meta b,.vr-sc-title,.vr-sc-body,.vr-sc-kicker,.vr-caption,.vr-live-pill,.vr-mm-head{text-shadow:0 1px 6px rgba(0,0,0,.62)!important}
+body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transform:scale(.8)!important}
+@media(max-width:780px){
+  .vr-stage-wrap{width:100vw!important;margin-inline:calc(50% - 50vw)!important;border-radius:0!important;border-inline:0!important}
+  #tour360{height:82svh!important;min-height:540px!important;max-height:none!important}
+  .wafloat{width:46px!important;height:46px!important;padding:0!important;justify-content:center!important;bottom:14px!important;inset-inline-end:12px!important}
+  .wafloat .wafloat-txt{display:none!important}
+  .wafloat svg{width:22px!important;height:22px!important}
+}
 </style>
 </head>
 <body>
@@ -575,7 +582,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         </aside>
         <div class="vr-caption" id="vrCaption" dir="ltr" aria-live="polite"></div>
         <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
-        <button type="button" class="vr-enter-btn" id="btnEnterGate">ادخل المجمع ←</button>
         <a class="vr-brand-mark" href="/" target="_blank" rel="noopener" aria-label="مكان شعارك هنا">
           <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24"></a>
         <!-- Drag Hint -->
@@ -1323,7 +1329,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     vrRadar.style.left=m.x+"%";
     vrRadar.style.top=m.y+"%";
     syncStory(id);
-    var bEnt=document.getElementById("btnEnterGate");if(bEnt){bEnt.classList.toggle("on",id==="gate");}if(vrWrap){vrWrap.classList.toggle("gate-on",id==="gate");}
     preloadAround(idx);
   }
 
@@ -1333,7 +1338,6 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   viewer.on("scenechange",function(id){syncUI(id);});
   syncUI(curId);
-  var btnEnterGate=document.getElementById("btnEnterGate");if(btnEnterGate){btnEnterGate.addEventListener("click",function(){stopGuided();goTo("axis");});}
   if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId,true);},150);}
 
   /* Live Compass & Mini-Map Radar Cone Animation */
@@ -1430,6 +1434,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   function onFsChange(){
     var active=!!(document.fullscreenElement||document.webkitFullscreenElement||stageWrap.classList.contains("is-fs"));
     btnFs.classList.toggle("on",active);
+    document.body.classList.toggle("vr-fs-on",active);
     setTimeout(function(){try{viewer.resize();}catch(e){}},60);
     setTimeout(function(){try{viewer.resize();}catch(e){}},260);
   }
