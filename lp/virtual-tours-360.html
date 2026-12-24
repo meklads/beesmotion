@@ -386,6 +386,36 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(max-width:520px){.wafloat{inset-inline-end:14px;bottom:14px;height:50px;padding:0 1rem;font-size:.88rem}}
 .btn-wa{background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(22,163,74,.32)}
 .btn-wa:hover{filter:brightness(1.06)}
+
+/* VisionOS Left Vertical Rail + Half-Width Compact Scene Pill + Silky Wide 60fps Fountain Pan */
+.vr-live-vid{transform:scale(1.18)!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vr-live-vid.on{animation:vrLiveDriftWide 22s ease-in-out infinite alternate!important}
+@keyframes vrLiveDriftWide{0%{transform:scale(1.18) translate3d(-6.8%,0,0)}50%{transform:scale(1.18) translate3d(6.8%,-0.4%,0)}100%{transform:scale(1.18) translate3d(-6.8%,0.3%,0)}}
+.vr-hud-top{position:static!important;pointer-events:none!important}
+.vr-scene-badge{position:absolute!important;top:14px!important;right:16px!important;left:auto!important;z-index:15!important;width:max-content!important;max-width:225px!important;padding:.38rem .78rem!important;gap:8px!important;border-radius:999px!important;pointer-events:auto!important}
+.vr-count{min-width:34px!important;height:22px!important;font-size:.71rem!important;padding-inline:7px!important}
+.vr-scene-meta b{font-size:.86rem!important;white-space:nowrap!important}
+.vr-scene-meta span{display:none!important}
+.vr-live-pill{top:56px!important;right:16px!important;left:auto!important;inset-inline-start:auto!important;font-size:.72rem!important;padding:.26rem .78rem!important}
+.vr-minimap{top:92px!important;right:16px!important;left:auto!important;inset-inline-end:auto!important;width:236px!important}
+.vr-toolbar{position:absolute!important;left:14px!important;right:auto!important;top:46%!important;transform:translateY(-50%)!important;z-index:16!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;width:auto!important;padding:6px 5px!important;gap:4px!important;border-radius:999px!important;overflow:visible!important;pointer-events:auto!important}
+.vr-tbtn{width:36px!important;height:36px!important}
+.vr-tbtn svg{width:18px!important;height:18px!important}
+.vr-compass{width:34px!important;height:34px!important}
+.vr-tbtn[data-tip]::after{top:50%!important;left:calc(100% + 10px)!important;transform:translateY(-50%) translateX(-4px)!important}
+.vr-tbtn[data-tip]:hover::after{transform:translateY(-50%) translateX(0)!important}
+.vr-story-card{top:14px!important;left:68px!important;right:auto!important;inset-inline-start:auto!important;width:308px!important;max-height:calc(100% - 138px)!important}
+.vr-brand-mark{bottom:104px!important;right:16px!important;left:auto!important;inset-inline-start:auto!important}
+@media(max-width:780px){
+  .vr-scene-badge{top:10px!important;right:10px!important;max-width:200px!important;padding:.34rem .68rem!important}
+  .vr-live-pill{top:48px!important;right:10px!important}
+  .vr-toolbar{left:10px!important;top:46%!important;padding:5px 4px!important;gap:3px!important;overflow:visible!important}
+  .vr-tbtn{width:33px!important;height:33px!important}
+  .vr-tbtn svg{width:17px!important;height:17px!important}
+  .vr-story-card{top:auto!important;bottom:80px!important;left:54px!important;right:10px!important;width:auto!important;max-height:48%!important}
+  .vr-brand-mark{bottom:80px!important;right:10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -874,7 +904,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var isTransitioning=false;
   var vrWrap=document.getElementById("vrStageWrap");
-  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4"};
+  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4?v=v2-60fps"};
   var vrLivePill=document.getElementById("vrLivePill");
   var vrLiveVid=document.createElement("video");
   vrLiveVid.id="vrLiveVid";vrLiveVid.className="vr-live-vid";
@@ -956,7 +986,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   });
 
   var AUD="/assets/audio/";
-  var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"}};
+  var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v2-69s",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"}};
   var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
   ambAudio.loop=true;ambAudio.preload="none";voAudio.preload="none";
   var btnAudio=document.getElementById("btnAudio");
