@@ -440,6 +440,11 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   .wafloat .wafloat-txt{display:none!important}
   .wafloat svg{width:22px!important;height:22px!important}
 }
+
+/* Silky 1.15s Cinema Dissolve for Gate Arrival -> 8K 360 Panorama */
+.vr-live-vid.gate-once.on{animation:vrGateDrift 8.2s cubic-bezier(.37,0,.63,1) forwards!important}
+@keyframes vrGateDrift{0%{transform:scale(1.04) translate3d(0,0,0)}42%{transform:scale(1.07) translate3d(2.2%,-0.2%,0)}82%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.0) translate3d(0,0,0)}}
+.vr-live-vid.dissolving{transition:opacity 1.15s cubic-bezier(.4,0,.2,1)!important;opacity:0!important}
 </style>
 </head>
 <body>
@@ -929,7 +934,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 
   var isTransitioning=false;
   var vrWrap=document.getElementById("vrStageWrap");
-  var LIVE_SCENES={gate:"/assets/video/rafal-gate-live.mp4?v=v1-8s",fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature",axis:"/assets/video/rafal-axis-live.mp4?v=v1-60fps"};
+  var LIVE_SCENES={gate:"/assets/video/rafal-gate-live.mp4?v=v1-8s",fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature",axis:"/assets/video/rafal-axis-live.mp4?v=v1-60fps",lobby:"/assets/video/rafal-lobby-live.mp4?v=v1-60fps"};
   var ONCE_SCENES={gate:true};
   var vrLivePill=document.getElementById("vrLivePill");
   var vrLiveVid=document.createElement("video");
@@ -939,7 +944,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   var livePauseTimer=null;
   function stopLiveScene(){
     if(livePauseTimer){clearTimeout(livePauseTimer);livePauseTimer=null;}
-    vrLiveVid.classList.remove("on");
+    vrLiveVid.classList.remove("on","gate-once","dissolving");
+    vrLiveVid.ontimeupdate=null;
     if(vrWrap) vrWrap.classList.remove("live-active");
     if(vrLivePill) vrLivePill.classList.remove("on");
     livePauseTimer=setTimeout(function(){try{vrLiveVid.pause();}catch(e){}},260);
@@ -958,9 +964,22 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       vrLiveVid.setAttribute("data-src",src);
       vrLiveVid.src=src;
     }
-    vrLiveVid.loop=!ONCE_SCENES[id];
+    var isOnce=!!ONCE_SCENES[id];
+    vrLiveVid.loop=!isOnce;
+    vrLiveVid.classList.toggle("gate-once",isOnce);
+    vrLiveVid.classList.remove("dissolving");
     vrLiveVid.currentTime=0;
-    vrLiveVid.onended=function(){if(ONCE_SCENES[curId]){stopLiveScene();if(isRotating&&!guidedTimer){try{viewer.startAutoRotate(-1.4);}catch(e){}}}};
+    var dissolveStarted=false;
+    vrLiveVid.ontimeupdate=isOnce?function(){
+      if(!dissolveStarted&&vrLiveVid.duration&&vrLiveVid.currentTime>=vrLiveVid.duration-1.15){
+        dissolveStarted=true;
+        vrLiveVid.classList.add("dissolving");
+        if(vrWrap) vrWrap.classList.remove("live-active");
+        if(vrLivePill) vrLivePill.classList.remove("on");
+        if(isRotating&&!guidedTimer){try{viewer.startAutoRotate(-0.9);}catch(e){}}
+      }
+    }:null;
+    vrLiveVid.onended=function(){if(ONCE_SCENES[curId]){stopLiveScene();if(isRotating&&!guidedTimer){try{viewer.startAutoRotate(-1.2);}catch(e){}}}};
     var p=vrLiveVid.play();
     if(p&&typeof p.then==="function"){
       p.then(function(){
@@ -983,7 +1002,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     openoffice:{k:"07 / 08 · بيئة العمل المفتوحة",b:"مساحات مكتبية مرنة مصمّمة لفرق العمل التنفيذية مع قاعات اجتماعات زجاجية وإطلالات بانورامية مباشرة على الحدائق الداخلية.",t:["تصميم مرن","إطلالة حدائق","قاعات زجاجية"]},
     office:{k:"08 / 08 · الجناح التنفيذي",b:"مكتب قيادي هادئ بتشطيبات خشبية مصمّمة خصيصًا، إضاءة طبيعية متوازنة، ومنطقة اجتماعات خاصة تعكس الفخامة العملية للمشروع.",t:["تشطيب خشبي","اجتماعات خاصة","إضاءة طبيعية"]}
   };
-  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions — Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”"};
+  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions — Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”",lobby:"“Step inside the Main Reception Lobby — a serene hospitality entrance finished in honed travertine stone, warm fluted oak timber, and soft architectural lighting designed to welcome executive guests and investors.”"};
   var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
   var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
   var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
@@ -1017,7 +1036,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   });
 
   var AUD="/assets/audio/";
-  var AUDIO_SCENES={gate:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-gate-vo-en.mp3?v=v1"},fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"}};
+  var AUDIO_SCENES={gate:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-gate-vo-en.mp3?v=v1"},fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"},lobby:{amb:AUD+"rafal-lobby-ambient.mp3?v=v1",vo:AUD+"rafal-lobby-vo-en.mp3?v=v1"}};
   var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
   ambAudio.loop=true;ambAudio.preload="none";voAudio.preload="none";
   var btnAudio=document.getElementById("btnAudio");
@@ -1154,7 +1173,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       ]
     },
     gate:{
-      panorama:IMG+"rafal-gate-pano"+PANO_SUF,pitch:-4,yaw:0,hfov:100,
+      panorama:IMG+"rafal-gate-pano"+PANO_SUF,pitch:-4,yaw:-6,hfov:104,
       hotSpots:[
         makeWalkSpot({pitch:-22,yaw:-3,text:"تقدّم إلى محور اللاندسكيب",sceneId:"axis"}),
         makeWalkSpot({pitch:-20,yaw:-28,text:"واجهة المبنى المكتبي",sceneId:"building"}),
