@@ -140,13 +140,42 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-scene-meta span{display:block;font-size:.76rem;color:rgba(255,255,255,.72);line-height:1.3}
 
 /* Top-Left Pro VR Controls Pill */
-.vr-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;background:rgba(5,22,16,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 7px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
-.vr-tbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:#fff;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
-.vr-tbtn:hover{background:rgba(255,255,255,.12)}
-.vr-tbtn.on{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--emerald);font-weight:700}
-.vr-tbtn svg{width:15px;height:15px;flex:none}
-.vr-compass{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(229,200,136,.42);background:rgba(255,255,255,.06);position:relative}
-.vr-compass-needle{width:18px;height:18px;transition:transform .08s linear}
+.vr-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;background:rgba(5,22,16,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(229,200,136,.28);border-radius:999px;padding:5px 7px;box-shadow:0 12px 32px rgba(0,0,0,.42)}
+.vr-tbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid transparent;background:transparent;color:#fff;font-size:1.12rem;font-weight:600;cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .18s ease}
+.vr-tbtn:hover{background:rgba(255,255,255,.13);border-color:rgba(229,200,136,.38);transform:translateY(-1px)}
+.vr-tbtn.on{background:linear-gradient(135deg,#e5c888,#c09c5d);color:#061f16;box-shadow:0 6px 18px rgba(229,200,136,.32)}
+.vr-tbtn svg{width:20px;height:20px;flex:none}
+.vr-tbtn[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(-4px);background:rgba(5,22,16,.95);border:1px solid rgba(229,200,136,.48);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:0 8px 22px rgba(0,0,0,.45);z-index:30}
+.vr-tbtn[data-tip]:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.vr-eq{display:none;align-items:flex-end;gap:2.5px;height:15px}
+.vr-eq i{display:block;width:2.5px;border-radius:2px;background:#061f16;animation:vrEq .9s ease-in-out infinite}
+.vr-eq i:nth-child(1){height:7px;animation-delay:0s}
+.vr-eq i:nth-child(2){height:14px;animation-delay:.2s}
+.vr-eq i:nth-child(3){height:9px;animation-delay:.4s}
+@keyframes vrEq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.vr-tbtn.on .vr-eq{display:inline-flex}
+.vr-tbtn.on .vr-ico-aud{display:none}
+.vr-compass{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(229,200,136,.42);background:rgba(255,255,255,.06);position:relative}
+.vr-compass-needle{width:19px;height:19px;transition:transform .08s linear}
+.vr-stage-wrap #tour360 .pnlm-render-container,.vr-stage-wrap .vr-live-vid{transition:filter .75s ease,opacity .32s ease}
+.vr-stage-wrap.golden-hour #tour360 .pnlm-render-container,.vr-stage-wrap.golden-hour .vr-live-vid{filter:sepia(.26) saturate(1.32) contrast(1.06) brightness(.92) hue-rotate(-9deg)}
+.vr-golden-veil{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 12%,rgba(255,186,92,.32) 0%,rgba(218,128,44,.14) 45%,rgba(12,24,18,.22) 100%);mix-blend-mode:soft-light;transition:opacity .75s ease}
+.vr-stage-wrap.golden-hour .vr-golden-veil{opacity:1}
+.vr-story-card{position:absolute;top:116px;inset-inline-start:16px;z-index:14;width:326px;max-width:calc(100% - 32px);max-height:calc(100% - 252px);overflow-y:auto;background:rgba(5,22,16,.72);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(229,200,136,.46);border-radius:18px;padding:18px 18px 16px;color:#fff;box-shadow:0 22px 54px rgba(0,0,0,.48);opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .26s ease,transform .26s ease}
+.vr-story-card.open{opacity:1;transform:none;pointer-events:auto}
+.vr-sc-close{position:absolute;top:11px;right:11px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(229,200,136,.38);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.vr-sc-close:hover{background:#e5c888;color:#061f16;transform:rotate(90deg)}
+.vr-sc-kicker{display:block;font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e5c888;margin-bottom:5px;padding-right:30px}
+.vr-sc-title{font-size:1.06rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3;padding-right:26px}
+.vr-sc-body{font-size:.82rem;line-height:1.68;color:rgba(255,255,255,.88);margin-bottom:12px}
+.vr-sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vr-sc-tags span{font-size:.7rem;font-weight:600;color:#e5c888;background:rgba(229,200,136,.12);border:1px solid rgba(229,200,136,.32);padding:3px 9px;border-radius:999px}
+.vr-sc-cta{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#e5c888;text-decoration:none;border:0;background:transparent;padding:0;cursor:pointer;transition:opacity .2s}
+.vr-sc-cta:hover{opacity:.82;text-decoration:underline}
+.vr-caption{position:absolute;bottom:106px;left:50%;transform:translateX(-50%) translateY(6px);z-index:13;max-width:min(620px,calc(100% - 32px));background:rgba(4,16,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(229,200,136,.38);color:rgba(255,255,255,.95);font-size:.82rem;font-weight:500;line-height:1.5;padding:7px 16px;border-radius:999px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.vr-caption.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.vr-toast{position:absolute;top:76px;left:50%;transform:translateX(-50%) translateY(-6px);z-index:26;background:rgba(5,22,16,.94);border:1px solid #e5c888;color:#e5c888;font-size:.78rem;font-weight:700;padding:6px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.vr-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Interactive Masterplan Mini-Map Radar */
 .vr-minimap{position:absolute;top:76px;inset-inline-end:16px;z-index:12;width:270px;background:rgba(5,22,16,.92);backdrop-filter:blur(12px);border:1px solid rgba(229,200,136,.48);border-radius:16px;padding:8px;box-shadow:0 18px 46px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease}
@@ -182,11 +211,10 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 /* Drag Hint */
 .vr-hint{position:absolute;bottom:112px;left:50%;transform:translateX(-50%);z-index:10;background:rgba(5,22,16,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.82rem;font-weight:600;padding:.38rem 1rem;border-radius:999px;pointer-events:none;transition:opacity .45s ease}
 .vr-brand-mark{position:absolute;bottom:104px;inset-inline-start:16px;z-index:11;display:flex;align-items:center;gap:10px;background:rgba(5,22,16,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(229,200,136,.48);border-radius:14px;padding:7px 13px;box-shadow:0 12px 30px rgba(0,0,0,.42);pointer-events:none}
-.vr-brand-mark img{height:26px;width:auto;display:block;object-fit:contain}
-.vr-brand-cap{display:flex;flex-direction:column;gap:1px;border-inline-start:1px solid rgba(229,200,136,.32);padding-inline-start:10px}
-.vr-brand-cap b{font-size:.7rem;font-weight:700;color:#e5c888;line-height:1.2;white-space:nowrap}
-.vr-brand-cap span{font-size:.63rem;color:rgba(255,255,255,.74);line-height:1.2;white-space:nowrap}
-@media(max-width:640px){.vr-brand-mark{bottom:90px;inset-inline-start:10px;padding:5px 9px;gap:7px}.vr-brand-mark img{height:20px}.vr-brand-cap{display:none}}
+.vr-brand-mark img{height:24px;width:auto;display:block;object-fit:contain}
+.vr-brand-cap{border-inline-start:1px solid rgba(229,200,136,.34);padding-inline-start:10px}
+.vr-brand-cap b{font-size:.72rem;font-weight:700;color:#e5c888;line-height:1.2;white-space:nowrap}
+@media(max-width:640px){.vr-brand-mark{bottom:90px;inset-inline-start:10px;padding:5px 9px;gap:7px}.vr-brand-mark img{height:19px}.vr-brand-cap{display:none}.vr-tbtn{width:36px;height:36px}.vr-tbtn svg{width:18px;height:18px}.vr-story-card{top:106px;width:calc(100% - 24px);inset-inline-start:12px}}
 
 /* Bottom Visual Filmstrip Dock */
 .vr-dock{position:absolute;inset-inline:0;bottom:0;z-index:12;background:linear-gradient(180deg,rgba(4,18,13,0) 0%,rgba(4,18,13,.88) 38%,rgba(4,18,13,.96) 100%);padding:18px 14px 12px;display:flex;align-items:center;gap:10px}
@@ -403,30 +431,35 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           </div>
 
           <div class="vr-toolbar" role="toolbar" aria-label="أدوات الجولة الافتراضية">
-            <button type="button" class="vr-tbtn" id="btnFilm" title="شاهد فيلم المشروع ثلاثي الأبعاد داخل الجولة">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
-              <span class="lbl">شاهد الفيلم</span>
+            <button type="button" class="vr-tbtn" id="btnStory" data-tip="بطاقة المحطة المعمارية" aria-label="بطاقة المحطة المعمارية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z"/><path d="M14 3v5h5"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
             </button>
-            <button type="button" class="vr-tbtn" id="btnAudio" title="تشغيل أو كتم الصوت والتعليق الإنجليزي للمحطة">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span class="lbl">صوت المحطة</span>
+            <button type="button" class="vr-tbtn" id="btnFilm" data-tip="شاهد الفيلم" aria-label="شاهد الفيلم">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><polygon points="10 9 15.5 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
             </button>
-            <button type="button" class="vr-tbtn" id="btnGuided" title="جولة تلقائية بين المحطات">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              <span class="lbl">جولة تلقائية</span>
+            <button type="button" class="vr-tbtn" id="btnAudio" data-tip="صوت المحطة" aria-label="صوت المحطة">
+              <svg class="vr-ico-aud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span class="vr-eq" aria-hidden="true"><i></i><i></i><i></i></span>
             </button>
-            <button type="button" class="vr-tbtn" id="btnRotate" title="تشغيل أو إيقاف الدوران">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-              <span class="lbl">دوران</span>
+            <button type="button" class="vr-tbtn" id="btnLight" data-tip="الساعة الذهبية" aria-label="الساعة الذهبية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg>
             </button>
-            <button type="button" class="vr-tbtn on" id="btnMap" title="إظهار أو إخفاء خريطة المخطط">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-              <span class="lbl">الخريطة</span>
+            <button type="button" class="vr-tbtn" id="btnGuided" data-tip="جولة تلقائية" aria-label="جولة تلقائية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
             </button>
-            <button type="button" class="vr-tbtn" id="btnZoomIn" title="تكبير">+</button>
-            <button type="button" class="vr-tbtn" id="btnZoomOut" title="تصغير">−</button>
-            <button type="button" class="vr-tbtn" id="btnFs" title="ملء الشاشة">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <button type="button" class="vr-tbtn" id="btnRotate" data-tip="دوران 360°" aria-label="دوران 360°">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
+            <button type="button" class="vr-tbtn on" id="btnMap" data-tip="الخريطة التفاعلية" aria-label="الخريطة التفاعلية">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </button>
+            <button type="button" class="vr-tbtn" id="btnShare" data-tip="مشاركة رابط المحطة" aria-label="مشاركة رابط المحطة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+            <button type="button" class="vr-tbtn" id="btnZoomIn" data-tip="تكبير" aria-label="تكبير">+</button>
+            <button type="button" class="vr-tbtn" id="btnZoomOut" data-tip="تصغير" aria-label="تصغير">−</button>
+            <button type="button" class="vr-tbtn" id="btnFs" data-tip="ملء الشاشة" aria-label="ملء الشاشة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
             </button>
             <div class="vr-compass" title="البوصلة الحية">
               <svg class="vr-compass-needle" id="vrCompass" viewBox="0 0 24 24">
@@ -449,9 +482,20 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           </div>
         </div>
 
-        <div class="vr-brand-mark" aria-label="مكان شعار مشروعك">
-          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="26">
-          <div class="vr-brand-cap"><b>مكان شعار مشروعك</b><span>واجهة مخصّصة بهويتك</span></div>
+        <div class="vr-golden-veil" aria-hidden="true"></div>
+        <aside class="vr-story-card" id="vrStoryCard" aria-label="بطاقة المحطة المعمارية">
+          <button type="button" class="vr-sc-close" id="btnStoryClose" aria-label="إغلاق البطاقة">✕</button>
+          <span class="vr-sc-kicker" id="vrScKicker"></span>
+          <h3 class="vr-sc-title" id="vrScTitle"></h3>
+          <p class="vr-sc-body" id="vrScBody"></p>
+          <div class="vr-sc-tags" id="vrScTags"></div>
+          <a class="vr-sc-cta" href="#request">اطلب جولة مماثلة لمشروعك ←</a>
+        </aside>
+        <div class="vr-caption" id="vrCaption" aria-live="polite"></div>
+        <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
+        <div class="vr-brand-mark" aria-label="مكان شعارك هنا">
+          <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24">
+          <div class="vr-brand-cap"><b>مكان شعارك هنا</b></div>
         </div>
         <!-- Drag Hint -->
         <div class="vr-hint" id="vrHint">اسحب بإصبعك أو الماوس للاستكشاف 360°</div>
@@ -836,6 +880,49 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     }
   }
 
+  var STORY={
+    aerial:{k:"01 / 08 · الرؤية الشاملة",b:"نظرة جوية تكشف تكامل الأجنحة المكتبية مع الممرات الخضراء والساحة المائية المركزية، بتوزيع معماري يوازن بين الخصوصية والانفتاح على الطبيعة.",t:["مخطط متكامل","مساحات خضراء","أجنحة مكتبية"]},
+    gate:{k:"02 / 08 · المدخل التنفيذي",b:"بوابة دخول محكومة بتصميم عصري يجمع بين كسوة حجر الترافرتين الدافئ والإطارات المعدنية الداكنة، لتمنح الزائر انطباعًا فندقيًا منذ اللحظة الأولى.",t:["تحكم أمني ذكي","حجر ترافرتين","مدخل تنفيذي"]},
+    axis:{k:"03 / 08 · محور اللاندسكيب",b:"ممر مشاة مظلّل تصطف على جانبيه أشجار النخيل والجاكرندا البنفسجية، يربط البوابة الرئيسية بالساحة المركزية في تجربة بصرية هادئة ومنعشة.",t:["أشجار الجاكرندا","ممرات حجرية","إضاءة ليلية"]},
+    fountain:{k:"04 / 08 · القلب المعماري",b:"ساحة النافورة المركزية التي تلتقي حولها جميع الأجنحة المكتبية؛ تجمع بين صوت الماء الهادئ، الجلسات الخشبية المظلّلة، وتناغم الواجهات الزجاجية.",t:["نافورة مركزية","جلسات مظلّلة","مشهد حيّ بالصوت"]},
+    building:{k:"05 / 08 · الواجهات المعمارية",b:"معالجة معمارية راقية تمزج الترافرتين الطبيعي مع الشرائح الخشبية الدافئة والواجهات الزجاجية العازلة التي تغمر المكاتب بضوء النهار الطبيعي.",t:["شرائح خشبية","زجاج عازل","ترافرتين طبيعي"]},
+    lobby:{k:"06 / 08 · بهو الاستقبال",b:"فضاء استقبال فندقي بارتفاع مزدوج، أرضيات رخام مصقول، وجدران خشبية دافئة تمنح ضيوف الشركات والمستثمرين حضورًا يليق بالعلامات الكبرى.",t:["ارتفاع مزدوج","رخام فاخر","استقبال فندقي"]},
+    openoffice:{k:"07 / 08 · بيئة العمل المفتوحة",b:"مساحات مكتبية مرنة مصمّمة لفرق العمل التنفيذية مع قاعات اجتماعات زجاجية وإطلالات بانورامية مباشرة على الحدائق الداخلية.",t:["تصميم مرن","إطلالة حدائق","قاعات زجاجية"]},
+    office:{k:"08 / 08 · الجناح التنفيذي",b:"مكتب قيادي هادئ بتشطيبات خشبية مصمّمة خصيصًا، إضاءة طبيعية متوازنة، ومنطقة اجتماعات خاصة تعكس الفخامة العملية للمشروع.",t:["تشطيب خشبي","اجتماعات خاصة","إضاءة طبيعية"]}
+  };
+  var VO_CAPTIONS={fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”"};
+  var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
+  var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
+  var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
+  var toastTimer=null;
+  function showToast(txt){if(!vrToast)return;vrToast.textContent=txt;vrToast.classList.add("on");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){vrToast.classList.remove("on");},2400);}
+  function syncStory(id){
+    var m=META.find(function(x){return x.id===id;});var s=STORY[id];
+    if(!s||!m)return;
+    if(vrScKicker)vrScKicker.textContent=s.k;
+    if(vrScTitle)vrScTitle.textContent=m.title;
+    if(vrScBody)vrScBody.textContent=s.b;
+    if(vrScTags)vrScTags.innerHTML=s.t.map(function(x){return"<span>"+x+"</span>";}).join("");
+  }
+  function setStoryOpen(on){
+    if(vrStoryCard)vrStoryCard.classList.toggle("open",on);
+    if(btnStory)btnStory.classList.toggle("on",on);
+  }
+  if(btnStory)btnStory.addEventListener("click",function(){setStoryOpen(!(vrStoryCard&&vrStoryCard.classList.contains("open")));});
+  if(btnStoryClose)btnStoryClose.addEventListener("click",function(){setStoryOpen(false);});
+  if(btnLight)btnLight.addEventListener("click",function(){
+    var on=vrWrap&&vrWrap.classList.toggle("golden-hour");
+    btnLight.classList.toggle("on",!!on);
+    showToast(on?"تم تفعيل إضاءة الساعة الذهبية ✨":"العودة لإضاءة النهار الطبيعي ☀️");
+  });
+  if(btnShare)btnShare.addEventListener("click",function(){
+    try{history.replaceState(null,"","#"+curId);}catch(e){}
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).catch(function(){});}
+    var m=META.find(function(x){return x.id===curId;});
+    showToast("تم نسخ رابط محطة: "+(m?m.title:curId));
+  });
+
   var AUD="/assets/audio/";
   var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3",vo:AUD+"rafal-fountain-vo-en.mp3"}};
   var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
@@ -851,9 +938,11 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       if(i>=steps){clearInterval(duckRaf);duckRaf=null;}
     },25);
   }
+  function hideCaption(){if(vrCaption)vrCaption.classList.remove("on");}
   function stopSceneAudio(){
     if(voStartTimer){clearTimeout(voStartTimer);voStartTimer=null;}
     if(duckRaf){clearInterval(duckRaf);duckRaf=null;}
+    hideCaption();
     try{voAudio.pause();voAudio.currentTime=0;}catch(e){}
     try{ambAudio.pause();}catch(e){}
   }
@@ -868,12 +957,13 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     if(cfg.vo){
       if(voAudio.getAttribute("data-src")!==cfg.vo){voAudio.setAttribute("data-src",cfg.vo);voAudio.src=cfg.vo;}
       voAudio.volume=0.98;
-      voAudio.onended=function(){if(audioEnabled&&curId===id){rampVol(ambAudio,0.72,800);}};
+      voAudio.onended=function(){hideCaption();if(audioEnabled&&curId===id){rampVol(ambAudio,0.72,800);}};
       voStartTimer=setTimeout(function(){
         if(!audioEnabled||curId!==id) return;
         rampVol(ambAudio,0.20,450);
+        if(vrCaption&&VO_CAPTIONS[id]){vrCaption.textContent=VO_CAPTIONS[id];vrCaption.classList.add("on");if(vrHint)vrHint.style.opacity="0";}
         var pv=voAudio.play();
-        if(pv&&pv.catch){pv.catch(function(){rampVol(ambAudio,0.72,450);});}
+        if(pv&&pv.catch){pv.catch(function(){hideCaption();rampVol(ambAudio,0.72,450);});}
       },650);
     }
   }
@@ -1033,7 +1123,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var viewer=pannellum.viewer("tour360",{
     default:{
-      firstScene:"gate",
+      firstScene:(function(){var h=(location.hash||"").replace("#","");return scenes[h]?h:"gate";})(),
       autoLoad:true,
       sceneFadeDuration:650,
       autoRotate:-1.2,
@@ -1048,7 +1138,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     scenes:scenes
   });
 
-  var curId="gate",isRotating=true,guidedTimer=null;
+  var curId=(function(){var h=(location.hash||"").replace("#","");return scenes[h]?h:"gate";})(),isRotating=true,guidedTimer=null;
   var vrTitle=document.getElementById("vrTitle");
   var vrSub=document.getElementById("vrSub");
   var vrCount=document.getElementById("vrCount");
@@ -1106,6 +1196,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     }
     vrRadar.style.left=m.x+"%";
     vrRadar.style.top=m.y+"%";
+    syncStory(id);
     preloadAround(idx);
   }
 
@@ -1115,6 +1206,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   viewer.on("scenechange",function(id){syncUI(id);});
   syncUI(curId);
+  if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId);},800);}
 
   /* Live Compass & Mini-Map Radar Cone Animation */
   function tickCompass(){
