@@ -121,8 +121,9 @@ h3{font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600;line-height:1.35}
 .pnlm-controls-container{display:none!important}
 .pnlm-load-box{background:rgba(6,31,22,.92)!important;border:1px solid rgba(192,156,93,.45)!important;border-radius:16px!important}
 .pnlm-hotspot-base{left:0!important;top:0!important;z-index:2!important}
-.vr-live-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0;transition:opacity .32s ease}
-.vr-live-vid.on{opacity:1}
+.vr-live-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0;transform:scale(1.08);transition:opacity .32s ease;will-change:transform,opacity}
+.vr-live-vid.on{opacity:1;animation:vrLiveDrift 14s ease-in-out infinite alternate}
+@keyframes vrLiveDrift{0%{transform:scale(1.09) translate3d(-2.8%,0,0)}50%{transform:scale(1.07) translate3d(2.8%,-0.6%,0)}100%{transform:scale(1.09) translate3d(-2.2%,0.4%,0)}}
 .vr-live-pill{position:absolute;top:76px;inset-inline-start:16px;z-index:12;display:inline-flex;align-items:center;gap:8px;background:rgba(5,22,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(52,211,153,.55);border-radius:999px;padding:.34rem .9rem;color:#fff;font-size:.76rem;font-weight:700;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease}
 .vr-live-pill.on{opacity:1;transform:none}
 .vr-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:vrLiveDot 1.4s ease-in-out infinite}
