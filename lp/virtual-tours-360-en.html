@@ -406,6 +406,13 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .vr-ring-floor::after{inset:10px!important;background:rgba(255,255,255,.92)!important;box-shadow:none!important}
 .vr-ring-lab{bottom:34px!important;font-size:.72rem!important;padding:.22rem .72rem!important;background:rgba(10,16,14,.80)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 6px 16px rgba(0,0,0,.42)!important}
 .vr-ring:hover .vr-ring-lab{background:#f8f6f2!important;color:#0b1411!important}
+
+/* Gate Executive Enter CTA Pill */
+.vr-enter-btn{position:absolute;bottom:112px;left:50%;transform:translateX(-50%) translateY(8px);z-index:15;display:inline-flex;align-items:center;gap:9px;background:rgba(248,246,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);color:#0b1411;font-size:.86rem;font-weight:700;padding:.55rem 1.35rem;border-radius:999px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .32s ease,transform .32s ease,bottom .28s ease,background .2s ease}
+.vr-enter-btn.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.vr-enter-btn:hover{background:#fff;transform:translateX(-50%) translateY(-2px)}
+.vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:164px}
+@media(max-width:780px){.vr-enter-btn{bottom:86px;font-size:.8rem;padding:.46rem 1.1rem}.vr-stage-wrap.cap-on .vr-enter-btn.on{bottom:146px}}
 </style>
 </head>
 <body>
@@ -548,6 +555,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
         </aside>
         <div class="vr-caption" id="vrCaption" aria-live="polite"></div>
         <div class="vr-toast" id="vrToast" role="status" aria-live="polite"></div>
+        <button type="button" class="vr-enter-btn" id="btnEnterGate">Enter Compound →</button>
         <a class="vr-brand-mark" href="/" target="_blank" rel="noopener" aria-label="Your Logo Here">
           <img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion" width="70" height="24"></a>
         <div class="vr-hint" id="vrHint">Drag with mouse or finger to explore 360°</div>
@@ -893,7 +901,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var isTransitioning=false;
   var vrWrap=document.getElementById("vrStageWrap");
-  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature",axis:"/assets/video/rafal-axis-live.mp4?v=v1-60fps"};
+  var LIVE_SCENES={gate:"/assets/video/rafal-gate-live.mp4?v=v1-8s",fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature",axis:"/assets/video/rafal-axis-live.mp4?v=v1-60fps"};
+  var ONCE_SCENES={gate:true};
   var vrLivePill=document.getElementById("vrLivePill");
   var vrLiveVid=document.createElement("video");
   vrLiveVid.id="vrLiveVid";vrLiveVid.className="vr-live-vid";
@@ -921,6 +930,9 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       vrLiveVid.setAttribute("data-src",src);
       vrLiveVid.src=src;
     }
+    vrLiveVid.loop=!ONCE_SCENES[id];
+    vrLiveVid.currentTime=0;
+    vrLiveVid.onended=function(){if(ONCE_SCENES[curId]){stopLiveScene();if(isRotating&&!guidedTimer){try{viewer.startAutoRotate(-1.4);}catch(e){}}}};
     var p=vrLiveVid.play();
     if(p&&typeof p.then==="function"){
       p.then(function(){
@@ -943,7 +955,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     openoffice:{k:"07 / 08 · OPEN WORKSPACES",b:"Flexible executive floorplates with glass-partitioned meeting suites and uninterrupted panoramic views across the landscaped gardens.",t:["Flexible Floorplate","Garden Views","Glass Meeting Suites"]},
     office:{k:"08 / 08 · EXECUTIVE SUITE",b:"A serene leadership suite finished in bespoke architectural millwork, balanced ambient daylight, and a private lounge tailored for high-level decision making.",t:["Bespoke Millwork","Private Lounge","Ambient Daylight"]}
   };
-  var VO_CAPTIONS={fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”"};
+  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions — Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”"};
   var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
   var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
   var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
@@ -977,7 +989,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   });
 
   var AUD="/assets/audio/";
-  var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"}};
+  var AUDIO_SCENES={gate:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-gate-vo-en.mp3?v=v1"},fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"}};
   var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
   ambAudio.loop=true;ambAudio.preload="none";voAudio.preload="none";
   var btnAudio=document.getElementById("btnAudio");
@@ -991,7 +1003,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       if(i>=steps){clearInterval(duckRaf);duckRaf=null;}
     },25);
   }
-  function hideCaption(){if(vrCaption)vrCaption.classList.remove("on");}
+  function hideCaption(){if(vrCaption)vrCaption.classList.remove("on");if(vrWrap)vrWrap.classList.remove("cap-on");}
   function stopSceneAudio(){
     if(voStartTimer){clearTimeout(voStartTimer);voStartTimer=null;}
     if(duckRaf){clearInterval(duckRaf);duckRaf=null;}
@@ -1014,7 +1026,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       voStartTimer=setTimeout(function(){
         if(!audioEnabled||curId!==id) return;
         rampVol(ambAudio,0.20,450);
-        if(vrCaption&&VO_CAPTIONS[id]){vrCaption.textContent=VO_CAPTIONS[id];vrCaption.classList.add("on");if(vrHint)vrHint.style.opacity="0";}
+        if(vrCaption&&VO_CAPTIONS[id]){vrCaption.textContent=VO_CAPTIONS[id];vrCaption.classList.add("on");if(vrWrap)vrWrap.classList.add("cap-on");if(vrHint)vrHint.style.opacity="0";}
         var pv=voAudio.play();
         if(pv&&pv.catch){pv.catch(function(){hideCaption();rampVol(ambAudio,0.72,450);});}
       },650);
@@ -1270,13 +1282,15 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     vrRadar.style.left=m.x+"%";
     vrRadar.style.top=m.y+"%";
     syncStory(id);
+    var bEnt=document.getElementById("btnEnterGate");if(bEnt){bEnt.classList.toggle("on",id==="gate");}
     preloadAround(idx);
   }
 
   function goTo(id){walkToScene(id);}
   viewer.on("scenechange",function(id){syncUI(id);});
   syncUI(curId);
-  if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId);},800);}
+  var btnEnterGate=document.getElementById("btnEnterGate");if(btnEnterGate){btnEnterGate.addEventListener("click",function(){stopGuided();goTo("axis");});}
+  if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId);},600);}
 
   function tickCompass(){
     try{
