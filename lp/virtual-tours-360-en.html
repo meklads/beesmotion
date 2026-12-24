@@ -397,6 +397,15 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .vr-tbtn-wa{color:#4ade80!important}
 .vr-tbtn-wa:hover{background:rgba(37,211,102,.22)!important;border-color:rgba(74,222,128,.55)!important;color:#86efac!important}
 @media(max-width:780px){.vr-tbtn{width:31px!important;height:31px!important}.vr-tbtn svg{width:16px!important;height:16px!important}}
+
+/* Ground-Anchored 3D Floor Hotspots (Zero Floating, Hidden During Living Pan) */
+.pnlm-hotspot-base{transition:opacity .35s ease}
+.vr-stage-wrap.live-active .pnlm-hotspot-base{opacity:0!important;pointer-events:none!important}
+.vr-ring-chev{display:none!important}
+.vr-ring-floor{width:42px!important;height:42px!important;margin:-21px 0 0 -21px!important;border:2px solid rgba(255,255,255,.92)!important;background:radial-gradient(circle,rgba(255,255,255,.32) 0%,rgba(10,16,14,.38) 68%,transparent 100%)!important;transform:perspective(170px) rotateX(70deg)!important;box-shadow:0 2px 10px rgba(0,0,0,.45)!important;animation:none!important}
+.vr-ring-floor::after{inset:10px!important;background:rgba(255,255,255,.92)!important;box-shadow:none!important}
+.vr-ring-lab{bottom:34px!important;font-size:.72rem!important;padding:.22rem .72rem!important;background:rgba(10,16,14,.80)!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:0 6px 16px rgba(0,0,0,.42)!important}
+.vr-ring:hover .vr-ring-lab{background:#f8f6f2!important;color:#0b1411!important}
 </style>
 </head>
 <body>
@@ -884,7 +893,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var isTransitioning=false;
   var vrWrap=document.getElementById("vrStageWrap");
-  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature"};
+  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4?v=v4-nature",axis:"/assets/video/rafal-axis-live.mp4?v=v1-60fps"};
   var vrLivePill=document.getElementById("vrLivePill");
   var vrLiveVid=document.createElement("video");
   vrLiveVid.id="vrLiveVid";vrLiveVid.className="vr-live-vid";
@@ -894,6 +903,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   function stopLiveScene(){
     if(livePauseTimer){clearTimeout(livePauseTimer);livePauseTimer=null;}
     vrLiveVid.classList.remove("on");
+    if(vrWrap) vrWrap.classList.remove("live-active");
     if(vrLivePill) vrLivePill.classList.remove("on");
     livePauseTimer=setTimeout(function(){try{vrLiveVid.pause();}catch(e){}},260);
   }
@@ -916,6 +926,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       p.then(function(){
         if(curId===id&&!isTransitioning){
           vrLiveVid.classList.add("on");
+          if(vrWrap) vrWrap.classList.add("live-active");
           if(vrLivePill) vrLivePill.classList.add("on");
         }
       }).catch(function(){});
@@ -932,7 +943,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     openoffice:{k:"07 / 08 · OPEN WORKSPACES",b:"Flexible executive floorplates with glass-partitioned meeting suites and uninterrupted panoramic views across the landscaped gardens.",t:["Flexible Floorplate","Garden Views","Glass Meeting Suites"]},
     office:{k:"08 / 08 · EXECUTIVE SUITE",b:"A serene leadership suite finished in bespoke architectural millwork, balanced ambient daylight, and a private lounge tailored for high-level decision making.",t:["Bespoke Millwork","Private Lounge","Ambient Daylight"]}
   };
-  var VO_CAPTIONS={fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”"};
+  var VO_CAPTIONS={fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”"};
   var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
   var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
   var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
@@ -966,7 +977,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   });
 
   var AUD="/assets/audio/";
-  var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"}};
+  var AUDIO_SCENES={fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"}};
   var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
   ambAudio.loop=true;ambAudio.preload="none";voAudio.preload="none";
   var btnAudio=document.getElementById("btnAudio");
@@ -1100,8 +1111,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     gate:{
       panorama:IMG+"rafal-gate-pano"+PANO_SUF,pitch:-4,yaw:0,hfov:100,
       hotSpots:[
-        makeWalkSpot({pitch:-15,yaw:-3,text:"Walk to Landscape Axis",sceneId:"axis"}),
-        makeWalkSpot({pitch:-12,yaw:-28,text:"Office Building Facade",sceneId:"building"}),
+        makeWalkSpot({pitch:-22,yaw:-3,text:"Walk to Landscape Axis",sceneId:"axis"}),
+        makeWalkSpot({pitch:-20,yaw:-28,text:"Office Building Facade",sceneId:"building"}),
         makeWalkSpot({pitch:20,yaw:180,text:"Rise to Aerial View",sceneId:"aerial"}),
         makeInfoSpot({pitch:-1,yaw:26,title:"Rafal Pavilions Gate",body:"Executive controlled entry featuring a smart barrier and travertine-clad security pavilion with dark metal framing."})
       ]
@@ -1109,18 +1120,18 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     axis:{
       panorama:IMG+"rafal-axis-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:100,
       hotSpots:[
-        makeWalkSpot({pitch:-16,yaw:0,text:"Walk to Fountain Plaza",sceneId:"fountain"}),
-        makeWalkSpot({pitch:-14,yaw:-38,text:"To Office Building",sceneId:"building"}),
-        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Main Gate",sceneId:"gate"}),
+        makeWalkSpot({pitch:-24,yaw:0,text:"Walk to Fountain Plaza",sceneId:"fountain"}),
+        makeWalkSpot({pitch:-22,yaw:-38,text:"To Office Building",sceneId:"building"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Back to Main Gate",sceneId:"gate"}),
         makeInfoSpot({pitch:-4,yaw:34,title:"Jacaranda Boulevard",body:"Shaded pedestrian spine lined with palms and purple jacaranda trees connecting the main gate directly to the central courtyard."})
       ]
     },
     fountain:{
       panorama:IMG+"rafal-fountain-pano"+PANO_SUF,pitch:-4,yaw:0,hfov:102,
       hotSpots:[
-        makeWalkSpot({pitch:-15,yaw:-22,text:"To Office Building",sceneId:"building"}),
-        makeWalkSpot({pitch:-12,yaw:28,text:"Enter Reception Lobby",sceneId:"lobby"}),
-        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Landscape Axis",sceneId:"axis"}),
+        makeWalkSpot({pitch:-23,yaw:-36,text:"To Office Building",sceneId:"building"}),
+        makeWalkSpot({pitch:-22,yaw:36,text:"Enter Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Back to Landscape Axis",sceneId:"axis"}),
         makeWalkSpot({pitch:22,yaw:120,text:"Rise to Aerial View",sceneId:"aerial"}),
         makeInfoSpot({pitch:-8,yaw:4,title:"Central Fountain Plaza",body:"Architectural focal point linking the office pavilions with a tranquil water feature and timber lounge seating."})
       ]
@@ -1128,33 +1139,33 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     building:{
       panorama:IMG+"rafal-building-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:100,
       hotSpots:[
-        makeWalkSpot({pitch:-14,yaw:0,text:"Enter Reception Lobby",sceneId:"lobby"}),
-        makeWalkSpot({pitch:-16,yaw:180,text:"Back to Fountain Plaza",sceneId:"fountain"}),
+        makeWalkSpot({pitch:-22,yaw:0,text:"Enter Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Back to Fountain Plaza",sceneId:"fountain"}),
         makeInfoSpot({pitch:6,yaw:-24,title:"Pavilion Architecture",body:"Contemporary blend of natural travertine stone, warm timber louvers, and insulated floor-to-ceiling glazing."})
       ]
     },
     lobby:{
       panorama:IMG+"rafal-lobby-pano"+PANO_SUF,pitch:-2,yaw:0,hfov:104,
       hotSpots:[
-        makeWalkSpot({pitch:-18,yaw:18,text:"To Open Offices",sceneId:"openoffice"}),
-        makeWalkSpot({pitch:-16,yaw:-24,text:"To Executive Suite",sceneId:"office"}),
-        makeWalkSpot({pitch:-18,yaw:180,text:"Step Outside to Plaza",sceneId:"building"}),
+        makeWalkSpot({pitch:-24,yaw:18,text:"To Open Offices",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-22,yaw:-24,text:"To Executive Suite",sceneId:"office"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Step Outside to Plaza",sceneId:"building"}),
         makeInfoSpot({pitch:4,yaw:0,title:"Main Reception Lobby",body:"Polished travertine flooring, warm fluted timber walls, and double-height glazing welcoming guests and tenants."})
       ]
     },
     openoffice:{
       panorama:IMG+"rafal-openoffice-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:104,
       hotSpots:[
-        makeWalkSpot({pitch:-18,yaw:0,text:"Enter Executive Suite",sceneId:"office"}),
-        makeWalkSpot({pitch:-18,yaw:180,text:"Back to Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-24,yaw:0,text:"Enter Executive Suite",sceneId:"office"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Back to Reception Lobby",sceneId:"lobby"}),
         makeInfoSpot({pitch:-2,yaw:36,title:"Open Workspaces",body:"Flexible executive floorplates with glass meeting rooms and panoramic views over the landscaped gardens."})
       ]
     },
     office:{
       panorama:IMG+"rafal-office-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:102,
       hotSpots:[
-        makeWalkSpot({pitch:-18,yaw:180,text:"Back to Open Offices",sceneId:"openoffice"}),
-        makeWalkSpot({pitch:-16,yaw:125,text:"Back to Reception Lobby",sceneId:"lobby"}),
+        makeWalkSpot({pitch:-24,yaw:180,text:"Back to Open Offices",sceneId:"openoffice"}),
+        makeWalkSpot({pitch:-22,yaw:125,text:"Back to Reception Lobby",sceneId:"lobby"}),
         makeWalkSpot({pitch:18,yaw:0,text:"Return to Aerial View",sceneId:"aerial"}),
         makeInfoSpot({pitch:-3,yaw:-30,title:"Executive Suite",body:"Calm interior palette with ambient daylight, bespoke timber millwork, and private meeting lounge."})
       ]
