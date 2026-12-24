@@ -1015,66 +1015,80 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   });
 
   var AUD="/assets/audio/";
-  var AUDIO_SCENES={gate:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-gate-vo-en.mp3?v=v1"},fountain:{amb:AUD+"rafal-fountain-ambient.mp3?v=v3-cleanwater",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},axis:{amb:AUD+"rafal-axis-ambient.mp3?v=v1",vo:AUD+"rafal-axis-vo-en.mp3?v=v1"},lobby:{amb:AUD+"rafal-lobby-ambient.mp3?v=v1",vo:AUD+"rafal-lobby-vo-en.mp3?v=v1"}};
-  var audioEnabled=false,ambAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckRaf=null;
-  ambAudio.loop=true;ambAudio.preload="none";voAudio.preload="none";
+  var THEME_SRC=AUD+"rafal-film-theme.mp3?v=v1";
+  var AUDIO_SCENES={
+    gate:{vo:AUD+"rafal-gate-vo-en.mp3?v=v1"},
+    axis:{vo:AUD+"rafal-axis-vo-en.mp3?v=v1"},
+    fountain:{sfx:AUD+"rafal-fountain-water.mp3?v=v1",vo:AUD+"rafal-fountain-vo-en.mp3?v=v3-george"},
+    lobby:{vo:AUD+"rafal-lobby-vo-en.mp3?v=v1"}
+  };
+  var audioEnabled=false,themeAudio=new Audio(),sfxAudio=new Audio(),voAudio=new Audio(),voStartTimer=null,duckMap={};
+  themeAudio.loop=true;themeAudio.preload="none";sfxAudio.loop=true;sfxAudio.preload="none";voAudio.preload="none";
   var btnAudio=document.getElementById("btnAudio");
-  function rampVol(a,target,ms){
-    if(duckRaf){clearInterval(duckRaf);duckRaf=null;}
+  function rampVol(a,key,target,ms){
+    if(duckMap[key]){clearInterval(duckMap[key]);duckMap[key]=null;}
     var start=a.volume,steps=Math.max(1,Math.round(ms/25)),i=0;
-    duckRaf=setInterval(function(){
+    duckMap[key]=setInterval(function(){
       i++;
       var v=start+(target-start)*(i/steps);
       a.volume=Math.max(0,Math.min(1,v));
-      if(i>=steps){clearInterval(duckRaf);duckRaf=null;}
+      if(i>=steps){clearInterval(duckMap[key]);duckMap[key]=null;}
     },25);
   }
   function hideCaption(){if(vrCaption)vrCaption.classList.remove("on");if(vrWrap)vrWrap.classList.remove("cap-on");}
-  function stopSceneAudio(){
+  function stopStationLayer(){
     if(voStartTimer){clearTimeout(voStartTimer);voStartTimer=null;}
-    if(duckRaf){clearInterval(duckRaf);duckRaf=null;}
     hideCaption();
     try{voAudio.pause();voAudio.currentTime=0;}catch(e){}
-    try{ambAudio.pause();}catch(e){}
+    try{sfxAudio.pause();}catch(e){}
+  }
+  function stopSceneAudio(){
+    stopStationLayer();
+    Object.keys(duckMap).forEach(function(k){if(duckMap[k])clearInterval(duckMap[k]);duckMap[k]=null;});
+    try{themeAudio.pause();}catch(e){}
+  }
+  function ensureThemePlaying(vol){
+    if(themeAudio.getAttribute("data-src")!==THEME_SRC){themeAudio.setAttribute("data-src",THEME_SRC);themeAudio.src=THEME_SRC;themeAudio.volume=vol;}
+    if(themeAudio.paused){var pt=themeAudio.play();if(pt&&pt.catch)pt.catch(function(){});}
+    else{rampVol(themeAudio,"theme",vol,600);}
   }
   function playSceneAudio(id){
     if(!audioEnabled){stopSceneAudio();return;}
+    stopStationLayer();
     var cfg=AUDIO_SCENES[id];
-    if(!cfg){stopSceneAudio();return;}
-    stopSceneAudio();
-    if(ambAudio.getAttribute("data-src")!==cfg.amb){ambAudio.setAttribute("data-src",cfg.amb);ambAudio.src=cfg.amb;}
-    ambAudio.volume=0.72;
-    var pa=ambAudio.play();if(pa&&pa.catch)pa.catch(function(){});
+    ensureThemePlaying(0.62);
+    if(!cfg) return;
+    if(cfg.sfx){
+      if(sfxAudio.getAttribute("data-src")!==cfg.sfx){sfxAudio.setAttribute("data-src",cfg.sfx);sfxAudio.src=cfg.sfx;}
+      sfxAudio.volume=0.34;
+      var ps=sfxAudio.play();if(ps&&ps.catch)ps.catch(function(){});
+    }
     if(cfg.vo){
       if(voAudio.getAttribute("data-src")!==cfg.vo){voAudio.setAttribute("data-src",cfg.vo);voAudio.src=cfg.vo;}
       voAudio.volume=0.98;
-      voAudio.onended=function(){hideCaption();if(audioEnabled&&curId===id){rampVol(ambAudio,0.72,800);}};
+      voAudio.onended=function(){
+        hideCaption();
+        if(audioEnabled){
+          rampVol(themeAudio,"theme",0.62,900);
+          if(AUDIO_SCENES[curId]&&AUDIO_SCENES[curId].sfx&&!sfxAudio.paused){rampVol(sfxAudio,"sfx",0.34,700);}
+        }
+      };
       voStartTimer=setTimeout(function(){
         if(!audioEnabled||curId!==id) return;
-        rampVol(ambAudio,0.20,450);
+        rampVol(themeAudio,"theme",0.16,450);
+        if(cfg.sfx&&!sfxAudio.paused){rampVol(sfxAudio,"sfx",0.14,450);}
         if(vrCaption&&VO_CAPTIONS[id]){vrCaption.textContent=VO_CAPTIONS[id];vrCaption.classList.add("on");if(vrWrap)vrWrap.classList.add("cap-on");if(vrHint)vrHint.style.opacity="0";}
         var pv=voAudio.play();
-        if(pv&&pv.catch){pv.catch(function(){hideCaption();rampVol(ambAudio,0.72,450);});}
-      },650);
+        if(pv&&pv.catch){pv.catch(function(){hideCaption();rampVol(themeAudio,"theme",0.62,450);});}
+      },550);
     }
   }
   if(btnAudio){
     btnAudio.addEventListener("click",function(){
       audioEnabled=!audioEnabled;
       btnAudio.classList.toggle("on",audioEnabled);
-      if(audioEnabled){
-        if(AUDIO_SCENES[curId]){playSceneAudio(curId);}
-        else{
-          var fCfg=AUDIO_SCENES.fountain;
-          if(fCfg){
-            if(ambAudio.getAttribute("data-src")!==fCfg.amb){ambAudio.setAttribute("data-src",fCfg.amb);ambAudio.src=fCfg.amb;}
-            ambAudio.volume=0;var pu=ambAudio.play();if(pu&&pu.then){pu.then(function(){ambAudio.pause();}).catch(function(){});}
-          }
-          stopGuided();goTo("fountain");
-        }
-      }else{
-        stopSceneAudio();
-      }
+      if(audioEnabled){playSceneAudio(curId);}
+      else{stopSceneAudio();}
     });
   }
 
@@ -1083,7 +1097,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     if(!sc||isTransitioning||targetId===curId) return;
     isTransitioning=true;setTimeout(function(){isTransitioning=false;},1600);
     stopLiveScene();
-    stopSceneAudio();
+    stopStationLayer();if(audioEnabled){rampVol(themeAudio,"theme",0.62,500);}
     var aimPitch=(typeof fromPitch==="number")?fromPitch:viewer.getPitch();
     var aimYaw=(typeof fromYaw==="number")?fromYaw:viewer.getYaw();
     var startHfov=viewer.getHfov();
@@ -1107,7 +1121,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
           if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
         }
-        if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},220);}
+        if(audioEnabled){setTimeout(function(){playSceneAudio(targetId);},220);}
         isTransitioning=false;
       },hasLive?320:240);
     },380);
