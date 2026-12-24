@@ -122,7 +122,13 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-stage-wrap.walking #tour360{filter:brightness(1.06) contrast(1.04)}
 .pnlm-controls-container{display:none!important}
 .pnlm-load-box{background:rgba(6,31,22,.92)!important;border:1px solid rgba(192,156,93,.45)!important;border-radius:16px!important}
-.pnlm-hotspot-base{left:0!important;top:0!important}
+.pnlm-hotspot-base{left:0!important;top:0!important;z-index:2!important}
+.vr-live-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;opacity:0;transition:opacity .32s ease}
+.vr-live-vid.on{opacity:1}
+.vr-live-pill{position:absolute;top:76px;inset-inline-start:16px;z-index:12;display:inline-flex;align-items:center;gap:8px;background:rgba(5,22,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(52,211,153,.55);border-radius:999px;padding:.34rem .9rem;color:#fff;font-size:.76rem;font-weight:700;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease}
+.vr-live-pill.on{opacity:1;transform:none}
+.vr-live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:vrLiveDot 1.4s ease-in-out infinite}
+@keyframes vrLiveDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 
 /* Custom VR Top HUD Bar */
 .vr-hud-top{position:absolute;top:16px;inset-inline:16px;z-index:12;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
@@ -376,6 +382,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
       <div class="vr-stage-wrap" id="vrStageWrap">
         <div id="tour360"></div>
+        <div class="vr-live-pill" id="vrLivePill" aria-hidden="true"><span class="vr-live-dot"></span>مشهد حيّ · اسحب للاستكشاف 360°</div>
         <div class="vr-walk-veil" aria-hidden="true"></div>
 
         <!-- Top HUD: Scene Info + Pro VR Toolbar -->
@@ -776,11 +783,49 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var isTransitioning=false;
   var vrWrap=document.getElementById("vrStageWrap");
+  var LIVE_SCENES={fountain:"/assets/video/rafal-fountain-live.mp4"};
+  var vrLivePill=document.getElementById("vrLivePill");
+  var vrLiveVid=document.createElement("video");
+  vrLiveVid.id="vrLiveVid";vrLiveVid.className="vr-live-vid";
+  vrLiveVid.muted=true;vrLiveVid.loop=true;vrLiveVid.playsInline=true;vrLiveVid.preload="none";
+  vrLiveVid.setAttribute("muted","");vrLiveVid.setAttribute("playsinline","");vrLiveVid.setAttribute("aria-hidden","true");
+  var livePauseTimer=null;
+  function stopLiveScene(){
+    if(livePauseTimer){clearTimeout(livePauseTimer);livePauseTimer=null;}
+    vrLiveVid.classList.remove("on");
+    if(vrLivePill) vrLivePill.classList.remove("on");
+    livePauseTimer=setTimeout(function(){try{vrLiveVid.pause();}catch(e){}},260);
+  }
+  function startLiveScene(id){
+    var src=LIVE_SCENES[id];
+    if(!src){stopLiveScene();return;}
+    if(livePauseTimer){clearTimeout(livePauseTimer);livePauseTimer=null;}
+    if(!vrLiveVid.parentNode){
+      var rc=el.querySelector(".pnlm-render-container");
+      if(rc&&rc.parentNode) rc.parentNode.insertBefore(vrLiveVid,rc.nextSibling);
+      else el.appendChild(vrLiveVid);
+    }
+    try{viewer.stopAutoRotate();}catch(e){}
+    if(vrLiveVid.getAttribute("data-src")!==src){
+      vrLiveVid.setAttribute("data-src",src);
+      vrLiveVid.src=src;
+    }
+    var p=vrLiveVid.play();
+    if(p&&typeof p.then==="function"){
+      p.then(function(){
+        if(curId===id&&!isTransitioning){
+          vrLiveVid.classList.add("on");
+          if(vrLivePill) vrLivePill.classList.add("on");
+        }
+      }).catch(function(){});
+    }
+  }
 
   function walkToScene(targetId,fromPitch,fromYaw){
     var sc=scenes[targetId];
     if(!sc||isTransitioning||targetId===curId) return;
     isTransitioning=true;
+    stopLiveScene();
     /* Step 1: Smoothly aim toward the hotspot/doorway & dolly-zoom forward (Matterport stride) */
     var aimPitch=(typeof fromPitch==="number")?fromPitch:viewer.getPitch();
     var aimYaw=(typeof fromYaw==="number")?fromYaw:viewer.getYaw();
@@ -801,7 +846,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       setTimeout(function(){
         if(vrWrap) vrWrap.classList.remove("walking");
         try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
-        if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
+        if(LIVE_SCENES[targetId]){setTimeout(function(){startLiveScene(targetId);},560);}
+        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.4);}catch(e){}},560);}
         isTransitioning=false;
       },240);
     },380);
@@ -1003,10 +1049,11 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   }
   requestAnimationFrame(tickCompass);
 
-  /* Hide Drag Hint on First Interaction */
+  /* Hide Drag Hint & Stop Living Overlay on First Interaction */
   function hideHint(){if(vrHint)vrHint.style.opacity="0";}
-  viewer.on("mousedown",function(){hideHint();stopGuided();});
-  viewer.on("touchstart",function(){hideHint();stopGuided();});
+  viewer.on("mousedown",function(){hideHint();stopGuided();stopLiveScene();});
+  viewer.on("touchstart",function(){hideHint();stopGuided();stopLiveScene();});
+  el.addEventListener("wheel",function(){stopLiveScene();},{passive:true});
 
   /* Toolbar Actions */
   btnRotate.addEventListener("click",function(){
@@ -1037,8 +1084,8 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     btnMap.classList.toggle("on",!open);
   });
 
-  document.getElementById("btnZoomIn").addEventListener("click",function(){viewer.setHfov(Math.max(55,viewer.getHfov()-12));});
-  document.getElementById("btnZoomOut").addEventListener("click",function(){viewer.setHfov(Math.min(120,viewer.getHfov()+12));});
+  document.getElementById("btnZoomIn").addEventListener("click",function(){stopLiveScene();viewer.setHfov(Math.max(55,viewer.getHfov()-12));});
+  document.getElementById("btnZoomOut").addEventListener("click",function(){stopLiveScene();viewer.setHfov(Math.min(120,viewer.getHfov()+12));});
   var btnFs=document.getElementById("btnFs");
   var stageWrap=document.getElementById("vrStageWrap");
   function enterFallbackFs(){
