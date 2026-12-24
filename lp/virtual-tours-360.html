@@ -329,7 +329,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="مشروع رفال بافيليونز — جولة افتراضية 360°" width="1600" height="900" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="hero-pill">جولات افتراضية 360° · دقة 4K تفاعلية · بيزموشن</div>
+      <div class="hero-pill">جولات افتراضية 360° · دقة 8K فائقة الوضوح · بيزموشن</div>
       <h1>جولة افتراضية تسبق <em>زيارة المشتري</em></h1>
       <p class="sub">من اللقطة العلوية إلى البوابة والنافورة والمكتب التنفيذي: تجربة تجوال 360° حقيقية يعيش فيها المشتري مشروعك بنفسه، قبل أن يزور الموقع.</p>
       <div class="hero-btns">
@@ -344,7 +344,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <section class="mstrip" aria-label="أرقام ومزايا الجولة">
     <div class="wrap">
       <div class="mstrip-grid">
-        <div class="mstat"><b>دقة 4K Ultra-HD</b><span>بانوراما حادّة بـ 4096×2048 معالجة معماريًا</span></div>
+        <div class="mstat"><b>دقة 8K Ultra-HD</b><span>بانوراما فائقة الحدة بـ 8192×4096 معالجة معماريًا</span></div>
         <div class="mstat"><b>من موادك أو تصويرك</b><span>للمشاريع على الخارطة أو المشاريع القائمة</span></div>
         <div class="mstat"><b>تسليم خلال أيام</b><span>رابط واحد جاهز للحملات والواتساب وصالات البيع</span></div>
         <div class="mstat"><b>رد خلال 24 ساعة</b><span>عرض مكتوب بالمحطات والمدة والسعر قبل أي التزام</span></div>
@@ -738,6 +738,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   var el=document.getElementById("tour360");
   if(!el||typeof pannellum==="undefined") return;
   var IMG="/assets/img/lp-360/";
+  var PANO_SUF=(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");return(g&&g.getParameter(g.MAX_TEXTURE_SIZE)>=8192)?"-v8-8k.jpg":"-v7.jpg";}catch(e){return"-v7.jpg";}})();
 
   var META=[
     {id:"aerial",title:"اللقطة العلوية",sub:"نظرة شاملة على مخطط رفال بافيليونز",x:50,y:16,thumb:IMG+"thumb-aerial-v7.jpg"},
@@ -808,7 +809,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   var scenes={
     aerial:{
-      panorama:IMG+"rafal-aerial-pano-v7.jpg",pitch:-24,yaw:10,hfov:108,
+      panorama:IMG+"rafal-aerial-pano"+PANO_SUF,pitch:-24,yaw:10,hfov:108,
       hotSpots:[
         makeWalkSpot({pitch:-44,yaw:2,text:"انزل إلى البوابة الرئيسية",sceneId:"gate"}),
         makeWalkSpot({pitch:-30,yaw:-4,text:"ساحة النافورة المركزية",sceneId:"fountain"}),
@@ -820,7 +821,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     gate:{
-      panorama:IMG+"rafal-gate-pano-v7.jpg",pitch:-4,yaw:0,hfov:100,
+      panorama:IMG+"rafal-gate-pano"+PANO_SUF,pitch:-4,yaw:0,hfov:100,
       hotSpots:[
         makeWalkSpot({pitch:-15,yaw:-3,text:"تقدّم إلى محور اللاندسكيب",sceneId:"axis"}),
         makeWalkSpot({pitch:-12,yaw:-28,text:"واجهة المبنى المكتبي",sceneId:"building"}),
@@ -829,7 +830,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     axis:{
-      panorama:IMG+"rafal-axis-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
+      panorama:IMG+"rafal-axis-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:100,
       hotSpots:[
         makeWalkSpot({pitch:-16,yaw:0,text:"تقدّم إلى ساحة النافورة",sceneId:"fountain"}),
         makeWalkSpot({pitch:-14,yaw:-38,text:"إلى المبنى المكتبي",sceneId:"building"}),
@@ -838,7 +839,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     fountain:{
-      panorama:IMG+"rafal-fountain-pano-v7.jpg",pitch:-4,yaw:0,hfov:102,
+      panorama:IMG+"rafal-fountain-pano"+PANO_SUF,pitch:-4,yaw:0,hfov:102,
       hotSpots:[
         makeWalkSpot({pitch:-15,yaw:-22,text:"إلى المبنى المكتبي",sceneId:"building"}),
         makeWalkSpot({pitch:-12,yaw:28,text:"ادخل بهو الاستقبال",sceneId:"lobby"}),
@@ -848,7 +849,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     building:{
-      panorama:IMG+"rafal-building-pano-v7.jpg",pitch:-3,yaw:0,hfov:100,
+      panorama:IMG+"rafal-building-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:100,
       hotSpots:[
         makeWalkSpot({pitch:-14,yaw:0,text:"ادخل بهو الاستقبال",sceneId:"lobby"}),
         makeWalkSpot({pitch:-16,yaw:180,text:"عودة إلى ساحة النافورة",sceneId:"fountain"}),
@@ -856,7 +857,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     lobby:{
-      panorama:IMG+"rafal-lobby-pano-v7.jpg",pitch:-2,yaw:0,hfov:104,
+      panorama:IMG+"rafal-lobby-pano"+PANO_SUF,pitch:-2,yaw:0,hfov:104,
       hotSpots:[
         makeWalkSpot({pitch:-18,yaw:18,text:"إلى المكاتب المفتوحة",sceneId:"openoffice"}),
         makeWalkSpot({pitch:-16,yaw:-24,text:"إلى المكتب التنفيذي",sceneId:"office"}),
@@ -865,7 +866,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     openoffice:{
-      panorama:IMG+"rafal-openoffice-pano-v7.jpg",pitch:-3,yaw:0,hfov:104,
+      panorama:IMG+"rafal-openoffice-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:104,
       hotSpots:[
         makeWalkSpot({pitch:-18,yaw:0,text:"ادخل المكتب التنفيذي",sceneId:"office"}),
         makeWalkSpot({pitch:-18,yaw:180,text:"عودة إلى بهو الاستقبال",sceneId:"lobby"}),
@@ -873,7 +874,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       ]
     },
     office:{
-      panorama:IMG+"rafal-office-pano-v7.jpg",pitch:-3,yaw:0,hfov:102,
+      panorama:IMG+"rafal-office-pano"+PANO_SUF,pitch:-3,yaw:0,hfov:102,
       hotSpots:[
         makeWalkSpot({pitch:-18,yaw:180,text:"خروج إلى المكاتب المفتوحة",sceneId:"openoffice"}),
         makeWalkSpot({pitch:-16,yaw:125,text:"عودة إلى بهو الاستقبال",sceneId:"lobby"}),
