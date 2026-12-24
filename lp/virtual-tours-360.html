@@ -159,7 +159,7 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .vr-compass-needle{width:19px;height:19px;transition:transform .08s linear}
 .vr-stage-wrap #tour360 .pnlm-render-container,.vr-stage-wrap .vr-live-vid{transition:filter .75s ease,opacity .32s ease}
 .vr-stage-wrap.golden-hour #tour360 .pnlm-render-container,.vr-stage-wrap.golden-hour .vr-live-vid{filter:sepia(.26) saturate(1.32) contrast(1.06) brightness(.92) hue-rotate(-9deg)}
-.vr-golden-veil{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 12%,rgba(255,186,92,.32) 0%,rgba(218,128,44,.14) 45%,rgba(12,24,18,.22) 100%);mix-blend-mode:soft-light;transition:opacity .75s ease}
+#tour360 .pnlm-render-container{z-index:0!important}#tour360 .pnlm-hotspot-base{z-index:3!important}.vr-golden-veil{position:absolute;inset:0;z-index:2;pointer-events:none!important;opacity:0;background:radial-gradient(ellipse at 50% 10%,rgba(255,184,84,.22) 0%,rgba(214,122,40,.11) 48%,rgba(12,20,16,.16) 100%);transition:opacity .75s ease}
 .vr-stage-wrap.golden-hour .vr-golden-veil{opacity:1}
 .vr-story-card{position:absolute;top:116px;inset-inline-start:16px;z-index:14;width:326px;max-width:calc(100% - 32px);max-height:calc(100% - 252px);overflow-y:auto;background:rgba(10,16,14,.50);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px 18px 16px;color:#fff;box-shadow:0 22px 54px rgba(0,0,0,.38);opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .26s ease,transform .26s ease}
 .vr-story-card.open{opacity:1;transform:none;pointer-events:auto}
@@ -1076,7 +1076,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   function walkToScene(targetId,fromPitch,fromYaw){
     var sc=scenes[targetId];
     if(!sc||isTransitioning||targetId===curId) return;
-    isTransitioning=true;
+    isTransitioning=true;setTimeout(function(){isTransitioning=false;},1600);
     stopLiveScene();
     stopSceneAudio();
     /* Step 1: Smoothly aim toward the hotspot/doorway & dolly-zoom forward (Matterport stride) */
