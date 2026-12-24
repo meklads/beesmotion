@@ -363,9 +363,9 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(max-width:520px){.wafloat{inset-inline-end:14px;bottom:14px;height:50px;padding:0 1rem;font-size:.86rem}}
 
 /* VisionOS Left Vertical Rail + Half-Width Compact Scene Pill + Silky Wide 60fps Fountain Pan */
-.vr-live-vid{transform:scale(1.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.vr-live-vid.on{animation:vrLiveDriftWide 22s ease-in-out infinite alternate!important}
-@keyframes vrLiveDriftWide{0%{transform:scale(1.18) translate3d(-6.8%,0,0)}50%{transform:scale(1.18) translate3d(6.8%,-0.4%,0)}100%{transform:scale(1.18) translate3d(-6.8%,0.3%,0)}}
+.vr-live-vid{transform:scale(1.12) translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .45s ease!important}
+.vr-live-vid.on{animation:vrLiveDriftWide 24s ease-in-out infinite!important}
+@keyframes vrLiveDriftWide{0%{transform:scale(1.12) translate3d(0,0,0)}25%{transform:scale(1.12) translate3d(5.2%,-0.3%,0)}75%{transform:scale(1.12) translate3d(-5.2%,0.3%,0)}100%{transform:scale(1.12) translate3d(0,0,0)}}
 .vr-hud-top{position:static!important;pointer-events:none!important}
 .vr-scene-badge{position:absolute!important;top:14px!important;right:16px!important;left:auto!important;z-index:15!important;width:max-content!important;max-width:225px!important;padding:.38rem .78rem!important;gap:8px!important;border-radius:999px!important;pointer-events:auto!important}
 .vr-count{min-width:34px!important;height:22px!important;font-size:.71rem!important;padding-inline:7px!important}
@@ -916,7 +916,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     if(vrLivePill) vrLivePill.classList.remove("on");
     livePauseTimer=setTimeout(function(){try{vrLiveVid.pause();}catch(e){}},260);
   }
-  function startLiveScene(id){
+  function startLiveScene(id,immediate){
     var src=LIVE_SCENES[id];
     if(!src){stopLiveScene();return;}
     if(livePauseTimer){clearTimeout(livePauseTimer);livePauseTimer=null;}
@@ -936,7 +936,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     var p=vrLiveVid.play();
     if(p&&typeof p.then==="function"){
       p.then(function(){
-        if(curId===id&&!isTransitioning){
+        if(curId===id&&(immediate||!isTransitioning)){
           vrLiveVid.classList.add("on");
           if(vrWrap) vrWrap.classList.add("live-active");
           if(vrLivePill) vrLivePill.classList.add("on");
@@ -1072,15 +1072,18 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       var arrPitch=sc.pitch!=null?sc.pitch:-4;
       var arrYaw=sc.yaw!=null?sc.yaw:0;
       var arrHfov=sc.hfov!=null?sc.hfov:100;
-      viewer.loadScene(targetId,arrPitch,arrYaw,Math.min(116,arrHfov+12));
+      var hasLive=!!LIVE_SCENES[targetId];
+      viewer.loadScene(targetId,arrPitch,arrYaw,hasLive?arrHfov:Math.min(116,arrHfov+12));
+      if(hasLive){startLiveScene(targetId,true);}
       setTimeout(function(){
         if(vrWrap) vrWrap.classList.remove("walking");
-        try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
-        if(LIVE_SCENES[targetId]){setTimeout(function(){startLiveScene(targetId);},560);}
-        else if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
-        if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},560);}
+        if(!hasLive){
+          try{viewer.lookAt(arrPitch,arrYaw,arrHfov,520);}catch(e){}
+          if(isRotating&&!guidedTimer){setTimeout(function(){try{viewer.startAutoRotate(-1.6);}catch(e){}},680);}
+        }
+        if(AUDIO_SCENES[targetId]){setTimeout(function(){playSceneAudio(targetId);},220);}
         isTransitioning=false;
-      },240);
+      },hasLive?320:240);
     },380);
   }
 
@@ -1290,7 +1293,7 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   viewer.on("scenechange",function(id){syncUI(id);});
   syncUI(curId);
   var btnEnterGate=document.getElementById("btnEnterGate");if(btnEnterGate){btnEnterGate.addEventListener("click",function(){stopGuided();goTo("axis");});}
-  if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId);},600);}
+  if(LIVE_SCENES[curId]){setTimeout(function(){startLiveScene(curId,true);},150);}
 
   function tickCompass(){
     try{
