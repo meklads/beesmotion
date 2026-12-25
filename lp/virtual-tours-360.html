@@ -385,7 +385,31 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .calc-actions{display:flex;gap:.65rem;flex-wrap:wrap}
 .calc-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.72rem 1.35rem;border-radius:999px;background:#16a34a;color:#fff;font-size:.92rem;font-weight:700;border:0;cursor:pointer;transition:background .2s,transform .18s}
 .calc-wa-btn:hover{background:#15803d;transform:translateY(-1px)}
-@media(max-width:780px){.calc-total-wrap{border:0;padding:0;text-align:start;width:100%}.calc-actions{width:100%}.calc-actions>*{flex:1}}
+.calc-mob-dock{display:none}
+@media(max-width:780px){
+  .pr-grid{gap:1rem}
+  .pr-card{padding:1.45rem 1.2rem 1.3rem;border-radius:16px}
+  .addons-box{padding:1.35rem 1.1rem;border-radius:16px;margin-top:1.5rem}
+  .addons-grid{grid-template-columns:1fr;gap:.85rem}
+  .addon-item{padding:1.1rem 1rem}
+  .addon-top{flex-direction:column;gap:.4rem;padding-inline-end:38px}
+  .addon-price{align-self:flex-start}
+  .calc-bar{padding:1.2rem 1.1rem;border-radius:16px;gap:1rem}
+  .calc-total-wrap{border:0;padding:0;text-align:start;width:100%}
+  .calc-actions{width:100%;flex-direction:column}
+  .calc-actions>*{width:100%}
+  .calc-mob-dock{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:fixed;left:10px;right:10px;bottom:10px;z-index:80;background:rgba(6,31,22,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(34,197,94,.55);border-radius:16px;padding:.72rem .9rem;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.42);opacity:0;pointer-events:none;transform:translateY(110%);transition:opacity .25s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+  body.calc-mob-on .calc-mob-dock{opacity:1;pointer-events:auto;transform:translateY(0)}
+  body.calc-mob-on .wafloat{opacity:0!important;pointer-events:none!important}
+  .calc-mob-meta{min-width:0}
+  .calc-mob-lbl{display:block;font-size:.7rem;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .calc-mob-val{font-size:1.22rem;font-weight:800;color:#4ade80;line-height:1.15;white-space:nowrap}
+  .calc-mob-val small{font-size:.75rem;color:rgba(255,255,255,.82);font-weight:600}
+  .calc-mob-btns{display:flex;align-items:center;gap:.45rem;flex:none}
+  .calc-mob-cta{display:inline-flex;align-items:center;justify-content:center;padding:.58rem .95rem;border-radius:999px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--emerald);font-size:.82rem;font-weight:800;white-space:nowrap}
+  .calc-mob-wa{width:38px;height:38px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;flex:none}
+  .calc-mob-wa svg{width:19px;height:19px}
+}
 .addon-item h4{font-size:1.02rem;font-weight:700;color:var(--emerald);line-height:1.4}
 .addon-price{flex:none;background:var(--emerald);color:var(--gold-2);font-size:.88rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;white-space:nowrap}
 .addon-item p{font-size:.88rem;color:var(--muted);line-height:1.65}
@@ -982,6 +1006,17 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     <p>واتساب: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr">+966 50 278 6513</a></p>
   </div>
 </footer>
+
+<div class="calc-mob-dock" id="calcMobDock" aria-live="polite">
+  <div class="calc-mob-meta">
+    <span class="calc-mob-lbl" id="calcMobLbl">الإجمالي التقديري · باقة أساسية</span>
+    <div class="calc-mob-val" id="calcMobVal">4,900 <small>ر.س</small></div>
+  </div>
+  <div class="calc-mob-btns">
+    <a class="calc-mob-cta" href="#request" id="calcMobApply">اعتمد الطلب ←</a>
+    <a class="calc-mob-wa" href="https://wa.me/966502786513" id="calcMobWa" target="_blank" rel="noopener" aria-label="أرسل الاختيار عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0Z"/></svg></a>
+  </div>
+</div>
 
 <a class="wafloat" href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0Z"/></svg>
@@ -1613,6 +1648,11 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     var totalEl=document.getElementById("calcTotal");
     var applyBtn=document.getElementById("calcApplyBtn");
     var waBtn=document.getElementById("calcWaBtn");
+    var mobLbl=document.getElementById("calcMobLbl");
+    var mobVal=document.getElementById("calcMobVal");
+    var mobApply=document.getElementById("calcMobApply");
+    var mobWa=document.getElementById("calcMobWa");
+    var pricingSec=document.getElementById("pricing");
     if(!pkgCards.length||!totalEl) return;
 
     function fmt(n){return Number(n).toLocaleString("en-US");}
@@ -1634,11 +1674,21 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
         });
       }
       totalEl.innerHTML=fmt(st.sum)+" <small>ر.س</small>";
+      if(mobVal) mobVal.innerHTML=fmt(st.sum)+" <small>ر.س</small>";
+      if(mobLbl) mobLbl.textContent="الإجمالي التقديري · "+(st.addons.length?("باقة + "+st.addons.length+" إضافة"):"باقة أساسية");
       var summary="الاختيار: "+names.join(" | ")+" — الإجمالي التقديري: "+fmt(st.sum)+" ر.س (قبل الضريبة)";
-      if(waBtn){
-        waBtn.href="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
-      }
+      var waHref="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
+      if(waBtn) waBtn.href=waHref;
+      if(mobWa) mobWa.href=waHref;
       return {st:st,summary:summary};
+    }
+    if(mobApply) mobApply.addEventListener("click",applyToForm);
+    if(pricingSec&&"IntersectionObserver"in window){
+      var calcBarEl=document.getElementById("calcBar");
+      var inPricing=false,barVisible=false;
+      function syncMobDock(){document.body.classList.toggle("calc-mob-on",inPricing&&!barVisible);}
+      new IntersectionObserver(function(es){inPricing=!!es[0].isIntersecting;syncMobDock();},{threshold:0.06}).observe(pricingSec);
+      if(calcBarEl) new IntersectionObserver(function(es){barVisible=!!es[0].isIntersecting;syncMobDock();},{threshold:0.2}).observe(calcBarEl);
     }
     function applyToForm(){
       var r=syncCalc();
