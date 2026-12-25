@@ -359,10 +359,33 @@ h3{font-size:clamp(1.12rem,1.5vw,1.32rem);font-weight:600;line-height:1.42}
 .addons-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
 .addons-head h3{font-size:1.25rem;color:var(--emerald);margin-top:.2rem}
 .addons-head p{font-size:.9rem;color:var(--muted)}
-.addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.addon-item{display:flex;flex-direction:column;justify-content:space-between;gap:.85rem;background:var(--travertine);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.2rem;transition:border-color .2s,transform .2s}
-.addon-item:hover{border-color:var(--gold);transform:translateY(-2px)}
-.addon-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.addons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.addon-item{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;background:var(--travertine);border:1.5px solid var(--line);border-radius:14px;padding:1.25rem 1.2rem;cursor:pointer;transition:border-color .22s,transform .2s,box-shadow .22s,background .22s;user-select:none}
+.addon-item:hover{border-color:rgba(22,163,74,.55);transform:translateY(-2px)}
+.addon-item.is-selected{border-color:#16a34a;background:#f3fbf6;box-shadow:0 10px 26px rgba(22,163,74,.12)}
+.addon-item.addon-live{background:linear-gradient(155deg,#f3f8f5 0%,#faf7f0 100%);border-color:rgba(22,163,74,.38)}
+.addon-item.addon-live.is-selected{background:#eefaf2;border-color:#16a34a}
+.pr-card{cursor:pointer;user-select:none}
+.pr-card.is-selected{border:2px solid #16a34a!important;box-shadow:0 18px 46px rgba(22,163,74,.18)}
+.pr-card.featured.is-selected{border:2px solid #22c55e!important;box-shadow:0 24px 56px rgba(22,163,74,.28)}
+.pick-chk{position:absolute;top:16px;inset-inline-end:16px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(26,32,30,.24);background:rgba(255,255,255,.92);color:transparent;display:grid;place-items:center;font-size:.9rem;font-weight:900;cursor:pointer;transition:background .22s,border-color .22s,color .22s,box-shadow .22s,transform .18s;z-index:2;padding:0}
+.pr-card.featured .pick-chk{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.12)}
+.is-selected .pick-chk{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;box-shadow:0 0 0 5px rgba(34,197,94,.24);transform:scale(1.06)}
+.addon-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding-inline-end:36px}
+.addon-badge{display:inline-block;font-size:.7rem;font-weight:700;color:#15803d;background:rgba(22,163,74,.12);padding:.16rem .6rem;border-radius:999px;margin-bottom:.35rem}
+.calc-bar{margin-top:1.5rem;background:linear-gradient(155deg,#08281c 0%,#061f16 100%);color:#fff;border:1.5px solid rgba(34,197,94,.45);border-radius:18px;padding:1.4rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;box-shadow:0 18px 44px rgba(6,31,22,.18)}
+.calc-info{flex:1 1 320px;min-width:0}
+.calc-kicker{font-size:.78rem;font-weight:700;color:#86efac;margin-bottom:.35rem;display:flex;align-items:center;gap:6px}
+.calc-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
+.calc-chip{font-size:.8rem;font-weight:600;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;padding:.24rem .72rem;border-radius:999px}
+.calc-total-wrap{text-align:center;padding-inline:1rem;border-inline:1px solid rgba(255,255,255,.14)}
+.calc-total-lbl{display:block;font-size:.78rem;color:rgba(255,255,255,.72)}
+.calc-total-val{font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:800;color:#4ade80;line-height:1.15;white-space:nowrap}
+.calc-total-val small{font-size:.86rem;font-weight:600;color:rgba(255,255,255,.82)}
+.calc-actions{display:flex;gap:.65rem;flex-wrap:wrap}
+.calc-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.72rem 1.35rem;border-radius:999px;background:#16a34a;color:#fff;font-size:.92rem;font-weight:700;border:0;cursor:pointer;transition:background .2s,transform .18s}
+.calc-wa-btn:hover{background:#15803d;transform:translateY(-1px)}
+@media(max-width:780px){.calc-total-wrap{border:0;padding:0;text-align:start;width:100%}.calc-actions{width:100%}.calc-actions>*{flex:1}}
 .addon-item h4{font-size:1.02rem;font-weight:700;color:var(--emerald);line-height:1.4}
 .addon-price{flex:none;background:var(--emerald);color:var(--gold-2);font-size:.88rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;white-space:nowrap}
 .addon-item p{font-size:.88rem;color:var(--muted);line-height:1.65}
@@ -729,11 +752,12 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     <div class="wrap">
       <p class="eyebrow">الباقات والاستثمار</p>
       <h2>اختر المسار المناسب لجاهزية مواد مشروعك</h2>
-      <p class="lead">تسعير شفاف يناسب المشاريع التي تملك رندرات جاهزة، والمواقع القائمة، والمشاريع على الخارطة التي تبدأ من المخططات.</p>
+      <p class="lead">اختر الباقة الأساسية المناسبة لمشروعك، وأضف ما تحتاجه من خدمات تكميلية (مثل ترقية المشاهد الحيّة المتحركة بالصوت كما في نموذج رفال) ليظهر لك الإجمالي التقديري فورًا.</p>
 
-      <div class="pr-grid">
-        <article class="pr-card featured">
-          <span class="pr-tag">الأكثر طلبًا · مثل نموذج رفال</span>
+      <div class="pr-grid" id="pkgGrid">
+        <article class="pr-card featured is-selected" data-pkg-card data-name="جولة من موادك الجاهزة (6–10 محطات)" data-price="4900" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">
+          <button type="button" class="pick-chk" aria-label="اختيار هذه الباقة" aria-pressed="true">✓</button>
+          <span class="pr-tag">الأكثر طلبًا · صور بانوراما 360°</span>
           <h3>جولة من موادك الجاهزة</h3>
           <p class="pr-sub">لمن يمتلك رندرات 3D أو صورًا أو فيلمًا جاهزًا ويريد تحويلها إلى تجربة تجوال 360° فاخرة بسرعة.</p>
           <div class="pr-price">
@@ -742,15 +766,16 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <span class="pr-meta">التسليم خلال 3 – 5 أيام عمل · قبل الضريبة</span>
           </div>
           <ul class="pr-list">
-            <li>6 إلى 10 محطات بانوراما بدقة 4K Ultra-HD</li>
+            <li>6 إلى 10 محطات بانوراما 360° ثابتة بدقة 4K Ultra-HD</li>
             <li>محرك تجوال مخصّص بهوية مشروعك + جولتا تعديل بصري معتمدتان</li>
             <li>خريطة تفاعلية برادار اتجاه ونقاط معلومات بيعية</li>
             <li>ملكية كاملة للملفات فور التسليم + استضافة سنة (تجديد اختياري 950 ر.س/سنة)</li>
           </ul>
-          <a class="btn btn-gold" href="#request" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">اطلب هذه الباقة ←</a>
+          <a class="btn btn-gold" href="#request" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">اختر هذه الباقة ←</a>
         </article>
 
-        <article class="pr-card">
+        <article class="pr-card" data-pkg-card data-name="تصوير ميداني 360° لموقع قائم (6–10 محطات)" data-price="5500" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">
+          <button type="button" class="pick-chk" aria-label="اختيار هذه الباقة" aria-pressed="false">✓</button>
           <span class="pr-tag">للمشاريع والمواقع القائمة</span>
           <h3>تصوير ميداني 360° لموقع قائم</h3>
           <p class="pr-sub">مثالية لفلل العرض، المجمعات الجاهزة، المكاتب التنفيذية، الفنادق وصالات البيع.</p>
@@ -765,10 +790,11 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>ربط كامل بين الغرف والمرافق + خريطة تفاعلية</li>
             <li>ملكية كاملة للملفات فور التسليم + استضافة سنة (تجديد اختياري 950 ر.س/سنة)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">اطلب هذه الباقة ←</a>
+          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">اختر هذه الباقة ←</a>
         </article>
 
-        <article class="pr-card">
+        <article class="pr-card" data-pkg-card data-name="بناء 3D وجولة على الخارطة (6–10 محطات)" data-price="14900" data-pick="بناء 3D (14-20 صورة) وجولة 6–10 محطات (تبدأ من 14,900 ر.س)">
+          <button type="button" class="pick-chk" aria-label="اختيار هذه الباقة" aria-pressed="false">✓</button>
           <span class="pr-tag">على الخارطة · من المخططات</span>
           <h3>بناء 3D وجولة على الخارطة</h3>
           <p class="pr-sub">لمبنى واحد أو نموذج وحدة معتمد من مخططات جاهزة: نبني النموذج ثلاثي الأبعاد وننتج صور المشروع ونحوّلها لجولة 360°.</p>
@@ -783,39 +809,71 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>محرك التجوال الكامل بالهوية والخريطة + جولتا تعديل بصري معتمدتان (لا تشمل تغيير التصميم المعماري)</li>
             <li>ملكية كاملة للملفات فور التسليم + استضافة سنة (تجديد اختياري 950 ر.س/سنة)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="بناء 3D (14-20 صورة) وجولة 6–10 محطات (تبدأ من 14,900 ر.س)">اطلب هذه الباقة ←</a>
+          <a class="btn btn-emerald" href="#request" data-pick="بناء 3D (14-20 صورة) وجولة 6–10 محطات (تبدأ من 14,900 ر.س)">اختر هذه الباقة ←</a>
         </article>
       </div>
 
       <div class="addons-box">
         <div class="addons-head">
           <div>
-            <p class="eyebrow" style="margin-bottom:.15rem">خدمات إطلاق تكميلية (بأسعار مستقلة)</p>
-            <h3>اكمل جاهزية مشروعك للبيع والإعلانات</h3>
+            <p class="eyebrow" style="margin-bottom:.15rem">خدمات وإضافات اختيارية (اضغط للتحديد)</p>
+            <h3>أضف ميزة المشاهد الحيّة أو أكمل جاهزية إطلاق مشروعك</h3>
           </div>
-          <p>يمكن إضافة أي خدمة مع جولتك أو طلبها بشكل مستقل</p>
+          <p>فعّل الدائرة الخضراء على أي خدمة لإضافتها فورًا إلى الإجمالي التقديري</p>
         </div>
-        <div class="addons-grid">
-          <div class="addon-item">
+        <div class="addons-grid" id="addonsGrid">
+          <div class="addon-item addon-live" data-addon-card data-name="ترقية المشاهد الحيّة + الصوت المعماري" data-price="3000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="إضافة ترقية المشاهد الحيّة" aria-pressed="false">✓</button>
+            <div class="addon-top">
+              <div>
+                <span class="addon-badge">ميزة حصرية · كما في نموذج رفال</span>
+                <h4>ترقية المشاهد الحيّة + الصوت المعماري</h4>
+              </div>
+              <span class="addon-price">+3,000 ر.س</span>
+            </div>
+            <p>تحويل 4 إلى 6 محطات رئيسية من صور بانوراما ثابتة إلى مشاهد حيّة متحركة (حركة مياه، سيارات، أشخاص، أشجار) مع تعليق صوتي وموسيقى ومؤثرات صوتية.</p>
+          </div>
+
+          <div class="addon-item" data-addon-card data-name="تصميم هوية للمشروع" data-price="5000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="إضافة تصميم هوية للمشروع" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>تصميم هوية للمشروع</h4>
-              <span class="addon-price">5,000 ر.س</span>
+              <span class="addon-price">+5,000 ر.س</span>
             </div>
             <p>شعار المشروع، نظام الألوان والخطوط، ودليل الهوية البصرية الأساسية المعتمدة للإطلاق.</p>
           </div>
-          <div class="addon-item">
+
+          <div class="addon-item" data-addon-card data-name="تصميم كتالوج / بروشور PDF" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="إضافة تصميم كتالوج PDF" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>تصميم كتالوج / بروشور PDF</h4>
-              <span class="addon-price">8,000 ر.س</span>
+              <span class="addon-price">+8,000 ر.س</span>
             </div>
             <p>بروشور بيعي متكامل يضم كافة معلومات المشروع والمخططات والصور، جاهز للإرسال عبر واتساب والطباعة.</p>
           </div>
-          <div class="addon-item">
+
+          <div class="addon-item" data-addon-card data-name="صفحة هبوط + استضافة سنة" data-price="4500" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="إضافة صفحة هبوط" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>صفحة هبوط (Landing Page) + استضافة</h4>
-              <span class="addon-price">4,500 ر.س</span>
+              <span class="addon-price">+4,500 ر.س</span>
             </div>
             <p>تصميم وبرمجة صفحة بيعية مخصّصة لمشروعك مدمجة بالجولة 360° ونموذج العملاء وواتساب مع استضافة سنة.</p>
+          </div>
+        </div>
+
+        <div class="calc-bar" id="calcBar" aria-live="polite">
+          <div class="calc-info">
+            <div class="calc-kicker"><span>●</span> ملخص اختيارك الحالي</div>
+            <div class="calc-chips" id="calcChips"></div>
+          </div>
+          <div class="calc-total-wrap">
+            <span class="calc-total-lbl">الإجمالي التقديري (قبل الضريبة)</span>
+            <div class="calc-total-val" id="calcTotal">4,900 <small>ر.س</small></div>
+          </div>
+          <div class="calc-actions">
+            <a class="btn btn-gold" href="#request" id="calcApplyBtn">اعتمد الاختيار وأكمل الطلب ←</a>
+            <a class="calc-wa-btn" href="https://wa.me/966502786513" id="calcWaBtn" target="_blank" rel="noopener">أرسل عبر واتساب</a>
           </div>
         </div>
       </div>
@@ -1546,6 +1604,78 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   var wa="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText);
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa;a.addEventListener("click",function(){track("click_whatsapp",{source:"lp_"+P.slug,lang:P.lang});});});
   var f=document.getElementById("lead"),msg=document.getElementById("msg"),btn=f.querySelector("button[type=submit]");
+
+  /* Interactive Package + Add-Ons Green-Check Configurator */
+  (function(){
+    var pkgCards=Array.prototype.slice.call(document.querySelectorAll("[data-pkg-card]"));
+    var addonCards=Array.prototype.slice.call(document.querySelectorAll("[data-addon-card]"));
+    var chipsEl=document.getElementById("calcChips");
+    var totalEl=document.getElementById("calcTotal");
+    var applyBtn=document.getElementById("calcApplyBtn");
+    var waBtn=document.getElementById("calcWaBtn");
+    if(!pkgCards.length||!totalEl) return;
+
+    function fmt(n){return Number(n).toLocaleString("en-US");}
+    function getState(){
+      var pkg=pkgCards.find(function(c){return c.classList.contains("is-selected");})||pkgCards[0];
+      var addons=addonCards.filter(function(c){return c.classList.contains("is-selected");});
+      var sum=Number(pkg.getAttribute("data-price")||0);
+      addons.forEach(function(a){sum+=Number(a.getAttribute("data-price")||0);});
+      return {pkg:pkg,addons:addons,sum:sum};
+    }
+    function syncCalc(){
+      var st=getState();
+      var names=[st.pkg.getAttribute("data-name")+" ("+fmt(st.pkg.getAttribute("data-price"))+" ر.س)"];
+      st.addons.forEach(function(a){names.push("+ "+a.getAttribute("data-name")+" ("+fmt(a.getAttribute("data-price"))+" ر.س)");});
+      if(chipsEl){
+        chipsEl.innerHTML="";
+        names.forEach(function(t){
+          var sp=document.createElement("span");sp.className="calc-chip";sp.textContent=t;chipsEl.appendChild(sp);
+        });
+      }
+      totalEl.innerHTML=fmt(st.sum)+" <small>ر.س</small>";
+      var summary="الاختيار: "+names.join(" | ")+" — الإجمالي التقديري: "+fmt(st.sum)+" ر.س (قبل الضريبة)";
+      if(waBtn){
+        waBtn.href="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
+      }
+      return {st:st,summary:summary};
+    }
+    function applyToForm(){
+      var r=syncCalc();
+      if(f&&f.pack){
+        var pv=r.st.addons.length?"جولة 360° + خدمات إطلاق إضافية (هوية / بروشور / صفحة هبوط)":r.st.pkg.getAttribute("data-pick");
+        if(pv) f.pack.value=pv;
+      }
+      if(f&&f.notes){
+        var cur=f.notes.value.replace(/^الاختيار:.*(\n|$)/,"").trim();
+        f.notes.value=r.summary+(cur?"\n"+cur:"");
+      }
+    }
+    pkgCards.forEach(function(card){
+      card.addEventListener("click",function(e){
+        pkgCards.forEach(function(c){
+          var on=(c===card);c.classList.toggle("is-selected",on);
+          var chk=c.querySelector(".pick-chk");if(chk)chk.setAttribute("aria-pressed",on?"true":"false");
+        });
+        syncCalc();
+        if(e.target.closest("a[data-pick]")) applyToForm();
+      });
+    });
+    addonCards.forEach(function(card){
+      function toggle(){
+        var on=!card.classList.contains("is-selected");
+        card.classList.toggle("is-selected",on);
+        card.setAttribute("aria-checked",on?"true":"false");
+        var chk=card.querySelector(".pick-chk");if(chk)chk.setAttribute("aria-pressed",on?"true":"false");
+        syncCalc();
+      }
+      card.addEventListener("click",toggle);
+      card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    });
+    if(applyBtn) applyBtn.addEventListener("click",applyToForm);
+    syncCalc();
+  })();
+
   document.querySelectorAll("[data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
       var v=b.getAttribute("data-pick");

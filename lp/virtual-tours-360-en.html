@@ -318,10 +318,33 @@ h3{font-size:clamp(1.1rem,1.5vw,1.3rem);font-weight:600;line-height:1.35}
 .addons-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
 .addons-head h3{font-size:1.22rem;color:var(--emerald);margin-top:.2rem}
 .addons-head p{font-size:.9rem;color:var(--muted)}
-.addons-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.addon-item{display:flex;flex-direction:column;justify-content:space-between;gap:.85rem;background:var(--travertine);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.2rem;transition:border-color .2s,transform .2s}
-.addon-item:hover{border-color:var(--gold);transform:translateY(-2px)}
-.addon-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.addons-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.addon-item{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;background:var(--travertine);border:1.5px solid var(--line);border-radius:14px;padding:1.25rem 1.2rem;cursor:pointer;transition:border-color .22s,transform .2s,box-shadow .22s,background .22s;user-select:none}
+.addon-item:hover{border-color:rgba(22,163,74,.55);transform:translateY(-2px)}
+.addon-item.is-selected{border-color:#16a34a;background:#f3fbf6;box-shadow:0 10px 26px rgba(22,163,74,.12)}
+.addon-item.addon-live{background:linear-gradient(155deg,#f3f8f5 0%,#faf7f0 100%);border-color:rgba(22,163,74,.38)}
+.addon-item.addon-live.is-selected{background:#eefaf2;border-color:#16a34a}
+.pr-card{cursor:pointer;user-select:none}
+.pr-card.is-selected{border:2px solid #16a34a!important;box-shadow:0 18px 46px rgba(22,163,74,.18)}
+.pr-card.featured.is-selected{border:2px solid #22c55e!important;box-shadow:0 24px 56px rgba(22,163,74,.28)}
+.pick-chk{position:absolute;top:16px;inset-inline-end:16px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(26,32,30,.24);background:rgba(255,255,255,.92);color:transparent;display:grid;place-items:center;font-size:.9rem;font-weight:900;cursor:pointer;transition:background .22s,border-color .22s,color .22s,box-shadow .22s,transform .18s;z-index:2;padding:0}
+.pr-card.featured .pick-chk{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.12)}
+.is-selected .pick-chk{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important;box-shadow:0 0 0 5px rgba(34,197,94,.24);transform:scale(1.06)}
+.addon-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding-inline-end:36px}
+.addon-badge{display:inline-block;font-size:.7rem;font-weight:700;color:#15803d;background:rgba(22,163,74,.12);padding:.16rem .6rem;border-radius:999px;margin-bottom:.35rem}
+.calc-bar{margin-top:1.5rem;background:linear-gradient(155deg,#08281c 0%,#061f16 100%);color:#fff;border:1.5px solid rgba(34,197,94,.45);border-radius:18px;padding:1.4rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;box-shadow:0 18px 44px rgba(6,31,22,.18)}
+.calc-info{flex:1 1 320px;min-width:0}
+.calc-kicker{font-size:.78rem;font-weight:700;color:#86efac;margin-bottom:.35rem;display:flex;align-items:center;gap:6px}
+.calc-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}
+.calc-chip{font-size:.8rem;font-weight:600;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;padding:.24rem .72rem;border-radius:999px}
+.calc-total-wrap{text-align:center;padding-inline:1rem;border-inline:1px solid rgba(255,255,255,.14)}
+.calc-total-lbl{display:block;font-size:.78rem;color:rgba(255,255,255,.72)}
+.calc-total-val{font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:800;color:#4ade80;line-height:1.15;white-space:nowrap}
+.calc-total-val small{font-size:.86rem;font-weight:600;color:rgba(255,255,255,.82)}
+.calc-actions{display:flex;gap:.65rem;flex-wrap:wrap}
+.calc-wa-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.72rem 1.35rem;border-radius:999px;background:#16a34a;color:#fff;font-size:.92rem;font-weight:700;border:0;cursor:pointer;transition:background .2s,transform .18s}
+.calc-wa-btn:hover{background:#15803d;transform:translateY(-1px)}
+@media(max-width:780px){.calc-total-wrap{border:0;padding:0;text-align:start;width:100%}.calc-actions{width:100%}.calc-actions>*{flex:1}}
 .addon-item h4{font-size:1rem;font-weight:700;color:var(--emerald);line-height:1.38}
 .addon-price{flex:none;background:var(--emerald);color:var(--gold-2);font-size:.85rem;font-weight:700;padding:.28rem .75rem;border-radius:999px;white-space:nowrap}
 .addon-item p{font-size:.87rem;color:var(--muted);line-height:1.62}
@@ -709,11 +732,12 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     <div class="wrap">
       <p class="eyebrow">Packages &amp; Investment</p>
       <h2>Choose the Track That Fits Your Project Assets</h2>
-      <p class="lead">Transparent pricing tailored for projects with existing renders, completed sites, and off-plan developments starting from CAD drawings.</p>
+      <p class="lead">Select your base 360° package and check any optional upgrades (including Living Animated Scenes &amp; Audio as seen in the Rafal demo) to see your estimated total instantly.</p>
 
-      <div class="pr-grid">
-        <article class="pr-card featured">
-          <span class="pr-tag">Most Popular · Like Rafal Demo</span>
+      <div class="pr-grid" id="pkgGrid">
+        <article class="pr-card featured is-selected" data-pkg-card data-name="Tour From Existing Assets (6–10 stations)" data-price="4900" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">
+          <button type="button" class="pick-chk" aria-label="Select this package" aria-pressed="true">✓</button>
+          <span class="pr-tag">Most Popular · Static 360° Panoramas</span>
           <h3>Tour From Existing Assets</h3>
           <p class="pr-sub">For projects that already have 3D renders, photos, or film footage and need a fast 360° launch.</p>
           <div class="pr-price">
@@ -722,15 +746,16 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <span class="pr-meta">Delivery in 3 – 5 business days · Excl. VAT</span>
           </div>
           <ul class="pr-list">
-            <li><strong>6 to 10</strong> 4K Ultra-HD 360° panoramic stations</li>
+            <li><strong>6 to 10</strong> static 4K Ultra-HD 360° panoramic stations</li>
             <li>Custom branded walkthrough engine + 2 approved visual revision rounds</li>
             <li>Interactive radar mini-map &amp; sales info hotspots</li>
             <li>Full file ownership upon delivery + 1-year cloud hosting (optional 950 SAR/yr renewal)</li>
           </ul>
-          <a class="btn btn-gold" href="#request" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">Request This Package →</a>
+          <a class="btn btn-gold" href="#request" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">Select This Package →</a>
         </article>
 
-        <article class="pr-card">
+        <article class="pr-card" data-pkg-card data-name="On-Site 360° Capture (6–10 stations)" data-price="5500" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">
+          <button type="button" class="pick-chk" aria-label="Select this package" aria-pressed="false">✓</button>
           <span class="pr-tag">For Completed Properties</span>
           <h3>On-Site 360° Capture</h3>
           <p class="pr-sub">Ideal for show villas, ready compounds, executive offices, hotels, and sales lounges.</p>
@@ -745,10 +770,11 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>Full room-to-room linking + interactive radar mini-map</li>
             <li>Full file ownership upon delivery + 1-year cloud hosting (optional 950 SAR/yr renewal)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">Request This Package →</a>
+          <a class="btn btn-emerald" href="#request" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">Select This Package →</a>
         </article>
 
-        <article class="pr-card">
+        <article class="pr-card" data-pkg-card data-name="Full 3D Build & Off-Plan Tour (6–10 stations)" data-price="14900" data-pick="Full 3D Build (14–20 renders) + 6–10 Stations Tour (From 14,900 SAR)">
+          <button type="button" class="pick-chk" aria-label="Select this package" aria-pressed="false">✓</button>
           <span class="pr-tag">Off-Plan · From CAD Drawings</span>
           <h3>Full 3D Build &amp; Off-Plan Tour</h3>
           <p class="pr-sub">For one building or approved unit type from finalized CAD drawings: we model in 3D, render visuals, and build your 360° tour.</p>
@@ -763,39 +789,71 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>Full branded walkthrough engine, radar map &amp; 2 visual revision rounds (excludes architectural redesign)</li>
             <li>Full file ownership upon delivery + 1-year cloud hosting (optional 950 SAR/yr renewal)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="Full 3D Build (14–20 renders) + 6–10 Stations Tour (From 14,900 SAR)">Request This Package →</a>
+          <a class="btn btn-emerald" href="#request" data-pick="Full 3D Build (14–20 renders) + 6–10 Stations Tour (From 14,900 SAR)">Select This Package →</a>
         </article>
       </div>
 
       <div class="addons-box">
         <div class="addons-head">
           <div>
-            <p class="eyebrow" style="margin-bottom:.15rem">Independent Launch Add-Ons</p>
-            <h3>Complete Your Project's Sales Readiness</h3>
+            <p class="eyebrow" style="margin-bottom:.15rem">Optional Upgrades &amp; Launch Add-Ons (Click to Select)</p>
+            <h3>Add Living Motion Scenes or Complete Your Sales Launch</h3>
           </div>
-          <p>Add any service to your tour or request it standalone</p>
+          <p>Tap the green check circle on any upgrade to add it instantly to your estimated total</p>
         </div>
-        <div class="addons-grid">
-          <div class="addon-item">
+        <div class="addons-grid" id="addonsGrid">
+          <div class="addon-item addon-live" data-addon-card data-name="Living Animated Scenes + Audio Guide" data-price="3000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="Add Living Animated Scenes" aria-pressed="false">✓</button>
+            <div class="addon-top">
+              <div>
+                <span class="addon-badge">Signature Upgrade · Like Rafal Demo</span>
+                <h4>Living Animated Scenes + Audio Guide</h4>
+              </div>
+              <span class="addon-price">+3,000 SAR</span>
+            </div>
+            <p>Upgrade 4–6 key stations from static panoramas into living motion scenes (water, vehicles, people, foliage) with architectural voiceover, soundtrack &amp; ambient SFX.</p>
+          </div>
+
+          <div class="addon-item" data-addon-card data-name="Project Brand Identity" data-price="5000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="Add Project Brand Identity" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>Project Brand Identity</h4>
-              <span class="addon-price">5,000 SAR</span>
+              <span class="addon-price">+5,000 SAR</span>
             </div>
             <p>Project logo, color &amp; typography system, and core visual identity guidelines ready for launch.</p>
           </div>
-          <div class="addon-item">
+
+          <div class="addon-item" data-addon-card data-name="Complete PDF Sales Brochure" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="Add PDF Sales Brochure" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>Complete PDF Sales Brochure</h4>
-              <span class="addon-price">8,000 SAR</span>
+              <span class="addon-price">+8,000 SAR</span>
             </div>
             <p>Full sales catalogue featuring project specs, floor plans, and visuals—ready for WhatsApp and print.</p>
           </div>
-          <div class="addon-item">
+
+          <div class="addon-item" data-addon-card data-name="Custom Landing Page + 1-Yr Hosting" data-price="4500" role="checkbox" aria-checked="false" tabindex="0">
+            <button type="button" class="pick-chk" aria-label="Add Custom Landing Page" aria-pressed="false">✓</button>
             <div class="addon-top">
               <h4>Custom Landing Page + Hosting</h4>
-              <span class="addon-price">4,500 SAR</span>
+              <span class="addon-price">+4,500 SAR</span>
             </div>
             <p>Dedicated project sales page embedded with your 360° tour, lead form, WhatsApp &amp; ad pixel + 1-year hosting.</p>
+          </div>
+        </div>
+
+        <div class="calc-bar" id="calcBar" aria-live="polite">
+          <div class="calc-info">
+            <div class="calc-kicker"><span>●</span> Your Selected Configuration</div>
+            <div class="calc-chips" id="calcChips"></div>
+          </div>
+          <div class="calc-total-wrap">
+            <span class="calc-total-lbl">Estimated Total (Excl. VAT)</span>
+            <div class="calc-total-val" id="calcTotal">4,900 <small>SAR</small></div>
+          </div>
+          <div class="calc-actions">
+            <a class="btn btn-gold" href="#request" id="calcApplyBtn">Confirm &amp; Complete Request →</a>
+            <a class="calc-wa-btn" href="https://wa.me/966502786513" id="calcWaBtn" target="_blank" rel="noopener">Send via WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1503,6 +1561,78 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   var wa="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText);
   document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa;a.addEventListener("click",function(){track("click_whatsapp",{source:"lp_"+P.slug,lang:P.lang});});});
   var f=document.getElementById("lead"),msg=document.getElementById("msg"),btn=f.querySelector("button[type=submit]");
+
+  /* Interactive Package + Add-Ons Green-Check Configurator */
+  (function(){
+    var pkgCards=Array.prototype.slice.call(document.querySelectorAll("[data-pkg-card]"));
+    var addonCards=Array.prototype.slice.call(document.querySelectorAll("[data-addon-card]"));
+    var chipsEl=document.getElementById("calcChips");
+    var totalEl=document.getElementById("calcTotal");
+    var applyBtn=document.getElementById("calcApplyBtn");
+    var waBtn=document.getElementById("calcWaBtn");
+    if(!pkgCards.length||!totalEl) return;
+
+    function fmt(n){return Number(n).toLocaleString("en-US");}
+    function getState(){
+      var pkg=pkgCards.find(function(c){return c.classList.contains("is-selected");})||pkgCards[0];
+      var addons=addonCards.filter(function(c){return c.classList.contains("is-selected");});
+      var sum=Number(pkg.getAttribute("data-price")||0);
+      addons.forEach(function(a){sum+=Number(a.getAttribute("data-price")||0);});
+      return {pkg:pkg,addons:addons,sum:sum};
+    }
+    function syncCalc(){
+      var st=getState();
+      var names=[st.pkg.getAttribute("data-name")+" ("+fmt(st.pkg.getAttribute("data-price"))+" SAR)"];
+      st.addons.forEach(function(a){names.push("+ "+a.getAttribute("data-name")+" ("+fmt(a.getAttribute("data-price"))+" SAR)");});
+      if(chipsEl){
+        chipsEl.innerHTML="";
+        names.forEach(function(t){
+          var sp=document.createElement("span");sp.className="calc-chip";sp.textContent=t;chipsEl.appendChild(sp);
+        });
+      }
+      totalEl.innerHTML=fmt(st.sum)+" <small>SAR</small>";
+      var summary="Selection: "+names.join(" | ")+" — Estimated Total: "+fmt(st.sum)+" SAR (Excl. VAT)";
+      if(waBtn){
+        waBtn.href="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
+      }
+      return {st:st,summary:summary};
+    }
+    function applyToForm(){
+      var r=syncCalc();
+      if(f&&f.pack){
+        var pv=r.st.addons.length?"360° Tour + Launch Add-Ons (Identity / Brochure / Landing Page)":r.st.pkg.getAttribute("data-pick");
+        if(pv) f.pack.value=pv;
+      }
+      if(f&&f.notes){
+        var cur=f.notes.value.replace(/^Selection:.*(\n|$)/,"").trim();
+        f.notes.value=r.summary+(cur?"\n"+cur:"");
+      }
+    }
+    pkgCards.forEach(function(card){
+      card.addEventListener("click",function(e){
+        pkgCards.forEach(function(c){
+          var on=(c===card);c.classList.toggle("is-selected",on);
+          var chk=c.querySelector(".pick-chk");if(chk)chk.setAttribute("aria-pressed",on?"true":"false");
+        });
+        syncCalc();
+        if(e.target.closest("a[data-pick]")) applyToForm();
+      });
+    });
+    addonCards.forEach(function(card){
+      function toggle(){
+        var on=!card.classList.contains("is-selected");
+        card.classList.toggle("is-selected",on);
+        card.setAttribute("aria-checked",on?"true":"false");
+        var chk=card.querySelector(".pick-chk");if(chk)chk.setAttribute("aria-pressed",on?"true":"false");
+        syncCalc();
+      }
+      card.addEventListener("click",toggle);
+      card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    });
+    if(applyBtn) applyBtn.addEventListener("click",applyToForm);
+    syncCalc();
+  })();
+
   document.querySelectorAll("[data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
       var v=b.getAttribute("data-pick");
