@@ -1,397 +1,381 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الجولات الافتراضية 360° | Virtual Tours 360° — Bees Motion</title>
-<meta name="description" content="جولات افتراضية تفاعلية 360° للمشاريع العقارية والفنادق والمساحات التجارية في السعودية. باقات واضحة تبدأ من 4,900 ريال مع نموذج تفاعلي حي وحاسبة أسعار.">
-<link rel="canonical" href="https://beesmotion.com/services/virtual-tours-360/">
-<link rel="icon" href="/assets/img/bees-motion-favicon.png" type="image/png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="الجولات الافتراضية 360° — Bees Motion">
-<meta property="og:description" content="تجارب تجوال 360° تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية. الباقات تبدأ من 4,900 ريال.">
-<meta property="og:url" content="https://beesmotion.com/services/virtual-tours-360/">
-<meta property="og:image" content="https://beesmotion.com/assets/img/lp-360/hero-rafal-1600-v7.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="/assets/js/site-config.js"></script>
-<script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+(id||"AW-18621759492");document.head.appendChild(s);gtag("js",new Date());if(id)gtag("config",id);gtag("config","AW-18621759492");})();</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Virtual Tours 360° — الجولات الافتراضية 360°",
-  "provider": {
-    "@type": "Organization",
-    "name": "Bees Motion",
-    "url": "https://beesmotion.com"
-  },
-  "areaServed": "SA",
-  "description": "Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia — off-plan from 3D renders/CAD or on-site 360° capture.",
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "SAR",
-    "lowPrice": "4900",
-    "highPrice": "19900"
-  }
-}
-</script>
-<style>
-  :root {
-    --emerald: #061f16;
-    --emerald-2: #0a2d20;
-    --gold: #c09c5d;
-    --gold-2: #e5c888;
-    --paper: #ffffff;
-    --stone: #f5f2eb;
-    --ink: #161d1a;
-    --muted: #535d59;
-    --line: rgba(22, 29, 26, 0.11);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
-    background: var(--paper); color: var(--ink); line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  .wrap { width: min(1140px, 92vw); margin-inline: auto; }
-
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(6, 31, 22, 0.96); backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-  .hdr-in {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem; height: 70px;
-  }
-  .hdr-logo img { height: 34px; width: auto; display: block; }
-  .hdr-nav { display: flex; align-items: center; gap: 1.4rem; color: rgba(255,255,255,0.84); font-size: 0.92rem; font-weight: 500; }
-  .hdr-nav a:hover { color: var(--gold-2); }
-  .hdr-r { display: flex; align-items: center; gap: 0.65rem; }
-  .lang-btn {
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
-    color: #fff; font: inherit; font-size: 0.82rem; font-weight: 700;
-    padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
-  }
-  .lang-btn:hover { background: rgba(255,255,255,0.2); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    padding: 0.78rem 1.55rem; border-radius: 999px; font-weight: 700; font-size: 0.94rem;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-gold { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--emerald); box-shadow: 0 10px 26px rgba(192,156,93,0.28); }
-  .btn-outline { border: 1.5px solid rgba(255,255,255,0.36); color: #fff; background: rgba(255,255,255,0.06); }
-  .btn-outline:hover { background: rgba(255,255,255,0.14); }
-  .btn-dark { background: var(--emerald); color: #fff; }
-  @media (max-width: 820px) { .hdr-nav { display: none; } }
-
-  /* Hero */
-  .hero {
-    background: linear-gradient(155deg, #051912 0%, #0a2d20 60%, #072017 100%);
-    color: #fff; padding: clamp(3.4rem, 7vw, 5.4rem) 0;
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(2rem, 4vw, 3.6rem); align-items: center; }
-  .kicker {
-    display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--gold-2);
-    background: rgba(229,200,136,0.12); border: 1px solid rgba(229,200,136,0.34);
-    padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 1.1rem;
-  }
-  .hero h1 { font-size: clamp(1.95rem, 3.8vw, 3.05rem); line-height: 1.24; font-weight: 700; margin-bottom: 1rem; }
-  .hero p.lead { font-size: 1.06rem; color: rgba(255,255,255,0.82); margin-bottom: 1.65rem; max-width: 560px; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; }
-  .hero-note { font-size: 0.86rem; color: rgba(255,255,255,0.68); }
-  .hero-shot {
-    position: relative; border-radius: 20px; overflow: hidden;
-    border: 1.5px solid rgba(229,200,136,0.42); box-shadow: 0 26px 64px rgba(0,0,0,0.42);
-    aspect-ratio: 16/10;
-  }
-  .hero-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-shot-badge {
-    position: absolute; bottom: 14px; inset-inline-start: 14px;
-    background: rgba(6,31,22,0.88); backdrop-filter: blur(8px);
-    border: 1px solid rgba(229,200,136,0.45); color: var(--gold-2);
-    font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.9rem; border-radius: 999px;
-  }
-  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
-
-  /* Sections */
-  .sec { padding: clamp(3rem, 6vw, 4.6rem) 0; }
-  .sec-stone { background: var(--stone); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .sec-eye { font-size: 0.82rem; font-weight: 700; color: #8c6a2d; margin-bottom: 0.45rem; }
-  .sec h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); color: var(--emerald); line-height: 1.3; margin-bottom: 0.65rem; }
-  .sec-sub { color: var(--muted); max-width: 680px; font-size: 1rem; margin-bottom: 2rem; }
-
-  .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
-  .feat-card {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
-    padding: 1.45rem 1.3rem;
-  }
-  .feat-card h3 { font-size: 1.04rem; color: var(--emerald); margin-bottom: 0.45rem; }
-  .feat-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
-  @media (max-width: 920px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 540px) { .feat-grid { grid-template-columns: 1fr; } }
-
-  /* Pricing Summary */
-  .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem; margin-bottom: 1.5rem; }
-  .p-card {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
-    padding: 1.75rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
-  }
-  .p-card.dark { background: var(--emerald); color: #fff; border-color: var(--gold); }
-  .p-tag { font-size: 0.78rem; font-weight: 700; color: #8c6a2d; }
-  .p-card.dark .p-tag { color: var(--gold-2); }
-  .p-card h3 { font-size: 1.25rem; color: var(--emerald); margin: 0.3rem 0 0.45rem; }
-  .p-card.dark h3 { color: #fff; }
-  .p-amt { font-size: 2rem; font-weight: 800; color: var(--emerald); line-height: 1.15; margin: 0.65rem 0; }
-  .p-card.dark .p-amt { color: var(--gold-2); }
-  .p-amt small { font-size: 0.9rem; font-weight: 600; opacity: 0.8; }
-  .p-card p { font-size: 0.92rem; color: var(--muted); }
-  .p-card.dark p { color: rgba(255,255,255,0.8); }
-  @media (max-width: 780px) { .price-grid { grid-template-columns: 1fr; } }
-
-  .addons-strip {
-    background: var(--paper); border: 1px solid rgba(192,156,93,0.42); border-radius: 16px;
-    padding: 1.35rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
-    gap: 1.2rem; flex-wrap: wrap;
-  }
-  .addons-strip h4 { font-size: 1.05rem; color: var(--emerald); margin-bottom: 0.3rem; }
-  .addons-strip p { font-size: 0.9rem; color: var(--muted); }
-
-  .cta-box {
-    background: linear-gradient(155deg, #061f16 0%, #0b3324 100%);
-    color: #fff; border-radius: 22px; padding: clamp(2rem, 4.5vw, 3.2rem);
-    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
-  }
-  .cta-box h2 { color: #fff; margin-bottom: 0.45rem; }
-  .cta-box p { color: rgba(255,255,255,0.8); max-width: 580px; }
-
-  footer {
-    background: var(--emerald); color: rgba(255,255,255,0.78);
-    padding: 1.8rem 0; font-size: 0.88rem; border-top: 1px solid rgba(255,255,255,0.1);
-  }
-  .ft-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .ft-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-  .ft-links a:hover { color: var(--gold-2); }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap hdr-in">
-    <a class="hdr-logo" href="/"><img src="/assets/img/brands/bees-motion-logo-on-dark.png" alt="Bees Motion"></a>
-    <nav class="hdr-nav" aria-label="Primary">
-      <a href="/" data-t="navHome">الرئيسية</a>
-      <a href="/propmotion/" data-t="navProp">التسويق العقاري</a>
-      <a href="/ai-creative-production/" data-t="navProd">الإنتاج الإبداعي</a>
-      <a href="/#contact" data-t="navContact">تواصل معنا</a>
-    </nav>
-    <div class="hdr-r">
-      <button type="button" class="lang-btn" id="langBtn">EN</button>
-      <a class="btn btn-gold" id="hdrCta" href="/lp/virtual-tours-360#pricing" data-t="ctaPkg">استكشف الباقات</a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="kicker" data-t="kicker">منتج رقمي مستقل · بيزموشن</span>
-        <h1 data-t="h1">الجولات الافتراضية التفاعلية 360°</h1>
-        <p class="lead" data-t="lead">جولات افتراضية تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية في السعودية — تتيح للمشتري استكشاف مشروعك من الويب والجوال قبل زيارة الموقع، بباقات واضحة تبدأ من 4,900 ريال.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-gold" id="ctaPrimary" href="/lp/virtual-tours-360#pricing" data-t="btnPrimary">استكشف الباقات والأسعار ←</a>
-          <a class="btn btn-outline" id="ctaDemo" href="/lp/virtual-tours-360#tour" data-t="btnDemo">شاهد النموذج التفاعلي الحي</a>
-        </div>
-        <p class="hero-note" data-t="note">ملكية كاملة لملفات الجولة النهائية فور التسليم · تعمل أونلاين وبدون إنترنت (Offline) في المعارض</p>
-      </div>
-
-      <a class="hero-shot" id="shotLink" href="/lp/virtual-tours-360#tour">
-        <img src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="Virtual Tours 360° — Bees Motion" width="1600" height="900">
-        <span class="hero-shot-badge" data-t="shotBadge">نموذج رفال التفاعلي · اضغط للتجربة 360°</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <p class="sec-eye" data-t="useEye">ماذا تقدّم الخدمة؟</p>
-      <h2 data-t="useH2">تجربة رقمية تفاعلية مصمّمة للبيع والتسويق العقاري</h2>
-      <p class="sec-sub" data-t="useSub">سواء كان مشروعك على الخارطة أو مبنى قائمًا، نجهّز لك جولة 360° سريعة بهويتك الكاملة جاهزة للإعلانات والواتساب وصالات البيع.</p>
-      <div class="feat-grid">
-        <div class="feat-card">
-          <h3 data-t="f1t">استكشاف المشاريع قبل بنائها</h3>
-          <p data-t="f1d">تحويل الرندرات ثلاثية الأبعاد أو مخططات CAD المعتمدة إلى تجربة تجوال 360° حقيقية للمشاريع على الخارطة.</p>
-        </div>
-        <div class="feat-card">
-          <h3 data-t="f2t">جولات 360° للمباني القائمة</h3>
-          <p data-t="f2d">تصوير ميداني احترافي HDR للفنادق، فلل العرض، المجمعات التجارية، والمكاتب التنفيذية في جدة والرياض ومختلف المدن.</p>
-        </div>
-        <div class="feat-card">
-          <h3 data-t="f3t">تجربة سلسة على الويب والجوال</h3>
-          <p data-t="f3d">تعمل مباشرة من الرابط دون تطبيقات، مع خريطة تفاعلية، أزرار واتساب، ونسخة Offline لشاشات المعارض بدون إنترنت.</p>
-        </div>
-        <div class="feat-card">
-          <h3 data-t="f4t">حلول للمطورين والتسويق العقاري</h3>
-          <p data-t="f4d">تُستخدم في الحملات الإعلانية، اجتماعات المستثمرين، المعارض العقارية، وصالات البيع لتسريع قرار الشراء.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-stone">
-    <div class="wrap">
-      <p class="sec-eye" data-t="prEye">الباقات والأسعار المعلنة</p>
-      <h2 data-t="prH2">تسعير واضح يبدأ من 4,900 ريال سعودي</h2>
-      <p class="sec-sub" data-t="prSub">اختر الباقة الأساسية المناسبة لمشروعك، واستخدم حاسبة الأسعار التفاعلية لإضافة إنتاج 3D أو المشاهد الحيّة المتحركة بالصوت.</p>
-
-      <div class="price-grid">
-        <div class="p-card dark">
-          <div>
-            <span class="p-tag" data-t="p1Tag">الأكثر طلبًا · 6–10 محطات 4K</span>
-            <h3 data-t="p1Title">جولة 360° رقمية (من موادك أو CAD)</h3>
-            <div class="p-amt">4,900 <small data-t="sar">ر.س</small></div>
-            <p data-t="p1Desc">تحويل رندراتك الجاهزة إلى جولة بانوراما 360° بهوية مشروعك وخريطة تفاعلية ونسخة Offline واستضافة SSL سنة (التسليم خلال 3–5 أيام عمل).</p>
-          </div>
-          <a class="btn btn-gold" id="p1Btn" href="/lp/virtual-tours-360#pricing" data-t="btnPrimary">استكشف الباقات والأسعار ←</a>
-        </div>
-
-        <div class="p-card">
-          <div>
-            <span class="p-tag" data-t="p2Tag">للمواقع القائمة · 6–10 محطات HDR</span>
-            <h3 data-t="p2Title">تصوير ميداني 360° لموقع قائم</h3>
-            <div class="p-amt">5,500 <small data-t="sar">ر.س</small></div>
-            <p data-t="p2Desc">تصوير ميداني احترافي للفنادق والفلل والمجمعات القائمة داخل جدة والرياض (تُضاف تكلفة الانتقال خارجها) مع واجهة التجوال الفاخرة واستضافة سنة.</p>
-          </div>
-          <a class="btn btn-dark" id="p2Btn" href="/lp/virtual-tours-360#pricing" data-t="btnPrimary">استكشف الباقات والأسعار ←</a>
-        </div>
-      </div>
-
-      <div class="addons-strip">
-        <div>
-          <h4 data-t="addTitle">ترقيات وإضافات اختيارية متاحة داخل حاسبة الأسعار</h4>
-          <p data-t="addDesc">ترقية المشاهد الحيّة المتحركة + الصوت المعماري (+3,000 ر.س) · إنتاج 3D لمبنى واحد من CAD (+8,000 ر.س) · إنتاج 3D لمشروع كبير (+15,000 ر.س) · الهوية والكتالوج وصفحة الهبوط.</p>
-        </div>
-        <a class="btn btn-dark" id="calcLink" href="/lp/virtual-tours-360#pricing" data-t="calcBtn">افتح حاسبة الأسعار ←</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="cta-box">
-        <div>
-          <h2 data-t="ctaH2">جرّب النموذج الحي ثم احسب باقة مشروعك</h2>
-          <p data-t="ctaSub">شاهد جولة مشروع رفال التفاعلية بنفسك، واختر الباقة والإضافات المناسبة لمشروعك في أقل من دقيقة.</p>
-        </div>
-        <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-          <a class="btn btn-gold" id="ctaBot1" href="/lp/virtual-tours-360#tour" data-t="btnDemo">شاهد النموذج التفاعلي الحي</a>
-          <a class="btn btn-outline" href="https://wa.me/966502786513" target="_blank" rel="noopener" data-t="btnWa">تواصل واتساب مباشر</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap ft-in">
-    <p data-t="ftCopy">بيزموشن — إحدى شركات مجموعة تسامي · لتنفيذ المشاريع الكبرى المتكاملة بالتعاون مع جرافيكس هاوس.</p>
-    <div class="ft-links">
-      <a href="/">Bees Motion</a>
-      <a href="/propmotion/">PropMotion™</a>
-      <a href="/lp/virtual-tours-360" id="ftLp">Virtual Tours 360°</a>
-      <a href="https://wa.me/966502786513" target="_blank" rel="noopener" dir="ltr">+966 50 278 6513</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var T = {
-    ar: {
-      dir:"rtl", lang:"ar", toggle:"EN", lp:"/lp/virtual-tours-360",
-      navHome:"الرئيسية", navProp:"التسويق العقاري", navProd:"الإنتاج الإبداعي", navContact:"تواصل معنا", ctaPkg:"استكشف الباقات",
-      kicker:"منتج رقمي مستقل · بيزموشن", h1:"الجولات الافتراضية التفاعلية 360°",
-      lead:"جولات افتراضية تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية في السعودية — تتيح للمشتري استكشاف مشروعك من الويب والجوال قبل زيارة الموقع، بباقات واضحة تبدأ من 4,900 ريال.",
-      btnPrimary:"استكشف الباقات والأسعار ←", btnDemo:"شاهد النموذج التفاعلي الحي",
-      note:"ملكية كاملة لملفات الجولة النهائية فور التسليم · تعمل أونلاين وبدون إنترنت (Offline) في المعارض",
-      shotBadge:"نموذج رفال التفاعلي · اضغط للتجربة 360°",
-      useEye:"ماذا تقدّم الخدمة؟", useH2:"تجربة رقمية تفاعلية مصمّمة للبيع والتسويق العقاري",
-      useSub:"سواء كان مشروعك على الخارطة أو مبنى قائمًا، نجهّز لك جولة 360° سريعة بهويتك الكاملة جاهزة للإعلانات والواتساب وصالات البيع.",
-      f1t:"استكشاف المشاريع قبل بنائها", f1d:"تحويل الرندرات ثلاثية الأبعاد أو مخططات CAD المعتمدة إلى تجربة تجوال 360° حقيقية للمشاريع على الخارطة.",
-      f2t:"جولات 360° للمباني القائمة", f2d:"تصوير ميداني احترافي HDR للفنادق، فلل العرض، المجمعات التجارية، والمكاتب التنفيذية في جدة والرياض ومختلف المدن.",
-      f3t:"تجربة سلسة على الويب والجوال", f3d:"تعمل مباشرة من الرابط دون تطبيقات، مع خريطة تفاعلية، أزرار واتساب، ونسخة Offline لشاشات المعارض بدون إنترنت.",
-      f4t:"حلول للمطورين والتسويق العقاري", f4d:"تُستخدم في الحملات الإعلانية، اجتماعات المستثمرين، المعارض العقارية، وصالات البيع لتسريع قرار الشراء.",
-      prEye:"الباقات والأسعار المعلنة", prH2:"تسعير واضح يبدأ من 4,900 ريال سعودي",
-      prSub:"اختر الباقة الأساسية المناسبة لمشروعك، واستخدم حاسبة الأسعار التفاعلية لإضافة إنتاج 3D أو المشاهد الحيّة المتحركة بالصوت.",
-      p1Tag:"الأكثر طلبًا · 6–10 محطات 4K", p1Title:"جولة 360° رقمية (من موادك أو CAD)", sar:"ر.س",
-      p1Desc:"تحويل رندراتك الجاهزة إلى جولة بانوراما 360° بهوية مشروعك وخريطة تفاعلية ونسخة Offline واستضافة SSL سنة (التسليم خلال 3–5 أيام عمل).",
-      p2Tag:"للمواقع القائمة · 6–10 محطات HDR", p2Title:"تصوير ميداني 360° لموقع قائم",
-      p2Desc:"تصوير ميداني احترافي للفنادق والفلل والمجمعات القائمة داخل جدة والرياض (تُضاف تكلفة الانتقال خارجها) مع واجهة التجوال الفاخرة واستضافة سنة.",
-      addTitle:"ترقيات وإضافات اختيارية متاحة داخل حاسبة الأسعار",
-      addDesc:"ترقية المشاهد الحيّة المتحركة + الصوت المعماري (+3,000 ر.س) · إنتاج 3D لمبنى واحد من CAD (+8,000 ر.س) · إنتاج 3D لمشروع كبير (+15,000 ر.س) · الهوية والكتالوج وصفحة الهبوط.",
-      calcBtn:"افتح حاسبة الأسعار ←",
-      ctaH2:"جرّب النموذج الحي ثم احسب باقة مشروعك", ctaSub:"شاهد جولة مشروع رفال التفاعلية بنفسك، واختر الباقة والإضافات المناسبة لمشروعك في أقل من دقيقة.",
-      btnWa:"تواصل واتساب مباشر",
-      ftCopy:"بيزموشن — إحدى شركات مجموعة تسامي · لتنفيذ المشاريع الكبرى المتكاملة بالتعاون مع جرافيكس هاوس."
-    },
-    en: {
-      dir:"ltr", lang:"en", toggle:"عربي", lp:"/lp/virtual-tours-360-en",
-      navHome:"Home", navProp:"Real Estate", navProd:"Creative Production", navContact:"Contact", ctaPkg:"Explore Packages",
-      kicker:"Standalone Digital Product · Bees Motion", h1:"Interactive Virtual Tours 360°",
-      lead:"Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia—letting buyers explore on web and mobile before site visits, with clear packages starting from 4,900 SAR.",
-      btnPrimary:"Explore Packages & Pricing →", btnDemo:"View Live Interactive Demo",
-      note:"Full ownership of final tour files upon delivery · Works online & Offline for exhibitions",
-      shotBadge:"Rafal Live Demo · Click to Explore 360°",
-      useEye:"What It Delivers", useH2:"An Interactive Digital Experience Built for Real Estate Sales",
-      useSub:"Whether off-plan or already built, we deliver a fast, custom-branded 360° walkthrough ready for paid ads, WhatsApp, and sales lounges.",
-      f1t:"Explore Off-Plan Developments", f1d:"Turn existing 3D renders or finalized CAD drawings into an interactive 360° walkthrough before construction completes.",
-      f2t:"360° Capture for Built Spaces", f2d:"Professional HDR on-site capture for hotels, show villas, compounds, and executive offices across Jeddah, Riyadh, and beyond.",
-      f3t:"Seamless on Web & Mobile", f3d:"Runs directly from a single link with no app downloads, complete with interactive radar map, WhatsApp actions, and Offline Mode.",
-      f4t:"Built for Developers & Brokers", f4d:"Designed for ad campaigns, investor meetings, real estate exhibitions, and sales galleries to shorten the buying cycle.",
-      prEye:"Transparent Packages & Pricing", prH2:"Clear Pricing Starting From 4,900 SAR",
-      prSub:"Pick your base 360° package and use our interactive price calculator to add 3D CAD production or living animated scenes with voiceover.",
-      p1Tag:"Most Popular · 6–10 4K Stations", p1Title:"Digital 360° Tour (Assets or CAD)", sar:"SAR",
-      p1Desc:"Turn your existing renders into a branded 4K 360° tour with interactive radar map, Offline Mode & 12-month SSL hosting (3–5 business days).",
-      p2Tag:"Built Properties · 6–10 HDR Stations", p2Title:"On-Site 360° Capture",
-      p2Desc:"Professional on-site capture for hotels, villas, and ready spaces within Jeddah & Riyadh (travel applies outside) with 12-month SSL hosting.",
-      addTitle:"Optional Upgrades & Add-Ons in Our Interactive Calculator",
-      addDesc:"Living Animated Scenes + Audio Guide (+3,000 SAR) · Single Building 3D from CAD (+8,000 SAR) · Large Project 3D (+15,000 SAR) · Brand Identity, Brochure & Landing Page.",
-      calcBtn:"Open Price Calculator →",
-      ctaH2:"Experience the Live Demo & Calculate Your Package", ctaSub:"Walk through the live Rafal interactive tour yourself, then configure the exact package and add-ons for your project.",
-      btnWa:"Chat on WhatsApp",
-      ftCopy:"Bees Motion — part of Tasami Group · Large-scale enterprise launches delivered in collaboration with Graphics House."
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>360° Virtual Tours | الجولات الافتراضية 360° — Bees Motion</title>
+    <meta name="description" content="Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia — transparent packages starting from 4,900 SAR." />
+    <link rel="canonical" href="https://beesmotion.com/services/virtual-tours-360/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="360° Virtual Tours — Bees Motion" />
+    <meta property="og:description" content="Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces. Packages start from 4,900 SAR." />
+    <meta property="og:url" content="https://beesmotion.com/services/virtual-tours-360/" />
+    <meta property="og:image" content="https://beesmotion.com/assets/img/lp-360/hero-rafal-1600-v7.jpg" />
+    <link rel="icon" href="/assets/img/bees-motion-favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261029gold" />
+    <link rel="stylesheet" href="/assets/css/bm-system.css?v=20261029b" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "360° Virtual Tours — الجولات الافتراضية 360°",
+      "provider": { "@type": "Organization", "name": "Bees Motion", "url": "https://beesmotion.com" },
+      "areaServed": "SA",
+      "description": "Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia.",
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "SAR", "lowPrice": "4900", "highPrice": "19900" }
     }
-  };
-  var cur = (new URLSearchParams(location.search).get("lang") === "en") ? "en" : "ar";
-  var btn = document.getElementById("langBtn");
-  function apply(l){
-    cur = l;
-    var d = T[l];
-    document.documentElement.lang = d.lang;
-    document.documentElement.dir = d.dir;
-    btn.textContent = d.toggle;
-    document.querySelectorAll("[data-t]").forEach(function(el){
-      var k = el.getAttribute("data-t");
-      if (d[k]) el.textContent = d[k];
-    });
-    ["hdrCta","ctaPrimary","p1Btn","p2Btn","calcLink"].forEach(function(id){
-      var el = document.getElementById(id); if (el) el.href = d.lp + "#pricing";
-    });
-    ["ctaDemo","shotLink","ctaBot1"].forEach(function(id){
-      var el = document.getElementById(id); if (el) el.href = d.lp + "#tour";
-    });
-    var ft = document.getElementById("ftLp"); if (ft) ft.href = d.lp;
-  }
-  btn.addEventListener("click", function(){ apply(cur === "ar" ? "en" : "ar"); });
-  apply(cur);
-})();
-</script>
-</body>
+    </script>
+    <style>
+      .vrp-hero { background: #111315; color: #fff; padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+      .vrp-hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 4vw, 3.6rem); align-items: center; }
+      .vrp-kicker { display: inline-block; font-size: .82rem; font-weight: 700; color: #d8bc82; letter-spacing: .04em; margin-bottom: .9rem; }
+      .vrp-hero h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.2; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+      .vrp-lead { font-size: 1.05rem; color: rgba(255,255,255,.78); line-height: 1.75; margin-bottom: 1.6rem; max-width: 560px; }
+      .vrp-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.15rem; }
+      .vrp-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .82rem 1.65rem; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; transition: transform .2s, opacity .2s; }
+      .vrp-btn:hover { transform: translateY(-1px); }
+      .vrp-btn--light { background: #fff; color: #111315; }
+      .vrp-btn--ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.36); }
+      .vrp-btn--dark { background: #111315; color: #fff; }
+      .vrp-note { font-size: .85rem; color: rgba(255,255,255,.64); }
+      .vrp-shot { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); aspect-ratio: 16/10; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .vrp-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .vrp-shot-badge { position: absolute; bottom: 14px; inset-inline-start: 14px; background: rgba(17,19,21,.86); backdrop-filter: blur(8px); color: #fff; font-size: .8rem; font-weight: 700; padding: .38rem .95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); }
+
+      .vrp-sec { padding: clamp(3rem, 6vw, 4.8rem) 0; background: #fff; }
+      .vrp-sec--alt { background: #f6f4ef; border-top: 1px solid rgba(17,19,21,.08); border-bottom: 1px solid rgba(17,19,21,.08); }
+      .vrp-eye { font-size: .82rem; font-weight: 700; color: #8c6a2d; margin-bottom: .45rem; }
+      .vrp-sec h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); color: #111315; line-height: 1.28; margin-bottom: .65rem; }
+      .vrp-sub { color: #565d5a; max-width: 680px; font-size: 1rem; margin-bottom: 2rem; line-height: 1.7; }
+
+      .vrp-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
+      .vrp-card { background: #fff; border: 1px solid rgba(17,19,21,.1); border-radius: 16px; padding: 1.5rem 1.35rem; }
+      .vrp-card h3 { font-size: 1.05rem; color: #111315; margin-bottom: .5rem; }
+      .vrp-card p { font-size: .9rem; color: #565d5a; line-height: 1.65; }
+
+      .vrp-price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem; margin-bottom: 1.4rem; }
+      .vrp-pkg { background: #fff; border: 1px solid rgba(17,19,21,.12); border-radius: 18px; padding: 1.8rem 1.65rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+      .vrp-pkg--dark { background: #111315; color: #fff; border-color: #111315; }
+      .vrp-pkg-tag { font-size: .78rem; font-weight: 700; color: #8c6a2d; }
+      .vrp-pkg--dark .vrp-pkg-tag { color: #d8bc82; }
+      .vrp-pkg h3 { font-size: 1.28rem; color: #111315; margin: .35rem 0 .45rem; }
+      .vrp-pkg--dark h3 { color: #fff; }
+      .vrp-amt { font-size: 2.1rem; font-weight: 800; color: #111315; line-height: 1.15; margin: .65rem 0; }
+      .vrp-pkg--dark .vrp-amt { color: #fff; }
+      .vrp-amt small { font-size: .92rem; font-weight: 600; opacity: .75; }
+      .vrp-pkg p { font-size: .92rem; color: #565d5a; line-height: 1.68; }
+      .vrp-pkg--dark p { color: rgba(255,255,255,.78); }
+
+      .vrp-addons { background: #fff; border: 1px solid rgba(17,19,21,.12); border-radius: 16px; padding: 1.4rem 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+      .vrp-addons h4 { font-size: 1.05rem; color: #111315; margin-bottom: .3rem; }
+      .vrp-addons p { font-size: .9rem; color: #565d5a; max-width: 720px; }
+
+      .vrp-cta-box { background: #111315; color: #fff; border-radius: 20px; padding: clamp(2rem, 4.5vw, 3.2rem); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+      .vrp-cta-box h2 { color: #fff; margin-bottom: .45rem; }
+      .vrp-cta-box p { color: rgba(255,255,255,.76); max-width: 560px; }
+
+      @media (max-width: 920px) { .vrp-hero-grid, .vrp-grid4 { grid-template-columns: repeat(2, 1fr); } .vrp-hero-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 680px) { .vrp-grid4, .vrp-price-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body class="page-home">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Bees Motion">
+          <img src="/assets/img/bees-motion-logo-header.png" alt="Bees Motion" class="brand-logo" width="680" height="330" />
+        </a>
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="/#system" data-i18n="navSystem">Lead System</a>
+          <div class="nav-dd">
+            <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="navCaseMenu" data-i18n="navIndustries">Industries</button>
+            <div class="nav-dd-panel" id="navCaseMenu" role="menu" hidden>
+              <a class="nav-dd-card nav-dd-card--prop" href="/propmotion/" role="menuitem">
+                <span class="nav-dd-brand" dir="ltr">PropMotion<sup aria-hidden="true">™</sup></span>
+                <span class="nav-dd-label" data-i18n="navCsProp">Real Estate</span>
+              </a>
+              <a class="nav-dd-card nav-dd-card--med" href="/medmotion/" role="menuitem">
+                <span class="nav-dd-brand" dir="ltr">MedMotion<sup aria-hidden="true">™</sup></span>
+                <span class="nav-dd-label" data-i18n="navCsMed">Healthcare</span>
+              </a>
+              <a class="nav-dd-card nav-dd-card--launch" href="/launch-halls/" role="menuitem">
+                <span class="nav-dd-brand" dir="ltr">SpaceLaunch<sup aria-hidden="true">™</sup></span>
+                <span class="nav-dd-label" data-i18n="navLaunchHalls">Launch halls</span>
+              </a>
+            </div>
+          </div>
+          <a href="/ai-creative-production/" data-i18n="navContentProd">Creative production</a>
+          <a href="/services/virtual-tours-360/" data-i18n="navVr360" aria-current="page">360° Tours</a>
+          <a href="/#work" data-i18n="navWork">Work</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="en" class="active">EN</button>
+            <button type="button" data-lang="ar">AR</button>
+          </div>
+          <a class="btn btn-pill btn-on-light" href="/#contact" data-i18n="ctaNav">Start a project</a>
+          <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="/#system" data-i18n="navSystem">Lead System</a>
+      <div class="mobile-nav-dd">
+        <button type="button" class="mobile-nav-dd-toggle" aria-expanded="false" data-i18n="navIndustries">Industries</button>
+        <div class="mobile-nav-dd-panel" hidden>
+          <a href="/propmotion/"><span dir="ltr">PropMotion™</span> <span data-i18n="navCsProp">Real Estate</span></a>
+          <a href="/medmotion/"><span dir="ltr">MedMotion™</span> <span data-i18n="navCsMed">Healthcare</span></a>
+          <a href="/launch-halls/"><span dir="ltr">SpaceLaunch™</span> <span data-i18n="navLaunchHalls">Launch halls</span></a>
+        </div>
+      </div>
+      <a href="/ai-creative-production/" data-i18n="navContentProd">Creative production</a>
+      <a href="/services/virtual-tours-360/" data-i18n="navVr360">360° Tours</a>
+      <a href="/#work" data-i18n="navWork">Work</a>
+      <a class="btn btn-pill btn-on-light" href="/#contact" data-i18n="ctaNav">Start a project</a>
+    </nav>
+
+    <main id="main">
+      <section class="vrp-hero">
+        <div class="container vrp-hero-grid">
+          <div>
+            <span class="vrp-kicker" data-vt="kicker">Standalone Digital Product · Bees Motion</span>
+            <h1 data-vt="h1">Interactive Virtual Tours 360°</h1>
+            <p class="vrp-lead" data-vt="lead">Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia — letting buyers explore on web and mobile before site visits, with clear packages starting from 4,900 SAR.</p>
+            <div class="vrp-actions">
+              <a class="vrp-btn vrp-btn--light" id="vtPrimary" href="/lp/virtual-tours-360-en#pricing" data-vt="btnPrimary">Explore Packages &amp; Pricing →</a>
+              <a class="vrp-btn vrp-btn--ghost" id="vtDemo" href="/lp/virtual-tours-360-en#tour" data-vt="btnDemo">View Live Interactive Demo</a>
+            </div>
+            <p class="vrp-note" data-vt="note">Ownership of final tour files upon delivery · Works online &amp; Offline for exhibitions</p>
+          </div>
+
+          <a class="vrp-shot" id="vtShot" href="/lp/virtual-tours-360-en#tour">
+            <img src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="360° Virtual Tours — Bees Motion" width="1600" height="900" />
+            <span class="vrp-shot-badge" data-vt="shotBadge">Rafal Live Demo · Explore 360°</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="vrp-sec">
+        <div class="container">
+          <p class="vrp-eye" data-vt="useEye">What It Delivers</p>
+          <h2 data-vt="useH2">An Interactive Digital Experience Built for Real Estate Sales</h2>
+          <p class="vrp-sub" data-vt="useSub">Whether off-plan or already built, we deliver a fast, custom-branded 360° walkthrough ready for paid ads, WhatsApp, and sales lounges.</p>
+          <div class="vrp-grid4">
+            <div class="vrp-card">
+              <h3 data-vt="f1t">Explore Before Construction</h3>
+              <p data-vt="f1d">Turn existing 3D renders or finalized CAD drawings into an interactive 360° walkthrough for off-plan sales.</p>
+            </div>
+            <div class="vrp-card">
+              <h3 data-vt="f2t">360° for Built Spaces</h3>
+              <p data-vt="f2d">Professional HDR on-site capture for hotels, show villas, compounds, and executive offices across Saudi Arabia.</p>
+            </div>
+            <div class="vrp-card">
+              <h3 data-vt="f3t">Web, Mobile &amp; Offline Ready</h3>
+              <p data-vt="f3d">Runs directly from one link with no app downloads, plus an Offline package for exhibition touchscreens.</p>
+            </div>
+            <div class="vrp-card">
+              <h3 data-vt="f4t">Built for Developers &amp; Marketing</h3>
+              <p data-vt="f4d">Engineered for paid ads, investor meetings, real estate expos, and sales galleries to shorten closing time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="vrp-sec vrp-sec--alt">
+        <div class="container">
+          <p class="vrp-eye" data-vt="prEye">Transparent Packages &amp; Pricing</p>
+          <h2 data-vt="prH2">Clear Pricing Starting From 4,900 SAR</h2>
+          <p class="vrp-sub" data-vt="prSub">Pick your base 360° package and use our interactive price calculator to add 3D CAD production or living animated scenes with voiceover.</p>
+
+          <div class="vrp-price-grid">
+            <div class="vrp-pkg vrp-pkg--dark">
+              <div>
+                <span class="vrp-pkg-tag" data-vt="p1Tag">Most Popular · 6–10 4K Stations</span>
+                <h3 data-vt="p1Title">Digital 360° Tour (Assets or CAD)</h3>
+                <div class="vrp-amt">4,900 <small data-vt="sar">SAR</small></div>
+                <p data-vt="p1Desc">Turn your existing renders into a branded 4K 360° tour with interactive radar map, Offline Mode &amp; 12-month SSL hosting (3–5 business days).</p>
+              </div>
+              <a class="vrp-btn vrp-btn--light" id="vtP1" href="/lp/virtual-tours-360-en#pricing" data-vt="btnPrimary">Explore Packages &amp; Pricing →</a>
+            </div>
+
+            <div class="vrp-pkg">
+              <div>
+                <span class="vrp-pkg-tag" data-vt="p2Tag">Built Properties · 6–10 HDR Stations</span>
+                <h3 data-vt="p2Title">On-Site 360° Capture</h3>
+                <div class="vrp-amt">5,500 <small data-vt="sar">SAR</small></div>
+                <p data-vt="p2Desc">Professional on-site capture for hotels, villas, and ready spaces within Jeddah &amp; Riyadh (travel applies outside) with 12-month SSL hosting.</p>
+              </div>
+              <a class="vrp-btn vrp-btn--dark" id="vtP2" href="/lp/virtual-tours-360-en#pricing" data-vt="btnPrimary">Explore Packages &amp; Pricing →</a>
+            </div>
+          </div>
+
+          <div class="vrp-addons">
+            <div>
+              <h4 data-vt="addTitle">Optional Upgrades in Our Interactive Calculator</h4>
+              <p data-vt="addDesc">Living Animated Scenes + Audio Guide (+3,000 SAR) · Single Building 3D from CAD (+8,000 SAR) · Large Project 3D (+15,000 SAR) · Brand Identity, Brochure &amp; Landing Page.</p>
+            </div>
+            <a class="vrp-btn vrp-btn--dark" id="vtCalc" href="/lp/virtual-tours-360-en#pricing" data-vt="calcBtn">Open Price Calculator →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="vrp-sec">
+        <div class="container">
+          <div class="vrp-cta-box">
+            <div>
+              <h2 data-vt="ctaH2">Experience the Live Demo &amp; Calculate Your Package</h2>
+              <p data-vt="ctaSub">Walk through the live Rafal interactive tour yourself, then configure the exact package and add-ons for your project. Large enterprise launches are delivered in collaboration with Graphics House.</p>
+            </div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+              <a class="vrp-btn vrp-btn--light" id="vtBot1" href="/lp/virtual-tours-360-en#tour" data-vt="btnDemo">View Live Interactive Demo</a>
+              <a class="vrp-btn vrp-btn--ghost" href="https://wa.me/966502786513" target="_blank" rel="noopener" data-vt="btnWa">WhatsApp Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a class="wa-float" href="https://wa.me/966502786513" data-track="click_whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <span data-i18n="floatingWa">WhatsApp</span>
+    </a>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <picture>
+              <source srcset="/assets/img/bees-motion-logo-sm.webp" type="image/webp" />
+              <img src="/assets/img/bees-motion-logo-sm.png" alt="Bees Motion" class="footer-logo footer-logo--light" width="280" height="132" loading="lazy" decoding="async" />
+            </picture>
+            <p class="footer-blurb" data-i18n="footerBlurb">AI Creative Production for brands — a Tasami Group company.</p>
+            <a class="btn btn-pill btn-on-light footer-cta" href="/#contact" data-i18n="ctaNav">Start a project</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title" dir="ltr">MedMotion™</p>
+            <div class="footer-links">
+              <a href="/medmotion/" data-i18n="navHealthcare">Healthcare</a>
+              <a href="/medmotion/#services" data-i18n="medAxis1t">Medical Content</a>
+              <a href="/case-study-imc.html" data-i18n="pillarMedCta">IMC case study</a>
+              <a href="/smart-healthcare.html" data-i18n="pillarMedCta2">Smart hospital</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title" dir="ltr">PropMotion™</p>
+            <div class="footer-links">
+              <a href="/propmotion/" data-i18n="navRealEstate">Real Estate</a>
+              <a href="/real-estate-content-engine" data-i18n="navReEngine">Real Estate Engine</a>
+              <a href="/services/virtual-tours-360/" data-i18n="navVr360">360° Tours</a>
+              <a href="/case-study-real-estate.html" data-i18n="pillarPropCta2">Real estate case study</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title" data-i18n="footerCompany">Company</p>
+            <div class="footer-links">
+              <a href="/#work" data-i18n="navWork">Work</a>
+              <a href="/launch-halls/" data-i18n="navLaunchHalls">Launch halls</a>
+              <a href="/#contact" data-i18n="navContact">Contact</a>
+              <a href="/privacy/" data-i18n="navPrivacy">Privacy policy</a>
+              <a href="/terms/" data-i18n="navTerms">Terms of use</a>
+              <a href="/book/" data-booking-cta data-i18n="navBook">Book a call</a>
+              <a href="https://www.youtube.com/@beesmotion6657" target="_blank" rel="noopener" data-i18n="footerYoutube">YouTube</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-mid">
+          <div class="footer-identity">
+            <p class="footer-affiliation" data-i18n-html="footerAffHtml">A company within <a href="https://www.tasamify.com/" target="_blank" rel="noopener noreferrer">Tasami Group<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></p>
+            <div class="footer-sister-brands" aria-label="Tasami Group">
+              <a href="https://beesmotion.com/" aria-label="Bees Motion"><img src="/assets/img/brands/bees-motion-logo-on-dark.png?v=20260904fix" alt="Bees Motion" width="140" height="66" loading="lazy" decoding="async" /></a>
+              <a href="https://3dgraphicshouse.com/" target="_blank" rel="noopener" aria-label="Graphics House"><img src="/assets/img/brands/graphics-house-logo-gold.png?v=20260904fix" alt="Graphics House" width="160" height="75" loading="lazy" decoding="async" /></a>
+              <a href="https://turriva.com/" target="_blank" rel="noopener" aria-label="Turriva"><img src="/assets/img/brands/turriva-logo-on-dark.png?v=20260904fix" alt="Turriva" width="180" height="36" loading="lazy" decoding="async" /></a>
+            </div>
+            <p class="footer-copy">© <span class="year"></span> Bees Motion · <span data-i18n="footerRights">All rights reserved</span></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <a class="footer-domain" href="https://beesmotion.com">beesmotion.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>document.querySelectorAll(".year").forEach(function(el){el.textContent=new Date().getFullYear();});</script>
+    <script src="/assets/js/site-config.js?v=20260909policy"></script>
+    <script src="/assets/js/translations.js?v=20261226a"></script>
+    <script src="/assets/js/translations-home.js?v=20261029b"></script>
+    <script src="/assets/js/app.js?v=20261029b"></script>
+    <script>
+      (function(){
+        var V = {
+          ar: {
+            lp:"/lp/virtual-tours-360",
+            kicker:"منتج رقمي مستقل · بيزموشن", h1:"الجولات الافتراضية التفاعلية 360°",
+            lead:"جولات افتراضية تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية في السعودية — تتيح للمشتري استكشاف مشروعك من الويب والجوال قبل زيارة الموقع، بباقات واضحة تبدأ من 4,900 ريال.",
+            btnPrimary:"استكشف الباقات والأسعار ←", btnDemo:"شاهد النموذج التفاعلي الحي",
+            note:"ملكية كاملة لملفات الجولة النهائية فور التسليم · تعمل أونلاين وبدون إنترنت (Offline) في المعارض",
+            shotBadge:"نموذج رفال التفاعلي · اضغط للتجربة 360°",
+            useEye:"ماذا تقدّم الخدمة؟", useH2:"تجربة رقمية تفاعلية مصمّمة للبيع والتسويق العقاري",
+            useSub:"سواء كان مشروعك على الخارطة أو مبنى قائمًا، نجهّز لك جولة 360° سريعة بهويتك الكاملة جاهزة للإعلانات والواتساب وصالات البيع.",
+            f1t:"استكشاف المشاريع قبل بنائها", f1d:"تحويل الرندرات ثلاثية الأبعاد أو مخططات CAD المعتمدة إلى تجربة تجوال 360° حقيقية للمشاريع على الخارطة.",
+            f2t:"جولات 360° للمباني القائمة", f2d:"تصوير ميداني احترافي HDR للفنادق، فلل العرض، المجمعات التجارية، والمكاتب التنفيذية في جدة والرياض ومختلف المدن.",
+            f3t:"تجربة سلسة على الويب والجوال", f3d:"تعمل مباشرة من الرابط دون تطبيقات، مع خريطة تفاعلية، أزرار واتساب، ونسخة Offline لشاشات المعارض بدون إنترنت.",
+            f4t:"حلول للمطورين والتسويق العقاري", f4d:"تُستخدم في الحملات الإعلانية، اجتماعات المستثمرين، المعارض العقارية، وصالات البيع لتسريع قرار الشراء.",
+            prEye:"الباقات والأسعار المعلنة", prH2:"تسعير واضح يبدأ من 4,900 ريال سعودي",
+            prSub:"اختر الباقة الأساسية المناسبة لمشروعك، واستخدم حاسبة الأسعار التفاعلية لإضافة إنتاج 3D أو المشاهد الحيّة المتحركة بالصوت.",
+            p1Tag:"الأكثر طلبًا · 6–10 محطات 4K", p1Title:"جولة 360° رقمية (من موادك أو CAD)", sar:"ر.س",
+            p1Desc:"تحويل رندراتك الجاهزة إلى جولة بانوراما 360° بهوية مشروعك وخريطة تفاعلية ونسخة Offline واستضافة SSL سنة (التسليم خلال 3–5 أيام عمل).",
+            p2Tag:"للمواقع القائمة · 6–10 محطات HDR", p2Title:"تصوير ميداني 360° لموقع قائم",
+            p2Desc:"تصوير ميداني احترافي للفنادق والفلل والمجمعات القائمة داخل جدة والرياض (تُضاف تكلفة الانتقال خارجها) مع واجهة التجوال الفاخرة واستضافة سنة.",
+            addTitle:"ترقيات وإضافات اختيارية متاحة داخل حاسبة الأسعار",
+            addDesc:"ترقية المشاهد الحيّة المتحركة + الصوت المعماري (+3,000 ر.س) · إنتاج 3D لمبنى واحد من CAD (+8,000 ر.س) · إنتاج 3D لمشروع كبير (+15,000 ر.س) · الهوية والكتالوج وصفحة الهبوط.",
+            calcBtn:"افتح حاسبة الأسعار ←",
+            ctaH2:"جرّب النموذج الحي ثم احسب باقة مشروعك",
+            ctaSub:"شاهد جولة مشروع رفال التفاعلية بنفسك، واختر الباقة والإضافات المناسبة لمشروعك. تُنفَّذ المشاريع الكبرى المتكاملة بالتعاون مع جرافيكس هاوس.",
+            btnWa:"تواصل واتساب مباشر"
+          },
+          en: {
+            lp:"/lp/virtual-tours-360-en",
+            kicker:"Standalone Digital Product · Bees Motion", h1:"Interactive Virtual Tours 360°",
+            lead:"Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia — letting buyers explore on web and mobile before site visits, with clear packages starting from 4,900 SAR.",
+            btnPrimary:"Explore Packages & Pricing →", btnDemo:"View Live Interactive Demo",
+            note:"Ownership of final tour files upon delivery · Works online & Offline for exhibitions",
+            shotBadge:"Rafal Live Demo · Explore 360°",
+            useEye:"What It Delivers", useH2:"An Interactive Digital Experience Built for Real Estate Sales",
+            useSub:"Whether off-plan or already built, we deliver a fast, custom-branded 360° walkthrough ready for paid ads, WhatsApp, and sales lounges.",
+            f1t:"Explore Before Construction", f1d:"Turn existing 3D renders or finalized CAD drawings into an interactive 360° walkthrough for off-plan sales.",
+            f2t:"360° for Built Spaces", f2d:"Professional HDR on-site capture for hotels, show villas, compounds, and executive offices across Saudi Arabia.",
+            f3t:"Web, Mobile & Offline Ready", f3d:"Runs directly from one link with no app downloads, plus an Offline package for exhibition touchscreens.",
+            f4t:"Built for Developers & Marketing", f4d:"Engineered for paid ads, investor meetings, real estate expos, and sales galleries to shorten closing time.",
+            prEye:"Transparent Packages & Pricing", prH2:"Clear Pricing Starting From 4,900 SAR",
+            prSub:"Pick your base 360° package and use our interactive price calculator to add 3D CAD production or living animated scenes with voiceover.",
+            p1Tag:"Most Popular · 6–10 4K Stations", p1Title:"Digital 360° Tour (Assets or CAD)", sar:"SAR",
+            p1Desc:"Turn your existing renders into a branded 4K 360° tour with interactive radar map, Offline Mode & 12-month SSL hosting (3–5 business days).",
+            p2Tag:"Built Properties · 6–10 HDR Stations", p2Title:"On-Site 360° Capture",
+            p2Desc:"Professional on-site capture for hotels, villas, and ready spaces within Jeddah & Riyadh (travel applies outside) with 12-month SSL hosting.",
+            addTitle:"Optional Upgrades in Our Interactive Calculator",
+            addDesc:"Living Animated Scenes + Audio Guide (+3,000 SAR) · Single Building 3D from CAD (+8,000 SAR) · Large Project 3D (+15,000 SAR) · Brand Identity, Brochure & Landing Page.",
+            calcBtn:"Open Price Calculator →",
+            ctaH2:"Experience the Live Demo & Calculate Your Package",
+            ctaSub:"Walk through the live Rafal interactive tour yourself, then configure the exact package and add-ons for your project. Large enterprise launches are delivered in collaboration with Graphics House.",
+            btnWa:"WhatsApp Us"
+          }
+        };
+        function syncVt(){
+          var l = (document.documentElement.lang === "ar") ? "ar" : "en";
+          var d = V[l];
+          document.querySelectorAll("[data-vt]").forEach(function(el){
+            var k = el.getAttribute("data-vt"); if (d[k]) el.textContent = d[k];
+          });
+          ["vtPrimary","vtP1","vtP2","vtCalc"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href=d.lp+"#pricing"; });
+          ["vtDemo","vtShot","vtBot1"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href=d.lp+"#tour"; });
+        }
+        new MutationObserver(syncVt).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+        syncVt();
+      })();
+    </script>
+  </body>
 </html>
