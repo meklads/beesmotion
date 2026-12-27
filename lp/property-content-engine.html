@@ -301,15 +301,15 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .wafloat svg{width:22px;height:22px;flex:none}
 @media(max-width:640px){.wafloat{width:50px;height:50px;padding:0;justify-content:center}.wafloat span{display:none}}
 
-/* Editorial Depth & RTL Phone Polish (v2026-12-27) */
+/* Editorial Depth & RTL Phone Polish (v2026-12-27-fix) */
 .ltr-phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.sec{background:linear-gradient(180deg,#fdfcf9 0%,#f7f4ed 100%)}
-.sec-soft,.sec-alt{background:radial-gradient(1100px 520px at 85% 0%,rgba(201,162,74,.08),transparent 62%),linear-gradient(180deg,#f5f1e8 0%,#efe9dc 100%)}
-.sec-dark,.adband-v3{background-image:radial-gradient(900px 420px at 18% 0%,rgba(201,162,74,.11),transparent 60%),radial-gradient(800px 420px at 88% 100%,rgba(16,84,58,.24),transparent 62%)}
-.pr-card,.addon-item,.cap-card,.prob-card,.step-card,.card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease;box-shadow:0 8px 26px rgba(10,31,24,.05)}
-.pr-card:hover,.addon-item:hover,.cap-card:hover,.prob-card:hover,.step-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,31,24,.09)}
+.sec:not(.dark):not(.vr-sec):not(.travertine):not(.sec-stone):not(.sec-dark):not(.adband-v3){background:linear-gradient(180deg,#fdfcf9 0%,#f7f4ed 100%)}
+.sec.travertine,.sec.sec-stone{background:radial-gradient(1100px 520px at 85% 0%,rgba(201,162,74,.08),transparent 62%),linear-gradient(180deg,#f5f1e8 0%,#efe9dc 100%)}
+.sec.dark,.sec.vr-sec{background:radial-gradient(920px 460px at 18% 0%,rgba(201,162,74,.10),transparent 58%),linear-gradient(180deg,#0c281f 0%,#081c15 100%)}
+.adband-v3{background-image:radial-gradient(900px 420px at 18% 0%,rgba(201,162,74,.11),transparent 60%),radial-gradient(800px 420px at 88% 100%,rgba(16,84,58,.24),transparent 62%)}
+.pr-card,.addon-item,.cap-card,.prob-card,.step-card,.card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease}
+.pr-card:hover,.addon-item:hover,.cap-card:hover,.prob-card:hover,.step-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,31,24,.10)}
 .req-box,.form-card{box-shadow:0 20px 50px rgba(10,31,24,.08);border:1px solid rgba(13,44,34,.09)}
-
 </style>
 </head>
 <body>
