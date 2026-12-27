@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/adband-v3.css?v=1">
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+(id||"AW-18621759492");document.head.appendChild(s);gtag("js",new Date());if(id)gtag("config",id);gtag("config","AW-18621759492");})();</script>
 <style>
@@ -236,6 +237,30 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
  .f-row{grid-template-columns:1fr}
  .strip-item + .strip-item::before{display:none}
 }
+
+/* v2 Fast-Launch Luxury Additions */
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.56) saturate(.94)}
+.clients{background:#fff;border-bottom:1px solid var(--line);padding-block:1.9rem}
+.clients-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.clients-lbl{font-size:.84rem;color:var(--muted);font-weight:600;flex:none}
+.clients-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 2rem}
+.clients-row img{height:34px;width:auto;max-width:112px;object-fit:contain;filter:grayscale(1);opacity:.72;transition:filter .25s,opacity .25s}
+.clients-row img:hover{filter:none;opacity:1}
+.panorama{position:relative;width:100%;height:clamp(260px,40vw,480px);overflow:hidden;background:var(--emerald)}
+.panorama img{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,31,22,.14) 0%,transparent 35%,rgba(6,31,22,.64) 100%);pointer-events:none}
+.panorama-cap{position:absolute;bottom:1.25rem;inset-inline-start:var(--gut);z-index:2;color:rgba(255,255,255,.88);font-size:.82rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pillar-cta{margin-top:1.15rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:600;color:var(--emerald-2);border-bottom:1.5px solid var(--gold);padding-bottom:.2rem;align-self:flex-start;transition:color .2s}
+.pillar-cta:hover{color:#8a6829}
+.proof-ctas{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.faq-list{max-width:52rem;margin-inline:auto;display:grid;gap:.85rem}
+.faq-list details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.35rem;transition:border-color .2s,box-shadow .2s}
+.faq-list details[open]{border-color:rgba(192,156,93,.55);box-shadow:0 12px 30px rgba(6,31,22,.06)}
+.faq-list summary{font-weight:600;color:var(--emerald-2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1rem}
+.faq-list summary::after{content:"+";font-size:1.25rem;color:var(--gold);font-weight:500;flex:none}
+.faq-list details[open] summary::after{content:"-"}
+.faq-list details p{margin-top:.75rem;color:var(--muted);font-size:.94rem;line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -259,7 +284,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
 </header>
 
 <section class="hero">
-  <img class="hero-bg" src="/assets/img/pages/med-hero.webp" alt="الإنتاج الطبي والتصوير التخصصي للمستشفيات والعيادات من بيزموشن" fetchpriority="high">
+  <video class="hero-vid" autoplay muted loop playsinline poster="/assets/img/lp-medical/vip-hospital-atrium.webp"><source src="/assets/video/lp-production/GH-Marketing-Media-Production.mp4" type="video/mp4"></video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-lockup">
@@ -282,6 +307,22 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
 <div class="strip-item"><b>4 إلى 6 أيام</b><span>تصوير ميداني وتسليم جولة 360° بدقة 4K</span></div>
 <div class="strip-item"><b>ملكية كاملة</b><span>أصل رقمي مستقل بلا اشتراكات شهرية إجبارية</span></div>
 <div class="strip-item"><b>عربي + إنجليزي</b><span>محتوى طبي متقن يناسب جميع شرائح المرضى</span></div></div>
+  </div>
+</section>
+
+<section class="clients" aria-label="شركاء النجاح">
+  <div class="wrap clients-in">
+    <span class="clients-lbl">من عملاء المجموعة (بيزموشن وجرافيكس هاوس):</span>
+    <div class="clients-row">
+      <img src="/assets/img/clients-v4/imc-150x150.png" alt="IMC" loading="lazy">
+      <img src="/assets/img/clients-v4/hilton.png" alt="Hilton" loading="lazy">
+      <img src="/assets/img/clients-v4/rafal.png" alt="Rafal" loading="lazy">
+      <img src="/assets/img/clients-v4/mwl.png" alt="MWL" loading="lazy">
+      <img src="/assets/img/clients-v4/al-owla.png" alt="Al-Owla" loading="lazy">
+      <img src="/assets/img/clients-v4/anan-eskan.png" alt="Anan Eskan" loading="lazy">
+      <img src="/assets/img/clients-v4/khatib-alami.png" alt="Khatib & Alami" loading="lazy">
+      <img src="/assets/img/clients-v4/toyota.png" alt="Toyota" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -320,6 +361,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
     <h3>جولات افتراضية 360° للمنشأة الطبية</h3>
     <p>يتجول المريض ومرافقوه داخل الاستقبال والعيادات وأجنحة التنويم VIP من الجوال قبل الزيارة.</p>
     <ul class="checklist"><li>تصوير ميداني احترافي بدقة 4K لـ 6 إلى 10 محطات رئيسية</li><li>نقاط معلومات تفاعلية للأقسام وزر حجز مباشر عبر واتساب</li><li>تعمل على الموقع الإلكتروني وشاشات الاستقبال والوضع دون اتصال</li></ul>
+    <a class="pillar-cta" href="/lp/virtual-tours-360#demo" target="_blank" rel="noopener">اطّلع على مثال التجوال 360° الحي</a>
   </div>
 </article>
 <article class="pillar">
@@ -341,6 +383,11 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
   </div>
 </article></div>
   </div>
+</section>
+
+<section class="panorama" aria-label="تصور توضيحي لمعايير الإخراج المعماري للمنشآت الطبية الفاخرة">
+  <img src="/assets/img/lp-medical/vip-hospital-atrium.webp" alt="تصور توضيحي لمعايير الإخراج المعماري للمنشآت الطبية الفاخرة" loading="lazy">
+  <span class="panorama-cap">تصور توضيحي يعكس مستوى الهدوء والفخامة البصرية التي نطبّقها في تصوير المستشفيات والمراكز الطبية.</span>
 </section>
 
 <section id="proof" class="sec">
@@ -367,9 +414,9 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
         <span class="eyebrow">دراسة حالة موثّقة</span>
         <h3>اطّلع على تفاصيل شراكتنا الإنتاجية مع المركز الطبي الدولي (IMC)</h3>
         <p>سلسلة متكاملة من الأفلام الطبية ومحتوى التوعية والهوية البصرية المصممة لتحويل المشاهدة إلى ثقة وحجز فعلي.</p>
-        <a class="btn btn-gold" href="/case-study-imc.html">اقرأ دراسة حالة IMC كاملة</a>
+        <div class="proof-ctas"><a class="btn btn-gold" href="/case-study-imc.html">اقرأ دراسة حالة IMC كاملة</a><a class="btn btn-outline-light" href="/lp/virtual-tours-360#demo" target="_blank" rel="noopener">اطّلع على مثال التجوال 360° الحي</a></div>
       </div>
-      <div class="media-box"><img src="/assets/img/lp/site-caseimc-ar.webp" alt="دراسة حالة المركز الطبي الدولي IMC"></div>
+      <div class="media-box"><video controls playsinline preload="metadata" poster="/assets/img/lp/site-caseimc-ar.webp"><source src="/assets/video/lp-production/GH-Marketing-Media-Production.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
@@ -453,6 +500,21 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
   </div>
 </section>
 
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2>إجابات واضحة قبل بدء التصوير الطبي</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>هل يعطّل التصوير سير العمل داخل العيادات أو يزعج المرضى؟</summary><p>إطلاقًا. نعمل وفق جدول تصوير هادئ يُنسّق مع إدارة المنشأة (قبل الذروة أو في المساحات الفارغة)، وبفريق خبير بالعمل داخل المستشفيات يحترم خصوصية المرضى والتراخيص.</p></details>
+      <details><summary>هل نملك ملفات الجولة الافتراضية 360° بعد التسليم؟</summary><p>نعم، بمجرد سداد قيمة المشروع وتسليم الملفات تملك ملفات الجولة بالكامل دون اشتراك شهري إجباري، وتشمل السنة الأولى استضافة سحابية مجانية وتجديدها بعد ذلك اختياري.</p></details>
+      <details><summary>هل تغطون المستشفيات والعيادات خارج الرياض وجدة؟</summary><p>نعم، نغطي جميع مدن المملكة (الرياض، جدة، مكة، المدينة، الدمام، الخبر، وأبها)، وتُوضّح تكلفة الانتقال لأي مدينة خارج نطاق الفريق مقدمًا في العرض المكتوب.</p></details>
+      <details><summary>ماذا لو كان المستشفى أو المركز الطبي لا يزال تحت الإنشاء؟</summary><p>بالتكامل مع شقيقتنا Graphics House ننتج لك صورًا معمارية 3D وجولة افتراضية 360° من مخططات CAD المعتمدة لاستقطاب الكوادر والمستثمرين قبل الافتتاح.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="request" class="travertine">
   <div class="wrap">
     <div class="form-split">
@@ -504,6 +566,30 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
     </div>
   </div>
 </section>
+
+<section class="adband adband-v3" aria-label="خدمات مكملة لمشروعك">
+    <div class="wrap">
+      <div class="adband-head">
+        <p class="adband-kicker">خدمات مكملة لمشروعك</p>
+        <p class="adband-sub">منظومة الإطلاق السريع · مجموعة تسامي</p>
+      </div>
+      <div class="ad-deck">
+        <a class="ad-card" href="https://vstaro.com/booths.html" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">أجنحة المعارض · VSTARO</span><img src="/assets/img/ads/ad-booth.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">عندك معرض قريب؟</span><span class="ad-desc">جناحك يستحق أن يُرى من الممر الأول. صمّمه على مقاس قطعتك وتراه 3D قبل أن يُبنى.</span><span class="ad-cta">اطلب تصور جناحك <span class="ad-arr" aria-hidden="true">←</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/property-content-engine" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">محرك محتوى العقار · Bees Motion</span><img src="/assets/img/ads/ad-content.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">عندك صور لمشروعك بلا ريلز؟</span><span class="ad-desc">نحوّل صورك ورندراتك الجاهزة إلى ريلز 60fps تبيع مشروعك خلال 5 أيام بدون تصوير جديد.</span><span class="ad-cta">استعرض باقات الريلز <span class="ad-arr" aria-hidden="true">←</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/video-production" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">تصوير وإنتاج · Bees Motion</span><img src="/assets/img/ads/ad-video.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">تحتاج تصوير فيديو وإنتاج فني؟</span><span class="ad-desc">نصل إلى موقع مشروعك ونصوّر الداخلي والخارجي والجوي وننتج فيلم إطلاقك كاملًا.</span><span class="ad-cta">اطلب تصوير مشروعك <span class="ad-arr" aria-hidden="true">←</span></span></span>
+        </a>
+      </div>
+      <p style="margin-top:.9rem;font-size:.86rem;color:var(--muted);text-align:center">ملاحظة: المشاهد الحيّة المتحركة والتعليق الصوتي الظاهرة في نموذج رفال هي <strong>ترقية اختيارية (+3,000 ر.س)</strong>؛ الباقات الأساسية تشمل جولة بانوراما 360° ثابتة بدقة 4K.</p>
+    </div>
+  </section>
 
 <footer>
   <div class="wrap">

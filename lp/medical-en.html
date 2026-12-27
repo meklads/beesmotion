@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/adband-v3.css?v=1">
 <script src="/assets/js/site-config.js"></script>
 <script>(function(){var id=(window.BM_SITE||{}).ga4MeasurementId;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+(id||"AW-18621759492");document.head.appendChild(s);gtag("js",new Date());if(id)gtag("config",id);gtag("config","AW-18621759492");})();</script>
 <style>
@@ -236,6 +237,30 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
  .f-row{grid-template-columns:1fr}
  .strip-item + .strip-item::before{display:none}
 }
+
+/* v2 Fast-Launch Luxury Additions */
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.56) saturate(.94)}
+.clients{background:#fff;border-bottom:1px solid var(--line);padding-block:1.9rem}
+.clients-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.clients-lbl{font-size:.84rem;color:var(--muted);font-weight:600;flex:none}
+.clients-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem 2rem}
+.clients-row img{height:34px;width:auto;max-width:112px;object-fit:contain;filter:grayscale(1);opacity:.72;transition:filter .25s,opacity .25s}
+.clients-row img:hover{filter:none;opacity:1}
+.panorama{position:relative;width:100%;height:clamp(260px,40vw,480px);overflow:hidden;background:var(--emerald)}
+.panorama img{width:100%;height:100%;object-fit:cover;display:block}
+.panorama::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,31,22,.14) 0%,transparent 35%,rgba(6,31,22,.64) 100%);pointer-events:none}
+.panorama-cap{position:absolute;bottom:1.25rem;inset-inline-start:var(--gut);z-index:2;color:rgba(255,255,255,.88);font-size:.82rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pillar-cta{margin-top:1.15rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:600;color:var(--emerald-2);border-bottom:1.5px solid var(--gold);padding-bottom:.2rem;align-self:flex-start;transition:color .2s}
+.pillar-cta:hover{color:#8a6829}
+.proof-ctas{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.faq-list{max-width:52rem;margin-inline:auto;display:grid;gap:.85rem}
+.faq-list details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.15rem 1.35rem;transition:border-color .2s,box-shadow .2s}
+.faq-list details[open]{border-color:rgba(192,156,93,.55);box-shadow:0 12px 30px rgba(6,31,22,.06)}
+.faq-list summary{font-weight:600;color:var(--emerald-2);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1rem}
+.faq-list summary::after{content:"+";font-size:1.25rem;color:var(--gold);font-weight:500;flex:none}
+.faq-list details[open] summary::after{content:"-"}
+.faq-list details p{margin-top:.75rem;color:var(--muted);font-size:.94rem;line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -259,7 +284,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
 </header>
 
 <section class="hero">
-  <img class="hero-bg" src="/assets/img/pages/med-hero.webp" alt="Bees Motion Healthcare Production & 360 Virtual Tours" fetchpriority="high">
+  <video class="hero-vid" autoplay muted loop playsinline poster="/assets/img/lp-medical/vip-hospital-atrium.webp"><source src="/assets/video/lp-production/GH-Marketing-Media-Production.mp4" type="video/mp4"></video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-lockup">
@@ -282,6 +307,22 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
 <div class="strip-item"><b>4 to 6 Days</b><span>On-site 4K capture and 360° virtual tour delivery</span></div>
 <div class="strip-item"><b>Full Ownership</b><span>Standalone digital asset with zero mandatory subscriptions</span></div>
 <div class="strip-item"><b>Arabic + English</b><span>Bilingual medical storytelling for every patient segment</span></div></div>
+  </div>
+</section>
+
+<section class="clients" aria-label="Trusted By">
+  <div class="wrap clients-in">
+    <span class="clients-lbl">Selected Group Clients (Bees Motion &amp; Graphics House):</span>
+    <div class="clients-row">
+      <img src="/assets/img/clients-v4/imc-150x150.png" alt="IMC" loading="lazy">
+      <img src="/assets/img/clients-v4/hilton.png" alt="Hilton" loading="lazy">
+      <img src="/assets/img/clients-v4/rafal.png" alt="Rafal" loading="lazy">
+      <img src="/assets/img/clients-v4/mwl.png" alt="MWL" loading="lazy">
+      <img src="/assets/img/clients-v4/al-owla.png" alt="Al-Owla" loading="lazy">
+      <img src="/assets/img/clients-v4/anan-eskan.png" alt="Anan Eskan" loading="lazy">
+      <img src="/assets/img/clients-v4/khatib-alami.png" alt="Khatib & Alami" loading="lazy">
+      <img src="/assets/img/clients-v4/toyota.png" alt="Toyota" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -320,6 +361,7 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
     <h3>Interactive 360° Facility Tours</h3>
     <p>Let patients and families explore your reception, clinics, and VIP suites from their phone before visiting.</p>
     <ul class="checklist"><li>On-site 4K panoramic capture across 6 to 10 key stations</li><li>Interactive department hotspots and direct WhatsApp booking button</li><li>Works on website, mobile, and reception screens (including Offline mode)</li></ul>
+    <a class="pillar-cta" href="/lp/virtual-tours-360-en#demo" target="_blank" rel="noopener">View Live 360° Tour Example</a>
   </div>
 </article>
 <article class="pillar">
@@ -341,6 +383,11 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
   </div>
 </article></div>
   </div>
+</section>
+
+<section class="panorama" aria-label="Illustrative benchmark of five-star private hospital architecture">
+  <img src="/assets/img/lp-medical/vip-hospital-atrium.webp" alt="Illustrative benchmark of five-star private hospital architecture" loading="lazy">
+  <span class="panorama-cap">Illustrative visual reflecting the calm, hospitality-grade standard we bring to healthcare production.</span>
 </section>
 
 <section id="proof" class="sec">
@@ -367,9 +414,9 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
         <span class="eyebrow">Documented Case Study</span>
         <h3>Explore Our Full Year Production Partnership with IMC Jeddah</h3>
         <p>See how a connected medical content system elevated IMC's brand presence and patient engagement across campaigns.</p>
-        <a class="btn btn-gold" href="/case-study-imc.html">Read Full IMC Case Study</a>
+        <div class="proof-ctas"><a class="btn btn-gold" href="/case-study-imc.html">Read Full IMC Case Study</a><a class="btn btn-outline-light" href="/lp/virtual-tours-360-en#demo" target="_blank" rel="noopener">View Live 360° Tour Example</a></div>
       </div>
-      <div class="media-box"><img src="/assets/img/lp/site-caseimc-en.webp" alt="IMC Jeddah Healthcare Case Study"></div>
+      <div class="media-box"><video controls playsinline preload="metadata" poster="/assets/img/lp/site-caseimc-en.webp"><source src="/assets/video/lp-production/GH-Marketing-Media-Production.mp4" type="video/mp4"></video></div>
     </div>
   </div>
 </section>
@@ -453,6 +500,21 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
   </div>
 </section>
 
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2>Clear Answers Before Your Medical Shoot</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>Will filming disrupt clinic operations or patient privacy?</summary><p>Never. Our crew schedules cleanly around clinic hours in low-traffic windows, following strict hospital privacy and sterile-zone protocols proven during our full year inside IMC Jeddah.</p></details>
+      <details><summary>Do we own the 360° virtual tour files outright?</summary><p>Yes. Upon final payment and delivery, you receive full ownership of the final tour files with zero mandatory monthly fees. Year 1 cloud hosting is included, and renewal afterward is optional.</p></details>
+      <details><summary>Do you cover hospitals and clinics across all Saudi cities?</summary><p>Yes. We serve Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and across KSA. Any out-of-city travel costs are quoted transparently upfront.</p></details>
+      <details><summary>What if our medical facility is still under construction?</summary><p>Together with our sister studio Graphics House, we produce architectural 3D renders and a full 360° virtual tour directly from your finalized CAD drawings before opening day.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="request" class="travertine">
   <div class="wrap">
     <div class="form-split">
@@ -504,6 +566,30 @@ footer{background:var(--emerald);color:rgba(255,255,255,.78);padding-block:3.2re
     </div>
   </div>
 </section>
+
+<section class="adband adband-v3" aria-label="Complementary Launch Services">
+    <div class="wrap">
+      <div class="adband-head">
+        <p class="adband-kicker">Complementary Launch Services</p>
+        <p class="adband-sub">Fast-Launch Ecosystem · Tasami Group</p>
+      </div>
+      <div class="ad-deck">
+        <a class="ad-card" href="https://vstaro.com/en/booths.html" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Exhibition Booths · VSTARO</span><img src="/assets/img/ads/ad-booth.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Exhibiting at an Upcoming Show?</span><span class="ad-desc">Your booth deserves attention from the first aisle. See it in full 3D built to your plot before construction.</span><span class="ad-cta">Request Your 3D Concept <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/property-content-engine-en" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Property Content · Bees Motion</span><img src="/assets/img/ads/ad-content.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Have Project Photos Without Reels?</span><span class="ad-desc">We turn your existing photos and renders into 60fps sales reels in 5 days with zero new filming.</span><span class="ad-cta">Explore Reel Packages <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+        <a class="ad-card" href="https://beesmotion.com/lp/video-production-en" target="_blank" rel="noopener">
+          <span class="ad-media"><span class="ad-badge">Video Production · Bees Motion</span><img src="/assets/img/ads/ad-video.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="ad-body"><span class="ad-title">Need On-Site Filming &amp; Film?</span><span class="ad-desc">Our crew comes to your project site for interior, exterior and aerial filming, delivered ready to launch.</span><span class="ad-cta">Book Your Project Film <span class="ad-arr" aria-hidden="true">→</span></span></span>
+        </a>
+      </div>
+      <p style="margin-top:.9rem;font-size:.86rem;color:var(--muted);text-align:center">Note: The living animated scenes and voiceover shown in the Rafal demo are an <strong>optional upgrade (+3,000 SAR)</strong>; base packages include static 4K 360° panoramas.</p>
+    </div>
+  </section>
 
 <footer>
   <div class="wrap">
