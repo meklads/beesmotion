@@ -473,6 +473,16 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 .vr-live-vid.gate-once.on{animation:vrGateDrift 8.2s cubic-bezier(.37,0,.63,1) forwards!important}
 @keyframes vrGateDrift{0%{transform:scale(1.04) translate3d(0,0,0)}42%{transform:scale(1.07) translate3d(2.2%,-0.2%,0)}82%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.0) translate3d(0,0,0)}}
 .vr-live-vid.dissolving{transition:opacity 1.15s cubic-bezier(.4,0,.2,1)!important;opacity:0!important}
+
+/* Editorial Depth & RTL Phone Polish (v2026-12-27) */
+.ltr-phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.sec{background:linear-gradient(180deg,#fdfcf9 0%,#f7f4ed 100%)}
+.sec-soft,.sec-alt{background:radial-gradient(1100px 520px at 85% 0%,rgba(201,162,74,.08),transparent 62%),linear-gradient(180deg,#f5f1e8 0%,#efe9dc 100%)}
+.sec-dark,.adband-v3{background-image:radial-gradient(900px 420px at 18% 0%,rgba(201,162,74,.11),transparent 60%),radial-gradient(800px 420px at 88% 100%,rgba(16,84,58,.24),transparent 62%)}
+.pr-card,.addon-item,.cap-card,.prob-card,.step-card,.card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease;box-shadow:0 8px 26px rgba(10,31,24,.05)}
+.pr-card:hover,.addon-item:hover,.cap-card:hover,.prob-card:hover,.step-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,31,24,.09)}
+.req-box,.form-card{box-shadow:0 20px 50px rgba(10,31,24,.08);border:1px solid rgba(13,44,34,.09)}
+
 </style>
 </head>
 <body>
@@ -496,7 +506,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 <main>
   <!-- 1. Full-Bleed Architectural Hero -->
   <section class="hero">
-    <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="Rafal Pavilions — 360° Virtual Tour" width="1600" height="900" fetchpriority="high">
+    <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="Rafal Pavilions 360° Virtual Tour" width="1600" height="900" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-pill">Interactive 360° Sales Experience · 4K Standard (8K Upgrade) · Bees Motion</div>
@@ -698,8 +708,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   <section class="sec travertine" id="film">
     <div class="wrap">
       <p class="eyebrow">Live Sample · Launch Commercial Service</p>
-      <h2>We Also Craft Your Project's Cinematic Launch Ad — Live Sample</h2>
-      <p class="lead">Alongside your interactive 360° tour, we design and produce a punchy 20-second 60fps launch commercial showcasing your project's key advantages and brand — ready immediately for YouTube, Instagram, and LinkedIn campaigns, just like this Rafal Pavilions sample.</p>
+      <h2>We Also Produce Your Cinematic Launch Ad (Live Sample)</h2>
+      <p class="lead">Alongside your interactive 360° tour, we design and produce a punchy 20-second 60fps launch commercial showcasing your project's key advantages and brand, ready immediately for YouTube, Instagram, and LinkedIn campaigns, just like this Rafal Pavilions sample.</p>
       <div class="film-box" style="background:#061f16">
         <video controls playsinline preload="metadata" poster="/assets/video/rafal-launch-ad-en-poster.jpg" src="/assets/video/rafal-launch-ad-en.mp4" style="width:100%;height:100%;display:block;object-fit:cover" aria-label="Sample cinematic launch commercial for Rafal Pavilions produced by Bees Motion"></video>
       </div>
@@ -721,7 +731,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
         </div>
         <div class="road-step" data-n="02">
           <h3>4K Station Production</h3>
-          <p>We produce and architecturally grade every 360° station—aerial, gate, courtyard, and interiors.</p>
+          <p>We produce and architecturally grade every 360° station: aerial, gate, courtyard, and interiors.</p>
         </div>
         <div class="road-step" data-n="03">
           <h3>Interactive Branding</h3>
@@ -736,24 +746,24 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     </div>
   </section>
 
-  <!-- 7.2. What Sets Us Apart (Value Differentiation — Zero Competitor Names) -->
+  <!-- 7.2. What Sets Us Apart -->
   <section class="sec" id="why-us" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="split-grid">
         <div class="split-text">
           <p class="eyebrow">Built for Real Estate Sales</p>
           <h2>What Sets Us Apart</h2>
-          <p>We don't hand you a generic software subscription—we build a <strong>standalone sales asset</strong> tailored for Saudi &amp; GCC developers, engineered to convert across ads, sales lounges, and exhibitions.</p>
+          <p>You receive a <strong>standalone sales asset</strong> that you own outright, built for Saudi &amp; GCC developers to convert buyers across ads, sales lounges, and exhibitions.</p>
           <ul class="split-list">
             <li><span><strong>Full Ownership of Final Tour Files Upon Delivery:</strong> Ownership of the final deployment-ready interactive tour package (HTML/Media) transfers upon final payment and delivery (excludes raw 3D source files such as 3ds Max/CAD unless agreed separately). Includes 12 months of fast SSL cloud hosting, with optional 950 SAR/year renewal or self-hosting anytime.</span></li>
             <li><span><strong>Offline Mode for Exhibitions &amp; Lounges:</strong> Includes a self-contained offline ZIP package ready to run locally on laptops and touchscreens at major expos like Cityscape and Restatex even when venue Wi-Fi drops.</span></li>
             <li><span><strong>Engineered for Conversion &amp; Retargeting:</strong> Built-in WhatsApp actions, native Arabic RTL + English UI, and direct Meta Pixel &amp; Google Ads tracking.</span></li>
-            <li><span><strong>Turnkey 4K Production:</strong> Zero DIY software to learn—share your renders, CAD plans, or site and receive a live 4K interactive tour in days.</span></li>
+            <li><span><strong>Turnkey 4K Production:</strong> Zero DIY software to learn. Share your renders, CAD plans, or site and receive a live 4K interactive tour in days.</span></li>
             <li><span><strong>One Team for Your Entire Launch:</strong> Bees Motion &amp; Graphics House align your 360° tour seamlessly with your brand identity, PDF brochure, landing page, and ad reels.</span></li>
           </ul>
         </div>
         <div class="split-media">
-          <img src="/assets/img/lp-360/rafal-building-pano-v7.jpg" alt="Rafal Pavilions Architecture — 4K Interactive 360° Virtual Tour" loading="lazy" width="1600" height="800">
+          <img src="/assets/img/lp-360/rafal-building-pano-v7.jpg" alt="Rafal Pavilions Architecture 4K Interactive 360° Virtual Tour" loading="lazy" width="1600" height="800">
         </div>
       </div>
       <p style="margin-top:.9rem;font-size:.86rem;color:var(--muted);text-align:center">Note: The living animated scenes and voiceover shown in the Rafal demo are an <strong>optional upgrade (+3,000 SAR)</strong>; base packages include static 4K 360° panoramas.</p>
@@ -768,15 +778,15 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       <p class="lead">Select your base 360° package (digital tour or on-site capture), then check any optional 3D CAD production or living-motion upgrades below to see your estimated total instantly.</p>
 
       <div class="pr-grid" id="pkgGrid">
-        <article class="pr-card featured is-selected" data-pkg-card data-name="Digital 360° Tour (6–10 stations)" data-price="4900" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">
+        <article class="pr-card featured is-selected" data-pkg-card data-name="Digital 360° Tour (6 to 10 stations)" data-price="4900" data-pick="Tour From Existing Assets (6 to 10 stations · From 4,900 SAR)">
           <button type="button" class="pick-chk" aria-label="Select this package" aria-pressed="true">✓</button>
           <span class="pr-tag">Most Popular · Static 360° Panoramas</span>
           <h3>Digital 360° Tour (Assets or CAD)</h3>
-          <p class="pr-sub">For projects with existing 3D renders—or CAD drawings when paired with one of our 3D Production add-ons below.</p>
+          <p class="pr-sub">For projects with existing 3D renders, or CAD drawings when paired with one of our 3D Production add-ons below.</p>
           <div class="pr-price">
             <span class="pr-from">Starting from</span>
             <div class="pr-amt">4,900 <small>SAR</small></div>
-            <span class="pr-meta">Delivery in 3 – 5 business days (existing assets) · Excl. VAT</span>
+            <span class="pr-meta">Delivery in 3 to 5 business days (existing assets) · Excl. VAT</span>
           </div>
           <ul class="pr-list">
             <li><strong>6 to 10</strong> static 4K Ultra-HD 360° panoramic stations</li>
@@ -784,10 +794,10 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>Interactive radar mini-map + Offline Mode package for exhibitions</li>
             <li>Ownership of final tour files upon delivery + 12-month SSL cloud hosting (optional 950 SAR/yr renewal)</li>
           </ul>
-          <a class="btn btn-gold" href="#request" data-pick="Tour From Existing Assets (6–10 stations · From 4,900 SAR)">Select This Package →</a>
+          <a class="btn btn-gold" href="#request" data-pick="Tour From Existing Assets (6 to 10 stations · From 4,900 SAR)">Select This Package →</a>
         </article>
 
-        <article class="pr-card" data-pkg-card data-name="On-Site 360° Capture (6–10 stations)" data-price="5500" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">
+        <article class="pr-card" data-pkg-card data-name="On-Site 360° Capture (6 to 10 stations)" data-price="5500" data-pick="On-Site 360° Capture (6 to 10 stations · From 5,500 SAR)">
           <button type="button" class="pick-chk" aria-label="Select this package" aria-pressed="false">✓</button>
           <span class="pr-tag">For Completed Properties</span>
           <h3>On-Site 360° Capture</h3>
@@ -795,7 +805,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           <div class="pr-price">
             <span class="pr-from">Starting from</span>
             <div class="pr-amt">5,500 <small>SAR</small></div>
-            <span class="pr-meta">Delivery in 4 – 6 business days · Excl. VAT</span>
+            <span class="pr-meta">Delivery in 4 to 6 business days · Excl. VAT</span>
           </div>
           <ul class="pr-list">
             <li>Professional on-site 360° capture for <strong>6 to 10 stations</strong> with HDR grading</li>
@@ -803,7 +813,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>Full room-to-room linking + interactive radar map + Offline Mode package</li>
             <li>Ownership of final tour files upon delivery + 12-month SSL cloud hosting (optional 950 SAR/yr renewal)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="On-Site 360° Capture (6–10 stations · From 5,500 SAR)">Select This Package →</a>
+          <a class="btn btn-emerald" href="#request" data-pick="On-Site 360° Capture (6 to 10 stations · From 5,500 SAR)">Select This Package →</a>
         </article>
       </div>
 
@@ -825,31 +835,31 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
               </div>
               <span class="addon-price">+3,000 SAR</span>
             </div>
-            <p>Upgrade 4–6 key stations from static panoramas into living motion scenes (water, vehicles, people, foliage) with architectural voiceover, soundtrack &amp; ambient SFX.</p>
+            <p>Upgrade 4 to 6 key stations from static panoramas into living motion scenes (water, vehicles, people, foliage) with architectural voiceover, soundtrack &amp; ambient SFX.</p>
           </div>
 
-          <div class="addon-item" data-addon-card data-group="cad3d" data-name="3D Production: Single Building from CAD (6–10 Panoramas)" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="addon-item" data-addon-card data-group="cad3d" data-name="3D Production: Single Building from CAD (6 to 10 Panoramas)" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
             <button type="button" class="pick-chk" aria-label="Add Single Building 3D Production" aria-pressed="false">✓</button>
             <div class="addon-top">
               <div>
                 <span class="addon-badge">From CAD · Single Building</span>
-                <h4>3D Production: Single Building (6–10 360°s)</h4>
+                <h4>3D Production: Single Building (6 to 10 360°s)</h4>
               </div>
               <span class="addon-price">+8,000 SAR</span>
             </div>
-            <p>We take finalized CAD drawings and produce 6–10 architectural 3D panoramas for 1 building (villa, boutique hotel, or clinic up to 3 floors / 1 unit type) with 2 visual revision rounds.</p>
+            <p>We take finalized CAD drawings and produce 6 to 10 architectural 3D panoramas for 1 building (villa, boutique hotel, or clinic up to 3 floors / 1 unit type) with 2 visual revision rounds.</p>
           </div>
 
-          <div class="addon-item" data-addon-card data-group="cad3d" data-name="3D Production: Large Project from CAD (12–20 Renders + 360°)" data-price="15000" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="addon-item" data-addon-card data-group="cad3d" data-name="3D Production: Large Project from CAD (12 to 20 Renders + 360°)" data-price="15000" role="checkbox" aria-checked="false" tabindex="0">
             <button type="button" class="pick-chk" aria-label="Add Large Project 3D Production" aria-pressed="false">✓</button>
             <div class="addon-top">
               <div>
                 <span class="addon-badge">From CAD · Large Project</span>
-                <h4>3D Production: Large Project (12–20 Renders + 360°)</h4>
+                <h4>3D Production: Large Project (12 to 20 Renders + 360°)</h4>
               </div>
               <span class="addon-price">+15,000 SAR</span>
             </div>
-            <p>From finalized CAD drawings: 12–20 varied 3D renders (bird's-eye, eye-level, interior &amp; exterior) plus panoramic renders covering your 360° stations (up to 2 buildings or masterplan) with 2 visual revisions.</p>
+            <p>From finalized CAD drawings: 12 to 20 varied 3D renders (bird's-eye, eye-level, interior &amp; exterior) plus panoramic renders covering your 360° stations (up to 2 buildings or masterplan) with 2 visual revisions.</p>
           </div>
 
           <div class="addon-item" data-addon-card data-name="Cinematic Launch Ad (20s · 60fps)" data-price="3500" role="checkbox" aria-checked="false" tabindex="0">
@@ -861,7 +871,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
               </div>
               <span class="addon-price">+3,500 SAR</span>
             </div>
-            <p>High-impact 1080p·60fps launch commercial with architectural headlines, licensed soundtrack &amp; your branding (Arabic or English — ready for YouTube, Instagram &amp; LinkedIn).</p>
+            <p>High-impact 1080p·60fps launch commercial with architectural headlines, licensed soundtrack &amp; your branding (Arabic or English, ready for YouTube, Instagram &amp; LinkedIn).</p>
           </div>
 
           <div class="addon-item" data-addon-card data-name="Project Brand Identity" data-price="5000" role="checkbox" aria-checked="false" tabindex="0">
@@ -879,7 +889,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
               <h4>Complete PDF Sales Brochure</h4>
               <span class="addon-price">+8,000 SAR</span>
             </div>
-            <p>Full sales catalogue featuring project specs, floor plans, and visuals—ready for WhatsApp and print.</p>
+            <p>Full sales catalogue featuring project specs, floor plans, and visuals, ready for WhatsApp and print.</p>
           </div>
 
           <div class="addon-item" data-addon-card data-name="Custom Landing Page + 1-Yr Hosting" data-price="4500" role="checkbox" aria-checked="false" tabindex="0">
@@ -925,7 +935,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
         </a>
         <a class="ad-card" href="https://beesmotion.com/lp/property-content-engine-en" target="_blank" rel="noopener">
           <span class="ad-media"><span class="ad-badge">Property Content · Bees Motion</span><img src="/assets/img/ads/ad-content.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="ad-body"><span class="ad-title">Have Project Photos Without Reels?</span><span class="ad-desc">We turn your existing photos and renders into 60fps sales reels in 5 days — with zero new filming.</span><span class="ad-cta">Explore Reel Packages <span class="ad-arr" aria-hidden="true">→</span></span></span>
+          <span class="ad-body"><span class="ad-title">Have Project Photos Without Reels?</span><span class="ad-desc">We turn your existing photos and renders into 60fps sales reels in 5 days with zero new filming.</span><span class="ad-cta">Explore Reel Packages <span class="ad-arr" aria-hidden="true">→</span></span></span>
         </a>
         <a class="ad-card" href="https://beesmotion.com/lp/video-production-en" target="_blank" rel="noopener">
           <span class="ad-media"><span class="ad-badge">Video Production · Bees Motion</span><img src="/assets/img/ads/ad-video.webp" alt="" loading="lazy" decoding="async"></span>
@@ -953,11 +963,11 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <label>Tour Package <i>*</i>
               <select name="pack" required>
                 <option value="">Select</option>
-                <option>Tour From Existing Assets (6–10 stations · From 4,900 SAR)</option>
-                <option>On-Site 360° Capture (6–10 stations · From 5,500 SAR)</option>
+                <option>Tour From Existing Assets (6 to 10 stations · From 4,900 SAR)</option>
+                <option>On-Site 360° Capture (6 to 10 stations · From 5,500 SAR)</option>
                 <option>360° Tour + 3D Production from CAD (+8,000 or +15,000 SAR)</option>
                 <option>360° Tour + Launch Add-Ons (Identity / Brochure / Landing Page)</option>
-                <option>Not sure yet — help me choose</option>
+                <option>Not sure yet, help me choose</option>
               </select>
             </label>
           </div>
@@ -995,7 +1005,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           <label class="req-chk"><input type="checkbox" name="consent" required><span>I agree to be contacted by Bees Motion regarding my request.</span></label>
           <button class="btn btn-gold" type="submit">Send Tour Request →</button>
           <p id="msg" class="req-msg" role="status" aria-live="polite"></p>
-          <p class="req-alt">Or message us directly: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">WhatsApp +966 50 278 6513</a></p>
+          <p class="req-alt">Or message us directly: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">WhatsApp <bdi dir="ltr" class="ltr-phone">+966 50 278 6513</bdi></a></p>
         </form>
         <aside class="req-aside">
           <h3>What Happens Next?</h3>
@@ -1013,8 +1023,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 
 <footer>
   <div class="wrap">
-    <p>Bees Motion — Marketing &amp; Content Production, part of Tasami Group.</p>
-    <p>WhatsApp: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr">+966 50 278 6513</a></p>
+    <p>Bees Motion, Marketing &amp; Content Production, part of Tasami Group.</p>
+    <p>WhatsApp: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr"><bdi dir="ltr" class="ltr-phone">+966 50 278 6513</bdi></a></p>
   </div>
 </footer>
 
@@ -1042,7 +1052,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   window.addEventListener("scroll",sync,{passive:true});sync();
 })();
 
-/* Next-Gen Luxury VR 360 Engine (Rafal Pavilions v7 4K — EN) */
+/* Next-Gen Luxury VR 360 Engine (Rafal Pavilions v7 4K, EN) */
 (function(){
   "use strict";
   var el=document.getElementById("tour360");
@@ -1122,8 +1132,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   }
 
   var STORY={
-    aerial:{k:"01 / 08 · MASTERPLAN OVERVIEW",b:"An elevated perspective revealing how the low-rise office pavilions frame the lush pedestrian spine and central water courtyard—balancing privacy with calm biophilic architecture.",t:["Integrated Masterplan","Lush Courtyards","Office Pavilions"]},
-    gate:{k:"02 / 08 · EXECUTIVE ARRIVAL",b:"A controlled arrival experience defined by warm natural travertine cladding, dark architectural steel framing, and smart access—setting a boutique hospitality tone from the very first glance.",t:["Smart Access","Natural Travertine","Executive Entry"]},
+    aerial:{k:"01 / 08 · MASTERPLAN OVERVIEW",b:"An elevated perspective revealing how the low-rise office pavilions frame the lush pedestrian spine and central water courtyard, balancing privacy with calm biophilic architecture.",t:["Integrated Masterplan","Lush Courtyards","Office Pavilions"]},
+    gate:{k:"02 / 08 · EXECUTIVE ARRIVAL",b:"A controlled arrival experience defined by warm natural travertine cladding, dark architectural steel framing, and smart access, setting a boutique hospitality tone from the very first glance.",t:["Smart Access","Natural Travertine","Executive Entry"]},
     axis:{k:"03 / 08 · LANDSCAPE BOULEVARD",b:"A shaded pedestrian promenade lined with palms and flowering purple jacaranda trees, guiding visitors seamlessly from the security gate into the central fountain plaza.",t:["Jacaranda Canopy","Stone Promenade","Architectural Lighting"]},
     fountain:{k:"04 / 08 · ARCHITECTURAL HEART",b:"The Central Fountain Plaza unites every office pavilion around tranquil moving water, shaded timber lounge seating, and sun-dappled travertine walkways.",t:["Central Water Feature","Shaded Lounges","Living Audio Scene"]},
     building:{k:"05 / 08 · PAVILION FACADES",b:"Refined contemporary elevations pairing natural travertine stone, warm vertical timber louvers, and floor-to-ceiling insulated glazing that floods interiors with daylight.",t:["Timber Louvers","Insulated Glazing","Travertine Cladding"]},
@@ -1131,7 +1141,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     openoffice:{k:"07 / 08 · OPEN WORKSPACES",b:"Flexible executive floorplates with glass-partitioned meeting suites and uninterrupted panoramic views across the landscaped gardens.",t:["Flexible Floorplate","Garden Views","Glass Meeting Suites"]},
     office:{k:"08 / 08 · EXECUTIVE SUITE",b:"A serene leadership suite finished in bespoke architectural millwork, balanced ambient daylight, and a private lounge tailored for high-level decision making.",t:["Bespoke Millwork","Private Lounge","Ambient Daylight"]}
   };
-  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions — Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”",lobby:"“Step inside the Main Reception Lobby — a serene hospitality entrance finished in honed travertine stone, warm fluted oak timber, and soft architectural lighting designed to welcome executive guests and investors.”",openoffice:"“Explore the Open Workspaces — sunlit, flexible floorplates where timber workstations, biophilic greenery, and glass meeting suites bring executive teams together in effortless focus.”",office:"“And finally, the Executive Suite — a private corner sanctuary of bespoke walnut millwork, warm leather seating, and panoramic garden views crafted for decisive leadership.”"};
+  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions, Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”",lobby:"“Step inside the Main Reception Lobby — a serene hospitality entrance finished in honed travertine stone, warm fluted oak timber, and soft architectural lighting designed to welcome executive guests and investors.”",openoffice:"“Explore the Open Workspaces — sunlit, flexible floorplates where timber workstations, biophilic greenery, and glass meeting suites bring executive teams together in effortless focus.”",office:"“And finally, the Executive Suite — a private corner sanctuary of bespoke walnut millwork, warm leather seating, and panoramic garden views crafted for decisive leadership.”"};
   var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
   var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
   var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
@@ -1666,7 +1676,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       totalEl.innerHTML=fmt(st.sum)+" <small>SAR</small>";
       if(mobVal) mobVal.innerHTML=fmt(st.sum)+" <small>SAR</small>";
       if(mobLbl) mobLbl.textContent="Est. Total · "+(st.addons.length?("Package + "+st.addons.length+" add-on"+(st.addons.length>1?"s":"")):"Base Package");
-      var summary="Selection: "+names.join(" | ")+" — Estimated Total: "+fmt(st.sum)+" SAR (Excl. VAT)";
+      var summary="Selection: "+names.join(" | ")+" | Estimated Total: "+fmt(st.sum)+" SAR (Excl. VAT)";
       var waHref="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
       if(waBtn) waBtn.href=waHref;
       if(mobWa) mobWa.href=waHref;

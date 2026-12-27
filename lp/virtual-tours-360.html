@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#061f16">
-<title>جولات افتراضية 360° للمشاريع العقارية | بيزموشن — Bees Motion</title>
+<title>جولات افتراضية 360° للمشاريع العقارية | بيزموشن (Bees Motion)</title>
 <meta name="description" content="جولات افتراضية 360° فائقة الدقة للمشاريع العقارية والتجارية من بيزموشن: من البوابة إلى المكتب التنفيذي، من رندراتك ومخططاتك أو من تصوير واقعي لموقعك، بخريطة تفاعلية وجولة آلية جاهزة لصالات البيع والحملات.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://beesmotion.com/lp/virtual-tours-360">
@@ -492,6 +492,16 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 .vr-live-vid.gate-once.on{animation:vrGateDrift 8.2s cubic-bezier(.37,0,.63,1) forwards!important}
 @keyframes vrGateDrift{0%{transform:scale(1.04) translate3d(0,0,0)}42%{transform:scale(1.07) translate3d(2.2%,-0.2%,0)}82%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.0) translate3d(0,0,0)}}
 .vr-live-vid.dissolving{transition:opacity 1.15s cubic-bezier(.4,0,.2,1)!important;opacity:0!important}
+
+/* Editorial Depth & RTL Phone Polish (v2026-12-27) */
+.ltr-phone{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.sec{background:linear-gradient(180deg,#fdfcf9 0%,#f7f4ed 100%)}
+.sec-soft,.sec-alt{background:radial-gradient(1100px 520px at 85% 0%,rgba(201,162,74,.08),transparent 62%),linear-gradient(180deg,#f5f1e8 0%,#efe9dc 100%)}
+.sec-dark,.adband-v3{background-image:radial-gradient(900px 420px at 18% 0%,rgba(201,162,74,.11),transparent 60%),radial-gradient(800px 420px at 88% 100%,rgba(16,84,58,.24),transparent 62%)}
+.pr-card,.addon-item,.cap-card,.prob-card,.step-card,.card{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .26s ease;box-shadow:0 8px 26px rgba(10,31,24,.05)}
+.pr-card:hover,.addon-item:hover,.cap-card:hover,.prob-card:hover,.step-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,31,24,.09)}
+.req-box,.form-card{box-shadow:0 20px 50px rgba(10,31,24,.08);border:1px solid rgba(13,44,34,.09)}
+
 </style>
 </head>
 <body>
@@ -515,7 +525,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 <main>
   <!-- 1. Full-Bleed Architectural Hero -->
   <section class="hero">
-    <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="مشروع رفال بافيليونز — جولة افتراضية 360°" width="1600" height="900" fetchpriority="high">
+    <img class="hero-bg" src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="مشروع رفال بافيليونز، جولة افتراضية 360°" width="1600" height="900" fetchpriority="high">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-pill">تجربة بيع تفاعلية 360° · دقة 4K الأساسية (وخيار 8K) · بيزموشن</div>
@@ -670,7 +680,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
         <div class="split-text">
           <p class="eyebrow">لماذا جولة 360°؟</p>
           <h2>زيارة واحدة كاملة لمشروعك، دون أن يسافر المشتري</h2>
-          <p>المشتري أو المستأجر الذي يتجوّل داخل مشروعك من جواله يرى المداخل والساحات والتشطيبات بوضوح قبل أن يطلب مكالمة المبيعات — فتصل لفريقك استفسارات أكثر جاهزية وأقل أسئلة متكررة.</p>
+          <p>المشتري أو المستأجر الذي يتجوّل داخل مشروعك من جواله يرى المداخل والساحات والتشطيبات بوضوح قبل أن يطلب مكالمة المبيعات، فتصل لفريقك استفسارات أكثر جاهزية وأقل أسئلة متكررة.</p>
           <ul class="split-list">
             <li>للمشاريع على الخارطة: نبني الجولة كاملة من الرندرات والمخططات المعتمدة.</li>
             <li>للمشاريع القائمة: نصوّر الموقع الحقيقي بكاميرات 360° احترافية ونعالجه معماريًا.</li>
@@ -718,8 +728,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
   <section class="sec travertine" id="film">
     <div class="wrap">
       <p class="eyebrow">نموذج حي · خدمة إعلانات الإطلاق</p>
-      <h2>ونصمّم لك إعلان الإطلاق السينمائي لمشروعك — وهذا نموذج</h2>
-      <p class="lead">بجانب الجولة التفاعلية 360°، نصمّم وننتج لك إعلان إطلاق سينمائيًا سريعًا (20 ثانية · 60fps) يبرز أبرز مزايا مشروعك وهويتك، جاهزًا فورًا لحملات يوتيوب وإنستجرام ولينكدإن — تمامًا كما تشاهده في هذا النموذج لمشروع رافال بافليونز.</p>
+      <h2>ونصمّم لك إعلان الإطلاق السينمائي لمشروعك (شاهد النموذج)</h2>
+      <p class="lead">بجانب الجولة التفاعلية 360°، نصمّم وننتج لك إعلان إطلاق سينمائيًا سريعًا (20 ثانية · 60fps) يبرز أبرز مزايا مشروعك وهويتك، جاهزًا فورًا لحملات يوتيوب وإنستجرام ولينكدإن، تمامًا كما تشاهده في هذا النموذج لمشروع رافال بافليونز.</p>
       <div class="film-box" style="background:#061f16">
         <video controls playsinline preload="metadata" poster="/assets/video/rafal-launch-ad-ar-poster.jpg" src="/assets/video/rafal-launch-ad-ar.mp4" style="width:100%;height:100%;display:block;object-fit:cover" aria-label="نموذج إعلان إطلاق سينمائي لمشروع رافال بافليونز من إنتاج بيزموشن"></video>
       </div>
@@ -756,14 +766,14 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     </div>
   </section>
 
-  <!-- 7.2. What Sets Us Apart (Value Differentiation — Zero Competitor Names) -->
+  <!-- 7.2. What Sets Us Apart (Value Differentiation) -->
   <section class="sec" id="why-us" style="background:#fff;border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="split-grid">
         <div class="split-text">
           <p class="eyebrow">قيمة مضافة حقيقية</p>
           <h2>ما الذي يميّزنا؟</h2>
-          <p>نحن لا نبيعك اشتراكًا في أداة عرض جاهزة — بل نبني لك <strong>أصلًا بيعيًا مستقلًا</strong> مخصّصًا للسوق السعودي، يعمل في حملاتك وصالات بيعك ومعارضك بلا قيود.</p>
+          <p>نبني لك <strong>أصلًا بيعيًا مستقلًا</strong> تملكه بالكامل ومصمّمًا للسوق السعودي، يعمل في حملاتك وصالات بيعك ومعارضك بلا اشتراكات شهرية إجبارية.</p>
           <ul class="split-list">
             <li><span><strong>ملكية كاملة لملفات الجولة النهائية فور التسليم:</strong> تنتقل ملكية ملفات الجولة التفاعلية النهائية الجاهزة للتشغيل والنشر (HTML/Media) فور السداد والتسليم؛ ولا تشمل ملفات المشروع المصدرية (3ds Max / CAD) إلا باتفاق مستقل. تشمل الباقة استضافة سحابية سريعة SSL لمدة 12 شهرًا، وبعدها يمكنك النقل لاستضافتك الخاصة أو التجديد اختياريًا بـ 950 ر.س/سنة.</span></li>
             <li><span><strong>تعمل بدون إنترنت في المعارض (Offline Mode):</strong> تستلم نسخة محلية مضغوطة جاهزة للتشغيل مباشرة على اللابتوب وشاشات اللمس في المعارض الكبرى مثل سيتي سكيب وريستاتكس حتى عند ضعف أو انقطاع الشبكة.</span></li>
@@ -773,7 +783,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           </ul>
         </div>
         <div class="split-media">
-          <img src="/assets/img/lp-360/rafal-building-pano-v7.jpg" alt="واجهات مشروع رفال بافيليونز — جولة افتراضية 360° بدقة 4K" loading="lazy" width="1600" height="800">
+          <img src="/assets/img/lp-360/rafal-building-pano-v7.jpg" alt="واجهات مشروع رفال بافيليونز، جولة افتراضية 360° بدقة 4K" loading="lazy" width="1600" height="800">
         </div>
       </div>
       <p style="margin-top:.9rem;font-size:.86rem;color:var(--muted);text-align:center">ملاحظة: المشاهد الحيّة المتحركة والتعليق الصوتي الظاهرة في نموذج رفال هي <strong>ترقية اختيارية (+3,000 ر.س)</strong>؛ الباقات الأساسية تشمل جولة بانوراما 360° ثابتة بدقة 4K.</p>
@@ -788,15 +798,15 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       <p class="lead">اختر الباقة الأساسية (جولة رقمية أو تصوير ميداني لموقع قائم)، وأضف ما تحتاجه من خيارات إنتاج 3D من مخططات CAD أو ترقية المشاهد الحيّة ليظهر الإجمالي التقديري فورًا.</p>
 
       <div class="pr-grid" id="pkgGrid">
-        <article class="pr-card featured is-selected" data-pkg-card data-name="جولة بانوراما 360° رقمية (6–10 محطات)" data-price="4900" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">
+        <article class="pr-card featured is-selected" data-pkg-card data-name="جولة بانوراما 360° رقمية (من 6 إلى 10 محطات)" data-price="4900" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">
           <button type="button" class="pick-chk" aria-label="اختيار هذه الباقة" aria-pressed="true">✓</button>
           <span class="pr-tag">الأكثر طلبًا · صور بانوراما 360° ثابتة</span>
           <h3>جولة 360° رقمية (من موادك أو CAD)</h3>
-          <p class="pr-sub">لمن يمتلك رندرات 3D جاهزة — أو يملك مخططات CAD ويريد إضافة إنتاج 3D من الخيارات الاختيارية بالأسفل.</p>
+          <p class="pr-sub">لمن يمتلك رندرات 3D جاهزة، أو يملك مخططات CAD ويريد إضافة إنتاج 3D من الخيارات الاختيارية بالأسفل.</p>
           <div class="pr-price">
             <span class="pr-from">تبدأ من</span>
             <div class="pr-amt">4,900 <small>ر.س</small></div>
-            <span class="pr-meta">التسليم خلال 3 – 5 أيام عمل (للمواد الجاهزة) · قبل الضريبة</span>
+            <span class="pr-meta">التسليم خلال 3 إلى 5 أيام عمل (للمواد الجاهزة) · قبل الضريبة</span>
           </div>
           <ul class="pr-list">
             <li>6 إلى 10 محطات بانوراما 360° ثابتة بدقة 4K Ultra-HD</li>
@@ -807,7 +817,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           <a class="btn btn-gold" href="#request" data-pick="جولة من مواد جاهزة (تبدأ من 4,900 ر.س)">اختر هذه الباقة ←</a>
         </article>
 
-        <article class="pr-card" data-pkg-card data-name="تصوير ميداني 360° لموقع قائم (6–10 محطات)" data-price="5500" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">
+        <article class="pr-card" data-pkg-card data-name="تصوير ميداني 360° لموقع قائم (من 6 إلى 10 محطات)" data-price="5500" data-pick="تصوير ميداني 360° لموقع قائم (6 إلى 10 محطات · تبدأ من 5,500 ر.س)">
           <button type="button" class="pick-chk" aria-label="اختيار هذه الباقة" aria-pressed="false">✓</button>
           <span class="pr-tag">للمشاريع والمواقع القائمة</span>
           <h3>تصوير ميداني 360° لموقع قائم</h3>
@@ -815,7 +825,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           <div class="pr-price">
             <span class="pr-from">تبدأ من</span>
             <div class="pr-amt">5,500 <small>ر.س</small></div>
-            <span class="pr-meta">التسليم خلال 4 – 6 أيام عمل · قبل الضريبة</span>
+            <span class="pr-meta">التسليم خلال 4 إلى 6 أيام عمل · قبل الضريبة</span>
           </div>
           <ul class="pr-list">
             <li>تصوير ميداني 360° لـ <strong>6 إلى 10 محطات</strong> ومعالجة HDR احترافية</li>
@@ -823,7 +833,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <li>ربط كامل بين الغرف والمرافق + خريطة تفاعلية + نسخة Offline للمعارض</li>
             <li>ملكية ملفات الجولة النهائية فور التسليم + استضافة سحابية SSL سنة (تجديد اختياري 950 ر.س/سنة)</li>
           </ul>
-          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)">اختر هذه الباقة ←</a>
+          <a class="btn btn-emerald" href="#request" data-pick="تصوير ميداني 360° لموقع قائم (6 إلى 10 محطات · تبدأ من 5,500 ر.س)">اختر هذه الباقة ←</a>
         </article>
       </div>
 
@@ -848,28 +858,28 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
             <p>تحويل 4 إلى 6 محطات رئيسية من صور بانوراما ثابتة إلى مشاهد حيّة متحركة (حركة مياه، سيارات، أشخاص، أشجار) مع تعليق صوتي وموسيقى ومؤثرات صوتية.</p>
           </div>
 
-          <div class="addon-item" data-addon-card data-group="cad3d" data-name="إنتاج 3D لمبنى واحد من مخططات CAD (6–10 بانوراما)" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="addon-item" data-addon-card data-group="cad3d" data-name="إنتاج 3D لمبنى واحد من مخططات CAD (من 6 إلى 10 بانوراما)" data-price="8000" role="checkbox" aria-checked="false" tabindex="0">
             <button type="button" class="pick-chk" aria-label="إضافة إنتاج 3D لمبنى واحد" aria-pressed="false">✓</button>
             <div class="addon-top">
               <div>
                 <span class="addon-badge">من مخططات CAD · مبنى واحد</span>
-                <h4>إنتاج 3D لمبنى واحد (6–10 بانوراما)</h4>
+                <h4>إنتاج 3D لمبنى واحد (من 6 إلى 10 بانوراما)</h4>
               </div>
               <span class="addon-price">+8,000 ر.س</span>
             </div>
-            <p>نستلم مخططات CAD المعتمدة وننتج 6–10 صور بانورامية 3D لمبنى واحد (فيلا، فندق بوتيك، أو عيادة حتى 3 طوابق / نموذج معتمد) مع جولتي تعديل بصري.</p>
+            <p>نستلم مخططات CAD المعتمدة وننتج من 6 إلى 10 صور بانورامية 3D لمبنى واحد (فيلا، فندق بوتيك، أو عيادة حتى 3 طوابق / نموذج معتمد) مع جولتي تعديل بصري.</p>
           </div>
 
-          <div class="addon-item" data-addon-card data-group="cad3d" data-name="إنتاج 3D لمشروع كبير متكامل من CAD (12–20 صورة + بانوراما)" data-price="15000" role="checkbox" aria-checked="false" tabindex="0">
+          <div class="addon-item" data-addon-card data-group="cad3d" data-name="إنتاج 3D لمشروع كبير متكامل من CAD (12 إلى 20 صورة + بانوراما)" data-price="15000" role="checkbox" aria-checked="false" tabindex="0">
             <button type="button" class="pick-chk" aria-label="إضافة إنتاج 3D لمشروع كبير" aria-pressed="false">✓</button>
             <div class="addon-top">
               <div>
                 <span class="addon-badge">من مخططات CAD · مشروع كبير</span>
-                <h4>إنتاج 3D لمشروع كبير (12–20 صورة + 360°)</h4>
+                <h4>إنتاج 3D لمشروع كبير (12 إلى 20 صورة + 360°)</h4>
               </div>
               <span class="addon-price">+15,000 ر.س</span>
             </div>
-            <p>نستلم مخططات CAD وننتج 12–20 صورة 3D متنوعة (عين طائر، عين إنسان، داخلي وخارجي) + صور بانورامية تغطي محطات الجولة (حتى مبنيين أو مخطط عام معتمد) مع جولتي تعديل بصري.</p>
+            <p>نستلم مخططات CAD وننتج من 12 إلى 20 صورة 3D متنوعة (عين طائر، عين إنسان، داخلي وخارجي) + صور بانورامية تغطي محطات الجولة (حتى مبنيين أو مخطط عام معتمد) مع جولتي تعديل بصري.</p>
           </div>
 
           <div class="addon-item" data-addon-card data-name="إعلان إطلاق سينمائي (20 ثانية · 60fps)" data-price="3500" role="checkbox" aria-checked="false" tabindex="0">
@@ -881,7 +891,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
               </div>
               <span class="addon-price">+3,500 ر.س</span>
             </div>
-            <p>إعلان تشويقي سريع بدقة 1080p·60fps بنصوص بيعية وموسيقى سينمائية وهوية مشروعك (نسخة عربية أو إنجليزية — جاهز ليوتيوب وإنستجرام ولينكدإن).</p>
+            <p>إعلان تشويقي سريع بدقة 1080p·60fps بنصوص بيعية وموسيقى سينمائية وهوية مشروعك (نسخة عربية أو إنجليزية، جاهز ليوتيوب وإنستجرام ولينكدإن).</p>
           </div>
 
           <div class="addon-item" data-addon-card data-name="تصميم هوية للمشروع" data-price="5000" role="checkbox" aria-checked="false" tabindex="0">
@@ -945,7 +955,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
         </a>
         <a class="ad-card" href="https://beesmotion.com/lp/property-content-engine" target="_blank" rel="noopener">
           <span class="ad-media"><span class="ad-badge">محرك محتوى العقار · Bees Motion</span><img src="/assets/img/ads/ad-content.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="ad-body"><span class="ad-title">عندك صور لمشروعك بلا ريلز؟</span><span class="ad-desc">نحوّل صورك ورندراتك الجاهزة إلى ريلز 60fps تبيع مشروعك خلال 5 أيام — بلا تصوير جديد.</span><span class="ad-cta">استعرض باقات الريلز <span class="ad-arr" aria-hidden="true">←</span></span></span>
+          <span class="ad-body"><span class="ad-title">عندك صور لمشروعك بلا ريلز؟</span><span class="ad-desc">نحوّل صورك ورندراتك الجاهزة إلى ريلز 60fps تبيع مشروعك خلال 5 أيام بدون تصوير جديد.</span><span class="ad-cta">استعرض باقات الريلز <span class="ad-arr" aria-hidden="true">←</span></span></span>
         </a>
         <a class="ad-card" href="https://beesmotion.com/lp/video-production" target="_blank" rel="noopener">
           <span class="ad-media"><span class="ad-badge">تصوير وإنتاج · Bees Motion</span><img src="/assets/img/ads/ad-video.webp" alt="" loading="lazy" decoding="async"></span>
@@ -974,10 +984,10 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
               <select name="pack" required>
                 <option value="">اختر</option>
                 <option>جولة من مواد جاهزة (تبدأ من 4,900 ر.س)</option>
-                <option>تصوير ميداني 360° لموقع قائم (6–10 محطات · تبدأ من 5,500 ر.س)</option>
+                <option>تصوير ميداني 360° لموقع قائم (6 إلى 10 محطات · تبدأ من 5,500 ر.س)</option>
                 <option>جولة 360° + إنتاج 3D من مخططات CAD (+8,000 أو +15,000 ر.س)</option>
                 <option>جولة 360° + خدمات إطلاق إضافية (هوية / بروشور / صفحة هبوط)</option>
-                <option>لست متأكدًا — ساعدوني في الاختيار</option>
+                <option>لست متأكدًا، ساعدوني في الاختيار</option>
               </select>
             </label>
           </div>
@@ -1015,7 +1025,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
           <label class="req-chk"><input type="checkbox" name="consent" required><span>أوافق على تواصل بيزموشن معي بخصوص طلبي.</span></label>
           <button class="btn btn-gold" type="submit">أرسل طلب الجولة ←</button>
           <p id="msg" class="req-msg" role="status" aria-live="polite"></p>
-          <p class="req-alt">أو تواصل مباشرة: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">واتساب +966 50 278 6513</a></p>
+          <p class="req-alt">أو تواصل مباشرة: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener">واتساب <bdi dir="ltr" class="ltr-phone">+966 50 278 6513</bdi></a></p>
         </form>
         <aside class="req-aside">
           <h3>ماذا يحدث بعد إرسال طلبك؟</h3>
@@ -1033,8 +1043,8 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
 
 <footer>
   <div class="wrap">
-    <p>بيزموشن — تسويق وإنتاج محتوى ضمن مجموعة تسامي.</p>
-    <p>واتساب: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr">+966 50 278 6513</a></p>
+    <p>بيزموشن، تسويق وإنتاج محتوى ضمن مجموعة تسامي.</p>
+    <p>واتساب: <a href="https://wa.me/966502786513" data-wa target="_blank" rel="noopener" dir="ltr"><bdi dir="ltr" class="ltr-phone">+966 50 278 6513</bdi></a></p>
   </div>
 </footer>
 
@@ -1152,7 +1162,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
     openoffice:{k:"07 / 08 · بيئة العمل المفتوحة",b:"مساحات مكتبية مرنة مصمّمة لفرق العمل التنفيذية مع قاعات اجتماعات زجاجية وإطلالات بانورامية مباشرة على الحدائق الداخلية.",t:["تصميم مرن","إطلالة حدائق","قاعات زجاجية"]},
     office:{k:"08 / 08 · الجناح التنفيذي",b:"مكتب قيادي هادئ بتشطيبات خشبية مصمّمة خصيصًا، إضاءة طبيعية متوازنة، ومنطقة اجتماعات خاصة تعكس الفخامة العملية للمشروع.",t:["تشطيب خشبي","اجتماعات خاصة","إضاءة طبيعية"]}
   };
-  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions — Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”",lobby:"“Step inside the Main Reception Lobby — a serene hospitality entrance finished in honed travertine stone, warm fluted oak timber, and soft architectural lighting designed to welcome executive guests and investors.”",openoffice:"“Explore the Open Workspaces — sunlit, flexible floorplates where timber workstations, biophilic greenery, and glass meeting suites bring executive teams together in effortless focus.”",office:"“And finally, the Executive Suite — a private corner sanctuary of bespoke walnut millwork, warm leather seating, and panoramic garden views crafted for decisive leadership.”"};
+  var VO_CAPTIONS={gate:"“Welcome to Rafal Pavilions, Riyadh’s private executive address. Beyond the travertine security gate, a quiet sanctuary of low-rise office pavilions, flowering jacaranda boulevards, and landscaped courtyards awaits.”",fountain:"“Step into the Central Fountain Plaza — the quiet architectural heart of Rafal Pavilions, framed by flowering jacaranda trees, warm travertine walkways, and shaded timber lounges.”",axis:"“Walk along the Jacaranda Boulevard — a shaded travertine promenade where tall palms, flowering purple canopies, and warm timber facades guide you directly from the arrival gate into the central fountain courtyard.”",lobby:"“Step inside the Main Reception Lobby — a serene hospitality entrance finished in honed travertine stone, warm fluted oak timber, and soft architectural lighting designed to welcome executive guests and investors.”",openoffice:"“Explore the Open Workspaces — sunlit, flexible floorplates where timber workstations, biophilic greenery, and glass meeting suites bring executive teams together in effortless focus.”",office:"“And finally, the Executive Suite — a private corner sanctuary of bespoke walnut millwork, warm leather seating, and panoramic garden views crafted for decisive leadership.”"};
   var vrStoryCard=document.getElementById("vrStoryCard"),btnStory=document.getElementById("btnStory"),btnStoryClose=document.getElementById("btnStoryClose");
   var vrScKicker=document.getElementById("vrScKicker"),vrScTitle=document.getElementById("vrScTitle"),vrScBody=document.getElementById("vrScBody"),vrScTags=document.getElementById("vrScTags");
   var vrCaption=document.getElementById("vrCaption"),vrToast=document.getElementById("vrToast"),btnLight=document.getElementById("btnLight"),btnShare=document.getElementById("btnShare");
@@ -1711,7 +1721,7 @@ body.vr-fs-on .wafloat{opacity:0!important;pointer-events:none!important;transfo
       totalEl.innerHTML=fmt(st.sum)+" <small>ر.س</small>";
       if(mobVal) mobVal.innerHTML=fmt(st.sum)+" <small>ر.س</small>";
       if(mobLbl) mobLbl.textContent="الإجمالي التقديري · "+(st.addons.length?("باقة + "+st.addons.length+" إضافة"):"باقة أساسية");
-      var summary="الاختيار: "+names.join(" | ")+" — الإجمالي التقديري: "+fmt(st.sum)+" ر.س (قبل الضريبة)";
+      var summary="الاختيار: "+names.join(" | ")+" | الإجمالي التقديري: "+fmt(st.sum)+" ر.س (قبل الضريبة)";
       var waHref="https://wa.me/"+P.wa+"?text="+encodeURIComponent(P.waText+"\n"+summary);
       if(waBtn) waBtn.href=waHref;
       if(mobWa) mobWa.href=waHref;
