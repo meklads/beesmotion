@@ -57,6 +57,15 @@ section.adband.adband-v3 {
   gap: clamp(16px, 2.2vw, 24px) !important;
   align-items: stretch !important;
 }
+.adband.adband-v3 .ad-deck.ad-deck--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(14px, 1.6vw, 18px) !important;
+}
+@media (max-width: 1120px) {
+  .adband.adband-v3 .ad-deck.ad-deck--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
 
 .adband.adband-v3 a.ad-card {
   position: relative !important;
