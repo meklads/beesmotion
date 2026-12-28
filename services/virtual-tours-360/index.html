@@ -77,6 +77,10 @@
       .vrp-cta-box h2 { color: #fff; margin-bottom: .45rem; }
       .vrp-cta-box p { color: rgba(255,255,255,.76); max-width: 560px; }
 
+      .vrp-embed-wrap { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid rgba(192,156,93,.42); box-shadow: 0 26px 64px rgba(17,19,21,.16); background: #04120c; }
+      .vrp-embed-frame { display: block; width: 100%; height: clamp(460px, 68vh, 640px); border: 0; background: #04120c; }
+      .vrp-embed-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-size: .9rem; color: #565d5a; }
+
       @media (max-width: 920px) { .vrp-hero-grid, .vrp-grid4 { grid-template-columns: repeat(2, 1fr); } .vrp-hero-grid { grid-template-columns: 1fr; } }
       @media (max-width: 680px) { .vrp-grid4, .vrp-price-grid { grid-template-columns: 1fr; } }
     </style>
@@ -101,6 +105,10 @@
               <a class="nav-dd-card nav-dd-card--med" href="/medmotion/" role="menuitem">
                 <span class="nav-dd-brand" dir="ltr">MedMotion<sup aria-hidden="true">™</sup></span>
                 <span class="nav-dd-label" data-i18n="navCsMed">Healthcare</span>
+              </a>
+              <a class="nav-dd-card nav-dd-card--prop" href="/lp/hospitality" role="menuitem">
+                <span class="nav-dd-brand" dir="ltr">Hospitality</span>
+                <span class="nav-dd-label">الفنادق والضيافة · Hotels</span>
               </a>
               <a class="nav-dd-card nav-dd-card--launch" href="/launch-halls/" role="menuitem">
                 <span class="nav-dd-brand" dir="ltr">SpaceLaunch<sup aria-hidden="true">™</sup></span>
@@ -153,10 +161,25 @@
             <p class="vrp-note" data-vt="note">Ownership of final tour files upon delivery · Works online &amp; Offline for exhibitions</p>
           </div>
 
-          <a class="vrp-shot" id="vtShot" href="/lp/virtual-tours-360-en#tour">
-            <img src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="360° Virtual Tours — Bees Motion" width="1600" height="900" />
+          <a class="vrp-shot" id="vtShot" href="#live-demo">
+            <img src="/assets/img/lp-360/hero-rafal-1600-v7.jpg" alt="360° Virtual Tours, Bees Motion" width="1600" height="900" />
             <span class="vrp-shot-badge" data-vt="shotBadge">Rafal Live Demo · Explore 360°</span>
           </a>
+        </div>
+      </section>
+
+      <section class="vrp-sec vrp-sec--alt" id="live-demo">
+        <div class="container">
+          <p class="vrp-eye" data-vt="liveEye">Live Interactive Experience · Rafal Pavilions</p>
+          <h2 data-vt="liveH2">Test the Live 360° Virtual Tour Yourself</h2>
+          <p class="vrp-sub" data-vt="liveSub">Drag inside the 360° scene, click glowing hotspots across all 8 stations, or toggle Auto-Tour and the interactive map directly below.</p>
+          <div class="vrp-embed-wrap">
+            <iframe class="vrp-embed-frame" id="vtEmbedFrame" src="/lp/virtual-tours-360-en?embed=1" title="Rafal Pavilions Interactive 360° Virtual Tour" loading="lazy" allow="fullscreen; autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="vrp-embed-foot">
+            <span data-vt="liveFoot">Works seamlessly on desktop, mobile, WhatsApp links, and offline exhibition touchscreens.</span>
+            <a class="vrp-btn vrp-btn--dark" id="vtFull" href="/lp/virtual-tours-360-en#tour" target="_blank" rel="noopener" data-vt="liveFullBtn">Open Full-Screen Tour</a>
+          </div>
         </div>
       </section>
 
@@ -314,10 +337,15 @@
           ar: {
             lp:"/lp/virtual-tours-360",
             kicker:"منتج رقمي مستقل · بيزموشن", h1:"الجولات الافتراضية التفاعلية 360°",
-            lead:"جولات افتراضية تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية في السعودية — تتيح للمشتري استكشاف مشروعك من الويب والجوال قبل زيارة الموقع، بباقات واضحة تبدأ من 4,900 ريال.",
-            btnPrimary:"استكشف الباقات والأسعار ←", btnDemo:"شاهد النموذج التفاعلي الحي",
+            lead:"جولات افتراضية تفاعلية للمشاريع العقارية والفنادق والمساحات التجارية في السعودية، تتيح للمشتري استكشاف مشروعك من الويب والجوال قبل زيارة الموقع، بباقات واضحة تبدأ من 4,900 ريال.",
+            btnPrimary:"استكشف الباقات والأسعار ←", btnDemo:"جرّب النموذج التفاعلي الحي",
             note:"ملكية كاملة لملفات الجولة النهائية فور التسليم · تعمل أونلاين وبدون إنترنت (Offline) في المعارض",
             shotBadge:"نموذج رفال التفاعلي · اضغط للتجربة 360°",
+            liveEye:"تجربة حية تفاعلية · مشروع رفال بافيليونز",
+            liveH2:"جرّب الجولة الافتراضية 360° بنفسك الآن",
+            liveSub:"اسحب داخل المشهد 360°، اضغط الحلقات المضيئة للتنقل بين المحطات الـ 8، أو فعّل الجولة التلقائية والخريطة التفاعلية مباشرة هنا.",
+            liveFoot:"تعمل بسلاسة على الجوال والكمبيوتر وروابط واتساب وشاشات المعارض بدون إنترنت.",
+            liveFullBtn:"افتح الجولة في شاشة كاملة",
             useEye:"ماذا تقدّم الخدمة؟", useH2:"تجربة رقمية تفاعلية مصمّمة للبيع والتسويق العقاري",
             useSub:"سواء كان مشروعك على الخارطة أو مبنى قائمًا، نجهّز لك جولة 360° سريعة بهويتك الكاملة جاهزة للإعلانات والواتساب وصالات البيع.",
             f1t:"استكشاف المشاريع قبل بنائها", f1d:"تحويل الرندرات ثلاثية الأبعاد أو مخططات CAD المعتمدة إلى تجربة تجوال 360° حقيقية للمشاريع على الخارطة.",
@@ -340,10 +368,15 @@
           en: {
             lp:"/lp/virtual-tours-360-en",
             kicker:"Standalone Digital Product · Bees Motion", h1:"Interactive Virtual Tours 360°",
-            lead:"Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia — letting buyers explore on web and mobile before site visits, with clear packages starting from 4,900 SAR.",
-            btnPrimary:"Explore Packages & Pricing →", btnDemo:"View Live Interactive Demo",
+            lead:"Interactive 360° virtual tours for real estate developments, hotels, and commercial spaces in Saudi Arabia, letting buyers explore on web and mobile before site visits, with clear packages starting from 4,900 SAR.",
+            btnPrimary:"Explore Packages & Pricing →", btnDemo:"Test Live Interactive Demo",
             note:"Ownership of final tour files upon delivery · Works online & Offline for exhibitions",
             shotBadge:"Rafal Live Demo · Explore 360°",
+            liveEye:"Live Interactive Experience · Rafal Pavilions",
+            liveH2:"Test the Live 360° Virtual Tour Yourself",
+            liveSub:"Drag inside the 360° scene, click glowing hotspots across all 8 stations, or toggle Auto-Tour and the interactive map directly below.",
+            liveFoot:"Works seamlessly on desktop, mobile, WhatsApp links, and offline exhibition touchscreens.",
+            liveFullBtn:"Open Full-Screen Tour",
             useEye:"What It Delivers", useH2:"An Interactive Digital Experience Built for Real Estate Sales",
             useSub:"Whether off-plan or already built, we deliver a fast, custom-branded 360° walkthrough ready for paid ads, WhatsApp, and sales lounges.",
             f1t:"Explore Before Construction", f1d:"Turn existing 3D renders or finalized CAD drawings into an interactive 360° walkthrough for off-plan sales.",
@@ -371,7 +404,10 @@
             var k = el.getAttribute("data-vt"); if (d[k]) el.textContent = d[k];
           });
           ["vtPrimary","vtP1","vtP2","vtCalc"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href=d.lp+"#pricing"; });
-          ["vtDemo","vtShot","vtBot1"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href=d.lp+"#tour"; });
+          ["vtBot1","vtFull"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href=d.lp+"#tour"; });
+          ["vtDemo","vtShot"].forEach(function(id){ var e=document.getElementById(id); if(e) e.href="#live-demo"; });
+          var emb=document.getElementById("vtEmbedFrame");
+          if(emb){ var targetSrc=d.lp+"?embed=1"; if(emb.getAttribute("src")!==targetSrc) emb.setAttribute("src", targetSrc); }
         }
         new MutationObserver(syncVt).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
         syncVt();
